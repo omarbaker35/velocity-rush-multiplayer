@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "game",
+  "title": "Game",
+  "type": "object",
+  "required": ["id", "name", "status"],
+  "properties": {
+    "id": {"type": "string"},
+    "name": {"type": "string"},
+    "status": {"type": "string", "enum": ["created", "active", "finished"]},
+    "created_at": {"type": "string"}
+  },
+  "x-owner": "backend"
+}

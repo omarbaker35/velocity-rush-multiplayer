@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent_request",
+  "title": "AgentRequest",
+  "type": "object",
+  "required": ["message"],
+  "properties": {
+    "request_id": {"type": "string"},
+    "player_id": {"type": "string"},
+    "message": {"type": "string", "minLength": 1},
+    "context": {"type": "object"}
+  },
+  "x-owner": "agent"
+}

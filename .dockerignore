@@ -1,0 +1,7 @@
+.git
+.godot
+.venv
+**/__pycache__
+**/*.db
+backend/data
+.env

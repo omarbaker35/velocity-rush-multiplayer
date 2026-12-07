@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent_response",
+  "title": "AgentResponse",
+  "type": "object",
+  "required": ["request_id", "message", "provider"],
+  "properties": {
+    "request_id": {"type": "string"},
+    "message": {"type": "string"},
+    "provider": {"type": "string"},
+    "tool_used": {"type": "string"},
+    "error": {"type": ["object", "null"]}
+  },
+  "x-owner": "agent"
+}

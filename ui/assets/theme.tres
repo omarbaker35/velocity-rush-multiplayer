@@ -1,0 +1,9 @@
+[gd_resource type="Theme" format=3]
+
+[resource]
+default_font_size = 18
+Button/colors/font_color = Color(0.95, 0.93, 0.84, 1)
+Button/colors/font_hover_color = Color(1, 0.84, 0.25, 1)
+Button/colors/font_pressed_color = Color(1, 0.95, 0.6, 1)
+Label/colors/font_color = Color(0.93, 0.95, 0.98, 1)
+LineEdit/colors/font_color = Color(0.95, 0.97, 1, 1)

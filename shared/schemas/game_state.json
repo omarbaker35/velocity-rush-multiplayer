@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "game_state",
+  "title": "GameState",
+  "type": "object",
+  "required": ["room_id", "phase", "players"],
+  "properties": {
+    "room_id": {"type": "string"},
+    "phase": {"type": "string", "enum": ["lobby", "playing", "ended"]},
+    "players": {"type": "array"},
+    "seed": {"type": ["integer", "null"]},
+    "last_action": {"type": ["object", "null"]}
+  },
+  "x-owner": "multiplayer"
+}

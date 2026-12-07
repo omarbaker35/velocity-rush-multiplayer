@@ -3,14 +3,25 @@ config_version=5
 [application]
 
 config/name="Velocity Rush"
-run/main_scene="res://scenes/network/Lobby.tscn"
+run/main_scene="res://ui/screens/main_menu.tscn"
 
 [autoload]
 
-NetworkManager="*res://autoload/NetworkManager.gd"
+NetworkManager="*res://multiplayer/src/network_manager.gd"
+GameState="*res://backend/src/game_state.gd"
+ApiClient="*res://ui/services/api_client.gd"
+AIService="*res://agent/src/ai_service.gd"
 
 [display]
 
 window/size/viewport_width=960
 window/size/viewport_height=540
 window/stretch/mode="canvas_items"
+
+[gui]
+
+theme/custom="res://ui/assets/theme.tres"
+
+[rendering]
+
+environment/defaults/default_clear_color=Color(0.05, 0.09, 0.16, 1)

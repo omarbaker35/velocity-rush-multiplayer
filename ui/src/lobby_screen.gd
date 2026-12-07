@@ -1,7 +1,9 @@
 extends Control
-## Placeholder lobby UI. Role 1 can restyle it; all logic lives in NetworkManager.
+## Lobby presentation. Live session rules stay in NetworkManager.
+## Role 1 (Rua’a) owns this screen. Role 3 owns the peer session.
 
-const LEVEL := preload("res://scenes/levels/TestLevel.tscn")
+const LEVEL := preload("res://ui/screens/game_screen.tscn")
+const SETTINGS := preload("res://ui/services/settings_store.gd")
 
 var _level: Node
 
@@ -17,11 +19,26 @@ var _level: Node
 
 
 func _ready() -> void:
+	GameState.set_phase(GameState.Phase.LOBBY)
+	var settings: Dictionary = SETTINGS.load_settings()
+	if name_input.text.is_empty():
+		name_input.text = str(settings.player_name)
+
 	host_button.pressed.connect(_on_host_pressed)
 	join_button.pressed.connect(_on_join_pressed)
 	ready_button.toggled.connect(NetworkManager.set_ready)
 	start_button.pressed.connect(NetworkManager.start_match)
 	leave_button.pressed.connect(_on_leave_pressed)
+
+	var back := get_node_or_null("%BackButton")
+	if back:
+		back.pressed.connect(_on_back_pressed)
+	var error_ok := get_node_or_null("ErrorOverlay/Panel/OkButton")
+	if error_ok:
+		error_ok.pressed.connect(_hide_error)
+	var error_overlay := get_node_or_null("ErrorOverlay")
+	if error_overlay:
+		error_overlay.hide()
 
 	NetworkManager.players_changed.connect(_refresh)
 	NetworkManager.connection_succeeded.connect(_set_status.bind("Connected."))
@@ -37,10 +54,11 @@ func _ready() -> void:
 func _on_host_pressed() -> void:
 	var error := NetworkManager.host_game(name_input.text)
 	if error != OK:
-		_set_status("Could not host: %s" % error_string(error))
+		_show_error("Could not host: %s" % error_string(error))
 		return
 	_set_connected(true)
-	_set_status("Hosting on port %d." % NetworkManager.DEFAULT_PORT)
+	_set_status("Hosting on UDP port %d." % NetworkManager.DEFAULT_PORT)
+	ApiClient.create_room(name_input.text)
 
 
 func _on_join_pressed() -> void:
@@ -49,7 +67,7 @@ func _on_join_pressed() -> void:
 		address = "127.0.0.1"
 	var error := NetworkManager.join_game(name_input.text, address)
 	if error != OK:
-		_set_status("Could not join: %s" % error_string(error))
+		_show_error("Could not join: %s" % error_string(error))
 		return
 	_set_connected(true)
 	_set_status("Connecting to %s..." % address)
@@ -60,14 +78,25 @@ func _on_leave_pressed() -> void:
 	_on_session_ended("Left the lobby.")
 
 
+func _on_back_pressed() -> void:
+	NetworkManager.leave_game()
+	get_tree().change_scene_to_file("res://ui/screens/main_menu.tscn")
+
+
 func _on_session_ended(message: String) -> void:
 	_set_connected(false)
 	_set_status(message)
+	if message != "Left the lobby.":
+		_show_error(message)
+		GameState.set_phase(GameState.Phase.ERROR)
+	else:
+		GameState.set_phase(GameState.Phase.LOBBY)
 
 
 func _on_match_started(match_seed: int) -> void:
 	ready_button.disabled = true
 	start_button.disabled = true
+	GameState.set_phase(GameState.Phase.PLAYING)
 	_set_status("Match started (seed %d)." % match_seed)
 	# Added right away, with the same path on every peer, so that the host's
 	# spawn messages (which arrive after the start RPC) find the spawner.
@@ -82,6 +111,7 @@ func _on_match_ended() -> void:
 		_level.queue_free()
 		_level = null
 	show()
+	GameState.set_phase(GameState.Phase.LOBBY)
 
 
 func _set_connected(connected: bool) -> void:
@@ -96,12 +126,25 @@ func _set_connected(connected: bool) -> void:
 
 func _refresh() -> void:
 	player_list.clear()
+	var container := get_node_or_null("%PlayerInfoContainer")
+	if container:
+		for child in container.get_children():
+			child.free()
+	var info_scene: PackedScene = preload("res://ui/components/player_info.tscn")
 	for id: int in NetworkManager.players:
 		var player: Dictionary = NetworkManager.players[id]
 		var tags := " (host)" if id == 1 else ""
 		if player.ready:
 			tags += " - ready"
 		player_list.add_item(player.name + tags)
+		if container:
+			var row := info_scene.instantiate()
+			container.add_child(row)
+			row.set_player({
+				"name": player.name,
+				"ready": player.ready,
+				"host": id == 1,
+			})
 	ready_button.disabled = NetworkManager.in_match \
 			or not NetworkManager.players.has(multiplayer.get_unique_id())
 	start_button.disabled = not NetworkManager.can_start()
@@ -109,3 +152,22 @@ func _refresh() -> void:
 
 func _set_status(message: String) -> void:
 	status_label.text = message
+
+
+func _show_error(message: String) -> void:
+	_set_status(message)
+	var overlay := get_node_or_null("ErrorOverlay")
+	if overlay == null:
+		return
+	overlay.show()
+	var label := overlay.get_node_or_null("Panel/Label")
+	if label:
+		label.text = message
+
+
+func _hide_error() -> void:
+	var overlay := get_node_or_null("ErrorOverlay")
+	if overlay:
+		overlay.hide()
+	if GameState.phase == GameState.Phase.ERROR:
+		GameState.set_phase(GameState.Phase.LOBBY)

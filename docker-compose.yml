@@ -1,0 +1,41 @@
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: agent/Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      AGENT_HOST: 0.0.0.0
+      AGENT_PORT: 8001
+      AGENT_PROVIDER: mock
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      BACKEND_HOST: 0.0.0.0
+      BACKEND_PORT: 8000
+      BACKEND_DB: /data/velocity.db
+      AGENT_URL: http://agent:8001
+      AUTH_REQUIRED: "false"
+    volumes:
+      - backend-data:/data
+    depends_on:
+      - agent
+
+  multiplayer:
+    build:
+      context: .
+      dockerfile: multiplayer/Dockerfile
+    ports:
+      - "7778:7778"
+    environment:
+      MULTIPLAYER_HOST: 0.0.0.0
+      MULTIPLAYER_PORT: 7778
+
+volumes:
+  backend-data:

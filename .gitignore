@@ -1,2 +1,9 @@
 .venv/
 .godot/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+backend/data/
+.DS_Store

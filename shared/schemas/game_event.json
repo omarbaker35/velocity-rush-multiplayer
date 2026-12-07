@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "game_event",
+  "title": "GameEvent",
+  "type": "object",
+  "required": ["event", "payload"],
+  "properties": {
+    "event": {
+      "type": "string",
+      "enum": [
+        "player:connect",
+        "player:disconnect",
+        "room:create",
+        "room:join",
+        "room:leave",
+        "game:start",
+        "game:state",
+        "game:action",
+        "game:end"
+      ]
+    },
+    "payload": {"type": "object"}
+  },
+  "x-owner": "multiplayer"
+}

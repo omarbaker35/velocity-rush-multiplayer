@@ -1,4 +1,6 @@
-# Networking (Role 3)
+# Networking (Role 3 — Mu’min Awwad)
+
+The in-game host still runs `multiplayer/src/network_manager.gd` (ENet, UDP 7777). The standalone event server in this module is a separate process on TCP 7778 and does not replace that host. See `multiplayer/README.md`.
 
 - Transport: ENet over **UDP port 7777**, up to 4 players.
 - The host is the authority. Clients send requests; the host updates and broadcasts state.
