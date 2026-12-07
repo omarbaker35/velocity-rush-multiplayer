@@ -1,0 +1,16 @@
+config_version=5
+
+[application]
+
+config/name="Velocity Rush"
+run/main_scene="res://scenes/network/Lobby.tscn"
+
+[autoload]
+
+NetworkManager="*res://autoload/NetworkManager.gd"
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=540
+window/stretch/mode="canvas_items"
