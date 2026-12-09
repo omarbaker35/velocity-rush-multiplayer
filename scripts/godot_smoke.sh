@@ -16,3 +16,4 @@ fi
 "$GODOT" --headless --path . multiplayer/godot/disconnect_test.tscn
 "$GODOT" --headless --path . multiplayer/godot/interpolation_test.tscn
 "$GODOT" --headless --path . multiplayer/godot/prediction_test.tscn
+"$GODOT" --headless --path . multiplayer/godot/online_flow_test.tscn

@@ -53,6 +53,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	_hud.set_time(_time)
+	if not is_instance_valid(_players_root) or _players_root.is_queued_for_deletion():
+		return  # the match ended; the level is gone while the screen fades out
 	var local_id := multiplayer.get_unique_id()
 	var standings: Array = []
 	for node in _players_root.get_children():
@@ -120,6 +122,12 @@ func _on_server_closed() -> void:
 
 func _on_match_ended() -> void:
 	GameState.set_phase(GameState.Phase.LOBBY)
+	# Unload the level now, not after the fade. On the host this sends the
+	# spawner's despawns before NetworkManager.end_match() sends its end RPC,
+	# so clients never get a despawn for a square they already freed.
+	if is_instance_valid(_level):
+		_level.get_parent().remove_child(_level)
+		_level.queue_free()
 	if _quitting:
 		return
 	# Wait one frame so server_closed (emitted right after) can leave a notice.
