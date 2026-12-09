@@ -13,9 +13,22 @@ The in-game host still runs `multiplayer/src/network_manager.gd` (ENet, UDP 7777
 |---|---|
 | `host_game(name)`, `join_game(name, ip)`, `leave_game()` | Session control |
 | `set_ready(bool)`, `can_start()`, `start_match()` | Lobby flow (start is host only) |
+| `end_match()` | Host only: everyone returns to the lobby, still connected; ready flags reset |
+| `send_input(direction, jump)`, `get_input(peer_id)` | The owning peer sends input each tick; the host reads it to simulate |
 | `players` | `peer_id -> {name, ready}` |
 | `players_changed`, `connection_succeeded`, `connection_failed`, `server_closed` | UI updates |
 | `match_started(match_seed)`, `match_ended` | Load / unload the level |
+
+## Disconnects
+
+| Who goes | What happens |
+|---|---|
+| A client leaves or crashes, 2+ players remain | The host removes that square; the match goes on |
+| A client leaves or crashes, the host is left alone | The match ends; the host is back in its lobby, still hosting and open to new joins |
+| The host calls `end_match()` | Every peer returns to the lobby, connected; press Ready again |
+| The host leaves or crashes | Clients disconnect and see "Host closed the game." in the lobby |
+
+A peer that goes silent (crashed process, pulled cable) is dropped after 3–6 s (`PEER_TIMEOUT`), not ENet's 30 s default.
 
 ## Movement sync (placeholder player)
 
@@ -24,4 +37,4 @@ The in-game host still runs `multiplayer/src/network_manager.gd` (ENet, UDP 7777
 - Controls: arrow keys and Space.
 - No client-side prediction or interpolation yet, so clients will feel network latency.
 
-To plug in Role 2's player: take `peer_id` and `display_name`, read input only on the owning peer, simulate only on the host, and replicate whatever state animations need.
+To plug in Role 2's player: take `peer_id` and `display_name`, call `NetworkManager.send_input()` only on the owning peer, simulate only on the host from `NetworkManager.get_input(peer_id)`, and replicate whatever state animations need. Do not send input with an RPC on the player node: when a match ends, packets still in flight would target a node the host has already freed.

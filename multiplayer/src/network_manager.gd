@@ -11,15 +11,22 @@ signal match_ended
 
 const DEFAULT_PORT := 7777
 const MAX_PLAYERS := 4
+const MIN_PLAYERS := 2
 const MAX_NAME_LENGTH := 16
+## ENet drops a silent peer after 3-6 s instead of its 30 s default, so a
+## crashed process leaves the match quickly. Arguments: RTT factor, min ms, max ms.
+const PEER_TIMEOUT := [32, 3000, 6000]
 
 ## peer_id -> {"name": String, "ready": bool}
 var players: Dictionary = {}
 var in_match := false
 var _local_name := "Player"
+## Host only: peer_id -> {"direction": float, "jump": bool}, latest input per player.
+var _inputs: Dictionary = {}
 
 
 func _ready() -> void:
+	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
 	multiplayer.connection_failed.connect(_on_connection_failed)
@@ -55,6 +62,7 @@ func leave_game() -> void:
 	var was_in_match := in_match
 	in_match = false
 	players.clear()
+	_inputs.clear()
 	players_changed.emit()
 	if was_in_match:
 		match_ended.emit()
@@ -85,6 +93,46 @@ func start_match() -> void:
 	_begin_match.rpc(randi())
 
 
+## Host only. Sends every peer back to the lobby and keeps them connected.
+## Ready flags reset, so the next match needs a fresh round of Ready.
+func end_match() -> void:
+	if not multiplayer.is_server() or not in_match:
+		return
+	# The host unloads its level first, so the spawner's despawn messages reach
+	# clients before the end RPC makes them unload theirs (same reliable channel).
+	_finish_match()
+	_end_match_remote.rpc()
+	_broadcast_players()
+
+
+## Called every physics tick by the player this peer controls.
+## Input goes to this autoload rather than to the player node, so packets still
+## in flight when a match ends land somewhere that exists and are dropped.
+func send_input(direction: float, jump: bool) -> void:
+	if multiplayer.is_server():
+		_store_input(1, direction, jump)
+	else:
+		_submit_input.rpc_id(1, direction, jump)
+
+
+## Host only: the latest input from one player, for the simulation to read.
+func get_input(peer_id: int) -> Dictionary:
+	return _inputs.get(peer_id, {"direction": 0.0, "jump": false})
+
+
+@rpc("any_peer", "call_remote", "unreliable_ordered")
+func _submit_input(direction: float, jump: bool) -> void:
+	if multiplayer.is_server():
+		_store_input(multiplayer.get_remote_sender_id(), direction, jump)
+
+
+func _store_input(id: int, direction: float, jump: bool) -> void:
+	if not in_match or not players.has(id):
+		return
+	var clean := clampf(direction, -1.0, 1.0) if is_finite(direction) else 0.0
+	_inputs[id] = {"direction": clean, "jump": jump}
+
+
 @rpc("any_peer", "call_remote", "reliable")
 func _register(player_name: String) -> void:
 	var id := multiplayer.get_remote_sender_id()
@@ -110,6 +158,22 @@ func _begin_match(match_seed: int) -> void:
 	match_started.emit(match_seed)
 
 
+@rpc("authority", "call_remote", "reliable")
+func _end_match_remote() -> void:
+	_finish_match()
+
+
+func _finish_match() -> void:
+	in_match = false
+	_inputs.clear()
+	for id: int in players:
+		players[id].ready = false
+	var peer := multiplayer.multiplayer_peer
+	if multiplayer.is_server() and peer is ENetMultiplayerPeer:
+		peer.refuse_new_connections = false
+	match_ended.emit()
+
+
 func _add_player(id: int, player_name: String) -> void:
 	var clean := player_name.strip_edges().left(MAX_NAME_LENGTH)
 	if clean.is_empty():
@@ -130,12 +194,32 @@ func _broadcast_players() -> void:
 	players_changed.emit()
 
 
+func _set_peer_timeout(id: int) -> void:
+	var peer := multiplayer.multiplayer_peer
+	if peer is ENetMultiplayerPeer:
+		var packet_peer: ENetPacketPeer = peer.get_peer(id)
+		if packet_peer:
+			packet_peer.set_timeout(PEER_TIMEOUT[0], PEER_TIMEOUT[1], PEER_TIMEOUT[2])
+
+
+func _on_peer_connected(id: int) -> void:
+	if multiplayer.is_server():
+		_set_peer_timeout(id)
+
+
 func _on_peer_disconnected(id: int) -> void:
-	if multiplayer.is_server() and players.erase(id):
+	if not multiplayer.is_server() or not players.erase(id):
+		return
+	_inputs.erase(id)
+	# A match with one player left is over: everyone still here goes back to the lobby.
+	if in_match and players.size() < MIN_PLAYERS:
+		end_match()
+	else:
 		_broadcast_players()
 
 
 func _on_connected_to_server() -> void:
+	_set_peer_timeout(1)
 	_register.rpc_id(1, _local_name)
 	connection_succeeded.emit()
 

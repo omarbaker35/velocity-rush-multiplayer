@@ -17,7 +17,7 @@ Rua’a: final theme, tile art, audio, responsive HUD for speed and rings once t
 
 Dalia: Sonic-style movement beyond the placeholder square, checkpoints, win/lose, export.
 
-Mu’min: disconnect that returns everyone to the lobby without killing the whole app, and a decision on whether Godot should adopt the TCP event server or keep ENet as the only transport.
+Mu’min: a decision on whether Godot should adopt the TCP event server or keep ENet as the only transport.
 
 Omar: keep the key on the agent process, short replies, then the voice bonus.
 

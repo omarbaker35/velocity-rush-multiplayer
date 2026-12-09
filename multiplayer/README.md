@@ -57,7 +57,10 @@ printf '%s\n' '{"event":"player:connect","payload":{"player_id":"p1","name":"Mum
 ```bash
 python3 -m unittest discover -s multiplayer/tests -t .
 GODOT_BIN=/path/to/Godot godot --headless --path . multiplayer/godot/network_smoke.tscn
+godot --headless --path . multiplayer/godot/disconnect_test.tscn
 ```
+
+`disconnect_test` hosts on UDP 7791, launches three client processes, and kills them with SIGKILL mid-match. It checks that the match goes on while two or more players remain, that `end_match()` returns clients to the lobby still connected, that the match ends by itself when the host is left alone, and that the lobby accepts a new client afterwards.
 
 ## Talks to
 
@@ -65,4 +68,6 @@ The UI calls the autoload. The event server speaks `shared` event names only. It
 
 ## Next
 
-Decide with Dalia whether the Godot lobby should emit these TCP events in addition to ENet, or stay on ENet and keep this server as the contract test bed. Add a disconnect path that returns the remaining players to the lobby scene without dropping the whole host when only a client leaves. That last case already removes the leaver’s square on the host; the UI return trip is the missing piece for a client whose process dies.
+Decide with Dalia whether the Godot lobby should emit these TCP events in addition to ENet, or stay on ENet and keep this server as the contract test bed.
+
+Give the host an "End match" button in the game screen that calls `NetworkManager.end_match()` (Rua’a’s screen; the call already exists and is tested).
