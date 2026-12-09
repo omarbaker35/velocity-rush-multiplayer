@@ -3,8 +3,10 @@ extends Node
 ##
 ## 1. SnapshotBuffer against a simulated network (latency, jitter, loss, packets
 ##    out of order), compared with drawing the newest snapshot as it arrives.
-## 2. The real wiring: a host and a client process. The client holds right,
-##    records its own square every frame at 60 fps, and reports back.
+## 2. The real wiring: a host and a client process. The host holds right on
+##    its own square; the client records that square every frame at 60 fps
+##    and reports back. (The client's own square is predicted, not
+##    interpolated: see prediction_test.)
 ##
 ## Run: godot --headless --path . multiplayer/godot/interpolation_test.tscn
 
@@ -131,15 +133,18 @@ func _network_check() -> String:
 	if not await _wait(func() -> bool: return net.can_start()):
 		return "the client never joined and readied"
 	net.start_match()
+	await _seconds(0.5)
+	Input.action_press("ui_right")
+	await _seconds(0.8)
+	Input.action_release("ui_right")
 	if not await _wait(func() -> bool: return not _report.is_empty()):
 		return "the client never reported"
-	var client_id: int = net.players.keys().filter(func(id: int) -> bool: return id != 1)[0]
-	var host_x: float = get_tree().root.get_node("GameScreen/TestLevel/Players/%d" % client_id).position.x
+	var host_x: float = get_tree().root.get_node("GameScreen/TestLevel/Players/1").position.x
 	var frames: int = _report[0]
 	var frozen: int = _report[1]
 	var backward: int = _report[2]
 	var final_x: float = _report[3]
-	print("real client at 60 fps: %d moving frames, %d frozen, %d backwards; final x %.2f (host %.2f)" % [frames, frozen, backward, final_x, host_x])
+	print("client watching the host square at 60 fps: %d moving frames, %d frozen, %d backwards; final x %.2f (host %.2f)" % [frames, frozen, backward, final_x, host_x])
 	if frames < 20:
 		return "the client square barely moved (%d frames)" % frames
 	if backward > 0 or frozen > frames / 20:
@@ -152,26 +157,24 @@ func _network_check() -> String:
 func _run_client() -> void:
 	Engine.max_fps = 60  # draw like a 60 Hz screen
 	net.connection_succeeded.connect(func() -> void: net.set_ready(true))
-	net.match_started.connect(func(_seed: int) -> void: _record_own_square())
+	net.match_started.connect(func(_seed: int) -> void: _record_host_square())
 	net.server_closed.connect(func() -> void: get_tree().quit(0))
 	if net.join_game("Client", "127.0.0.1", PORT) != OK:
 		get_tree().quit(1)
 
 
-func _record_own_square() -> void:
-	var path := "GameScreen/TestLevel/Players/%d" % multiplayer.get_unique_id()
+func _record_host_square() -> void:
+	var path := "GameScreen/TestLevel/Players/1"
 	while get_tree().root.get_node_or_null(path) == null:
 		await get_tree().process_frame
 	var square: Node2D = get_tree().root.get_node(path)
-	await _seconds(0.3)
-	Input.action_press("ui_right")
+	# The host starts moving 0.5 s after the match starts, for 0.8 s.
 	var xs: Array[float] = []
-	var until := Time.get_ticks_msec() + 800
+	var until := Time.get_ticks_msec() + 1800
 	while Time.get_ticks_msec() < until:
 		await get_tree().process_frame
 		xs.append(square.position.x)
-	Input.action_release("ui_right")
-	await _seconds(0.5)
+	await _seconds(0.3)
 	# Count only between the first and last movement the client saw.
 	var first := 1
 	while first < xs.size() and xs[first] == xs[first - 1]:

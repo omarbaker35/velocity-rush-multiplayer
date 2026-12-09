@@ -1,13 +1,13 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/placeholder_player.gd" id="1"]
-[ext_resource type="Script" path="res://multiplayer/src/net_interpolation.gd" id="2"]
+[ext_resource type="Script" path="res://multiplayer/src/net_sync.gd" id="2"]
 
 [sub_resource type="RectangleShape2D" id="shape"]
 size = Vector2(32, 32)
 
 [sub_resource type="SceneReplicationConfig" id="sync"]
-properties/0/path = NodePath("NetInterpolation:net_state")
+properties/0/path = NodePath("NetSync:net_state")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
@@ -32,7 +32,7 @@ offset_right = 60.0
 offset_bottom = -20.0
 horizontal_alignment = 1
 
-[node name="NetInterpolation" type="Node" parent="."]
+[node name="NetSync" type="Node" parent="."]
 script = ExtResource("2")
 
 [node name="Sync" type="MultiplayerSynchronizer" parent="."]
