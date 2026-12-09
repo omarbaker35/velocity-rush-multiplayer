@@ -94,7 +94,7 @@ GODOT_BIN=/path/to/Godot sh scripts/godot_smoke.sh
 | Piece | State |
 |---|---|
 | Godot lobby, spawn, host-authoritative movement | Kept from the existing project |
-| Menus, settings, loading, error, pause, coach box | Starter UI, mock data by default |
+| Role 1 menus, lobby, HUD, pause, coach chat, theme, audio | Wired to NetworkManager, backend and agent through `ServiceBridge` |
 | Players, games, rooms, sessions, health, coach proxy | Runnable API and unit tests |
 | Coach `initialize` / `process` / `get_state` / `reset` | Mock provider, optional OpenAI via env |
 | TCP room events | Runnable and unit tested, not yet driven by the Godot lobby |

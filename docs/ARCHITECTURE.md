@@ -36,7 +36,8 @@ The diagram in the task brief showed the backend in front of multiplayer. That d
 ## What is intentionally not wired yet
 
 - The Godot lobby still speaks ENet. It does not open TCP 7778.
-- Turning off mock data makes the client call `POST /api/rooms` and `POST /api/coach`. Those calls are best-effort. A failed backend does not cancel hosting.
+- The Role 1 screens are wired through `ServiceBridge` (see `ui/README.md`). `POST /api/rooms` and `POST /api/coach` are on by default and best-effort. A failed backend does not cancel hosting.
+- The saved room record still says `max_players` 4 while the Role 1 lobby and `NetworkManager` cap a room at 2.
 - The client does not send `X-Player-Token` yet. Leave `AUTH_REQUIRED` false.
 - A saved room row and a live ENet lobby do not share an id yet.
 
