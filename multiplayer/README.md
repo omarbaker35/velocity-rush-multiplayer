@@ -59,11 +59,14 @@ python3 -m unittest discover -s multiplayer/tests -t .
 GODOT_BIN=/path/to/Godot godot --headless --path . multiplayer/godot/network_smoke.tscn
 godot --headless --path . multiplayer/godot/disconnect_test.tscn
 godot --headless --path . multiplayer/godot/interpolation_test.tscn
+godot --headless --path . multiplayer/godot/prediction_test.tscn
 ```
 
 `disconnect_test` hosts on UDP 7791, launches three client processes, and kills them with SIGKILL mid-match. It checks that the match goes on while two or more players remain, that `end_match()` returns clients to the lobby still connected, that the match ends by itself when the host is left alone, and that the lobby accepts a new client afterwards.
 
-`interpolation_test` first runs `SnapshotBuffer` on a simulated network (20–50 ms latency, 5% loss, out-of-order packets) and compares it with drawing the newest snapshot. Then it hosts on UDP 7792 with one client process at 60 fps and checks that the client sees its square move every frame and settle where the host has it.
+`interpolation_test` first runs `SnapshotBuffer` on a simulated network (20–50 ms latency, 5% loss, out-of-order packets) and compares it with drawing the newest snapshot. Then it hosts on UDP 7792 with one client process at 60 fps and checks that the client sees the host's square move every frame and settle where the host has it.
+
+`prediction_test` runs a real `NetSync` in owner mode against a simulated host 100 ms away each way, through `NetworkManager`'s real input queue, with 10% of input packets lost. The square must move on the tick the key goes down, with no correction while the host agrees and exactly one after a host-side knockback. Then it hosts on UDP 7793 with one client process: the client runs and jumps with no correction at all, and follows when the host shoves its square.
 
 ## Talks to
 
