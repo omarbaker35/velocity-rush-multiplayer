@@ -2,8 +2,9 @@ extends Node
 ## The online match flow through the real Role 1 screens, host and client
 ## processes: Lobby -> OnlineRace -> Lobby.
 ##
-## 1. The host ends the match: both peers return to the lobby's room view,
-##    still connected, with both players listed.
+## 1. The client runs at top speed: its HUD reads that speed every frame,
+##    without BOOST. Then the host ends the match: both peers return to the
+##    lobby's room view, still connected, with both players listed.
 ## 2. A second match; the client crashes: the host returns to its room view,
 ##    still hosting, alone.
 ## Every engine error in either process counts as a failure, so a despawn for
@@ -36,6 +37,8 @@ var net: Node
 var _errors := ErrorCounter.new()
 var _client_pid := 0
 var _report: Array = []
+var _speed_report: Array = []
+var _measured := false
 
 
 func _ready() -> void:
@@ -77,9 +80,20 @@ func _host_steps() -> String:
 	if not await _wait(func() -> bool: return net.players.size() == 2):
 		return "the client never joined"
 
-	# 1. Host ends the match.
+	# 1. The client runs and reads its HUD; the host stands still.
 	if not await _race(lobby):
 		return "the first race did not start with two squares"
+	if not await _wait(func() -> bool: return not _speed_report.is_empty()):
+		return "the client never reported its HUD speed"
+	print("client HUD while running: %s on %d of %d frames, BOOST on %d" % _speed_report)
+	if _speed_report[0] != "030" or _speed_report[1] != _speed_report[2]:
+		return "the client HUD did not hold its top speed (300 px/s shows as 030)"
+	if _speed_report[3] > 0:
+		return "the HUD showed BOOST at plain top speed"
+	var hud: Node = get_tree().root.get_node("OnlineRace").get_node("%HUD")
+	if hud._speed_label.text != "000" or hud._boost_label.visible:
+		return "the idle host's HUD shows %s, BOOST %s" % [hud._speed_label.text, hud._boost_label.visible]
+	# Then the host ends the match.
 	net.end_match()
 	var level := get_tree().root.get_node_or_null("OnlineRace/Level")
 	if level != null and not level.is_queued_for_deletion():
@@ -129,6 +143,7 @@ func _race(lobby: LobbyScreen) -> bool:
 func _run_client() -> void:
 	var lobby := await _open_lobby()
 	net.connection_succeeded.connect(func() -> void: _current_lobby().ready_changed.emit(true))
+	net.match_started.connect(func(_seed: int) -> void: _measure_hud_speed())
 	net.match_ended.connect(_on_client_match_ended)
 	net.server_closed.connect(func() -> void: get_tree().quit(0))
 	lobby.join_requested.emit("Client", "127.0.0.1", PORT)
@@ -150,6 +165,38 @@ func _on_client_match_ended() -> void:
 @rpc("any_peer", "call_remote", "reliable")
 func _send_report(report: Array) -> void:
 	_report = report
+
+
+## First match only: hold right, then read the HUD's speed for 20 frames.
+func _measure_hud_speed() -> void:
+	if _measured:
+		return
+	_measured = true
+	var path := "OnlineRace/Level/Players/%d" % multiplayer.get_unique_id()
+	await _wait(func() -> bool: return get_tree().root.get_node_or_null(path) != null)
+	var hud: Node = get_tree().root.get_node("OnlineRace").get_node("%HUD")
+	await _seconds(0.4)  # land first
+	Input.action_press("ui_right")
+	await _seconds(0.2)  # up to speed
+	var values := {}
+	var at_top := 0
+	var boost := 0
+	for i in 20:
+		await get_tree().process_frame
+		var text: String = hud._speed_label.text
+		values[text] = true
+		if text == "030":
+			at_top += 1
+		if hud._boost_label.visible:
+			boost += 1
+	Input.action_release("ui_right")
+	var shown: String = "030" if at_top > 0 else str(values.keys())
+	_send_speed_report.rpc_id(1, [shown, at_top, 20, boost])
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _send_speed_report(report: Array) -> void:
+	_speed_report = report
 
 
 # --- helpers ------------------------------------------------------------------
