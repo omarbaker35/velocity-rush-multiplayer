@@ -33,8 +33,9 @@ A peer that goes silent (crashed process, pulled cable) is dropped after 3–6 s
 ## Movement sync (placeholder player)
 
 - `TestLevel` spawns one `PlaceholderPlayer` per lobby entry through `MultiplayerSpawner`.
-- The owner sends input to the host every physics tick; only the host simulates; `MultiplayerSynchronizer` sends positions back.
+- The owner sends input to the host every physics tick; only the host simulates.
+- The host stamps each position with its clock (`NetInterpolation.net_state`, about 60 per second). Clients draw every square 50 ms in the past, blending between the two snapshots around that moment (`multiplayer/src/snapshot_buffer.gd`). Jitter, lost packets and out-of-order packets no longer show as stutter. A jump over 200 px snaps instead of sliding.
 - Controls: arrow keys and Space.
-- No client-side prediction or interpolation yet, so clients will feel network latency.
+- No client-side prediction yet. Your own square answers your keys after the round trip plus the 50 ms delay.
 
-To plug in Role 2's player: take `peer_id` and `display_name`, call `NetworkManager.send_input()` only on the owning peer, simulate only on the host from `NetworkManager.get_input(peer_id)`, and replicate whatever state animations need. Do not send input with an RPC on the player node: when a match ends, packets still in flight would target a node the host has already freed.
+To plug in Role 2's player: take `peer_id` and `display_name`, call `NetworkManager.send_input()` only on the owning peer, simulate only on the host from `NetworkManager.get_input(peer_id)`, and replicate whatever state animations need. For position, keep the `NetInterpolation` child and replicate `NetInterpolation:net_state`, not `.:position`: replicating both makes the square fight between two positions. Do not send input with an RPC on the player node: when a match ends, packets still in flight would target a node the host has already freed.

@@ -58,9 +58,12 @@ printf '%s\n' '{"event":"player:connect","payload":{"player_id":"p1","name":"Mum
 python3 -m unittest discover -s multiplayer/tests -t .
 GODOT_BIN=/path/to/Godot godot --headless --path . multiplayer/godot/network_smoke.tscn
 godot --headless --path . multiplayer/godot/disconnect_test.tscn
+godot --headless --path . multiplayer/godot/interpolation_test.tscn
 ```
 
 `disconnect_test` hosts on UDP 7791, launches three client processes, and kills them with SIGKILL mid-match. It checks that the match goes on while two or more players remain, that `end_match()` returns clients to the lobby still connected, that the match ends by itself when the host is left alone, and that the lobby accepts a new client afterwards.
+
+`interpolation_test` first runs `SnapshotBuffer` on a simulated network (20–50 ms latency, 5% loss, out-of-order packets) and compares it with drawing the newest snapshot. Then it hosts on UDP 7792 with one client process at 60 fps and checks that the client sees its square move every frame and settle where the host has it.
 
 ## Talks to
 
