@@ -40,10 +40,11 @@ func _ready() -> void:
 	multiplayer.server_disconnected.connect(_on_server_disconnected)
 
 
-func host_game(player_name: String, port: int = DEFAULT_PORT) -> Error:
+## `max_players` counts the host. The Role 1 lobby shows two seats and passes 2.
+func host_game(player_name: String, port: int = DEFAULT_PORT, max_players: int = MAX_PLAYERS) -> Error:
 	leave_game()
 	var peer := ENetMultiplayerPeer.new()
-	var error := peer.create_server(port, MAX_PLAYERS - 1)
+	var error := peer.create_server(port, clampi(max_players, 2, MAX_PLAYERS) - 1)
 	if error != OK:
 		return error
 	multiplayer.multiplayer_peer = peer

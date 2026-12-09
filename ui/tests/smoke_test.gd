@@ -1,8 +1,15 @@
 extends Node
 
+const SETTINGS := preload("res://ui/services/settings_store.gd")
+
 
 func _ready() -> void:
 	var errors: Array[String] = []
+	# This test checks the offline roster, so run in mock mode and restore after.
+	var saved: Dictionary = SETTINGS.load_settings()
+	var mocked := saved.duplicate()
+	mocked.use_mock = true
+	SETTINGS.save_settings(mocked)
 	var menu: Node = load("res://ui/screens/main_menu.tscn").instantiate()
 	add_child(menu)
 	if menu.get_node_or_null("%PlayButton") == null:
@@ -39,6 +46,7 @@ func _ready() -> void:
 	failure.set_message("Connection failed.")
 	if failure.get_node("%Message").text != "Connection failed.":
 		errors.append("error screen did not keep the message")
+	SETTINGS.save_settings(saved)
 	if errors.is_empty():
 		print("SMOKE_OK")
 		get_tree().quit(0)

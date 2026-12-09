@@ -1,0 +1,520 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/art/theme/velocity_rush_theme.tres" id="1_velocity_rus"]
+[ext_resource type="Script" path="res://scripts/ui/lobby.gd" id="2_lobby"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/MenuBackground.tscn" id="3_MenuBackgrou"]
+[ext_resource type="Texture2D" path="res://assets/art/icons/icon_back.png" id="4_icon_back"]
+[ext_resource type="Texture2D" path="res://assets/art/icons/icon_wifi.png" id="5_icon_wifi"]
+[ext_resource type="Texture2D" path="res://assets/art/icons/icon_user.png" id="6_icon_user"]
+[ext_resource type="Texture2D" path="res://assets/art/icons/icon_host.png" id="7_icon_host"]
+[ext_resource type="Texture2D" path="res://assets/art/icons/icon_join.png" id="8_icon_join"]
+[ext_resource type="Texture2D" path="res://assets/art/icons/icon_flag.png" id="9_icon_flag"]
+[ext_resource type="Texture2D" path="res://assets/art/icons/icon_exit.png" id="10_icon_exit"]
+[ext_resource type="Texture2D" path="res://assets/art/icons/icon_cross.png" id="11_icon_cross"]
+[ext_resource type="Script" path="res://scripts/ui/mock/mock_lobby_backend.gd" id="12_mock_lobby_b"]
+
+[node name="Lobby" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+theme = ExtResource("1_velocity_rus")
+script = ExtResource("2_lobby")
+
+[node name="Background" parent="." instance=ExtResource("3_MenuBackgrou")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.043, 0.063, 0.188, 0.35)
+
+[node name="TopBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 1
+theme_type_variation = &"TopBarPanel"
+
+[node name="HBox" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="BackButton" type="Button" parent="TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "BACK"
+theme_type_variation = &"GhostButton"
+icon = ExtResource("4_icon_back")
+
+[node name="Title" type="Label" parent="TopBar/HBox"]
+layout_mode = 2
+text = "MULTIPLAYER LOBBY"
+theme_type_variation = &"HeaderLabel"
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="TopBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StatusBadge" type="PanelContainer" parent="TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HUDPanel"
+size_flags_vertical = 4
+
+[node name="HBox" type="HBoxContainer" parent="TopBar/HBox/StatusBadge"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StatusDot" type="ColorRect" parent="TopBar/HBox/StatusBadge/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(12, 12)
+size_flags_vertical = 4
+color = Color(0.604, 0.639, 0.839, 1.0)
+
+[node name="WifiIcon" type="TextureRect" parent="TopBar/HBox/StatusBadge/HBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 24)
+size_flags_vertical = 4
+texture = ExtResource("5_icon_wifi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatusLabel" type="Label" parent="TopBar/HBox/StatusBadge/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "OFFLINE"
+theme_type_variation = &"HUDCaption"
+
+[node name="ConnectPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -205.0
+offset_right = 450.0
+offset_bottom = 265.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="ConnectPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="Label" parent="ConnectPanel/VBox"]
+layout_mode = 2
+text = "JOIN THE RACE"
+theme_type_variation = &"HeaderLabel"
+horizontal_alignment = 1
+
+[node name="NameRow" type="HBoxContainer" parent="ConnectPanel/VBox"]
+layout_mode = 2
+
+[node name="UserIcon" type="TextureRect" parent="ConnectPanel/VBox/NameRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(28, 28)
+size_flags_vertical = 4
+texture = ExtResource("6_icon_user")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameCaption" type="Label" parent="ConnectPanel/VBox/NameRow"]
+layout_mode = 2
+text = "YOUR NAME"
+theme_type_variation = &"HUDCaption"
+custom_minimum_size = Vector2(150, 0)
+vertical_alignment = 1
+
+[node name="NameEdit" type="LineEdit" parent="ConnectPanel/VBox/NameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Enter your racer name"
+max_length = 16
+
+[node name="Columns" type="HBoxContainer" parent="ConnectPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="HostCard" type="PanelContainer" parent="ConnectPanel/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardPanel"
+
+[node name="VBox" type="VBoxContainer" parent="ConnectPanel/VBox/Columns/HostCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="ConnectPanel/VBox/Columns/HostCard/VBox"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="ConnectPanel/VBox/Columns/HostCard/VBox/HeaderRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(32, 32)
+size_flags_vertical = 4
+texture = ExtResource("7_icon_host")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Header" type="Label" parent="ConnectPanel/VBox/Columns/HostCard/VBox/HeaderRow"]
+layout_mode = 2
+text = "HOST GAME"
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+
+[node name="Help" type="Label" parent="ConnectPanel/VBox/Columns/HostCard/VBox"]
+layout_mode = 2
+text = "Create a room. Friends join with your IP address."
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+
+[node name="MaxRow" type="HBoxContainer" parent="ConnectPanel/VBox/Columns/HostCard/VBox"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="ConnectPanel/VBox/Columns/HostCard/VBox/MaxRow"]
+layout_mode = 2
+text = "MAX PLAYERS"
+theme_type_variation = &"HUDCaption"
+custom_minimum_size = Vector2(140, 0)
+vertical_alignment = 1
+
+[node name="MaxPlayersOption" type="OptionButton" parent="ConnectPanel/VBox/Columns/HostCard/VBox/MaxRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+
+[node name="PortRow" type="HBoxContainer" parent="ConnectPanel/VBox/Columns/HostCard/VBox"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="ConnectPanel/VBox/Columns/HostCard/VBox/PortRow"]
+layout_mode = 2
+text = "PORT"
+theme_type_variation = &"HUDCaption"
+custom_minimum_size = Vector2(140, 0)
+vertical_alignment = 1
+
+[node name="HostPortEdit" type="LineEdit" parent="ConnectPanel/VBox/Columns/HostCard/VBox/PortRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "7000"
+max_length = 5
+
+[node name="Spacer" type="Control" parent="ConnectPanel/VBox/Columns/HostCard/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HostButton" type="Button" parent="ConnectPanel/VBox/Columns/HostCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "HOST GAME"
+theme_type_variation = &"PrimaryButton"
+icon = ExtResource("7_icon_host")
+
+[node name="JoinCard" type="PanelContainer" parent="ConnectPanel/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardPanel"
+
+[node name="VBox" type="VBoxContainer" parent="ConnectPanel/VBox/Columns/JoinCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="ConnectPanel/VBox/Columns/JoinCard/VBox"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="ConnectPanel/VBox/Columns/JoinCard/VBox/HeaderRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(32, 32)
+size_flags_vertical = 4
+texture = ExtResource("8_icon_join")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Header" type="Label" parent="ConnectPanel/VBox/Columns/JoinCard/VBox/HeaderRow"]
+layout_mode = 2
+text = "JOIN GAME"
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+
+[node name="Help" type="Label" parent="ConnectPanel/VBox/Columns/JoinCard/VBox"]
+layout_mode = 2
+text = "Type the host's IP address (same Wi-Fi / LAN)."
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+
+[node name="IpRow" type="HBoxContainer" parent="ConnectPanel/VBox/Columns/JoinCard/VBox"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="ConnectPanel/VBox/Columns/JoinCard/VBox/IpRow"]
+layout_mode = 2
+text = "IP ADDRESS"
+theme_type_variation = &"HUDCaption"
+custom_minimum_size = Vector2(140, 0)
+vertical_alignment = 1
+
+[node name="IpEdit" type="LineEdit" parent="ConnectPanel/VBox/Columns/JoinCard/VBox/IpRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "192.168.1.20"
+max_length = 64
+
+[node name="PortRow" type="HBoxContainer" parent="ConnectPanel/VBox/Columns/JoinCard/VBox"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="ConnectPanel/VBox/Columns/JoinCard/VBox/PortRow"]
+layout_mode = 2
+text = "PORT"
+theme_type_variation = &"HUDCaption"
+custom_minimum_size = Vector2(140, 0)
+vertical_alignment = 1
+
+[node name="JoinPortEdit" type="LineEdit" parent="ConnectPanel/VBox/Columns/JoinCard/VBox/PortRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "7000"
+max_length = 5
+
+[node name="Spacer" type="Control" parent="ConnectPanel/VBox/Columns/JoinCard/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="JoinButton" type="Button" parent="ConnectPanel/VBox/Columns/JoinCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "JOIN GAME"
+icon = ExtResource("8_icon_join")
+
+[node name="ConnectError" type="Label" parent="ConnectPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+theme_type_variation = &"ErrorLabel"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ConnectingPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -120.0
+offset_right = 260.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="ConnectingPanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="WifiIcon" type="TextureRect" parent="ConnectingPanel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(64, 64)
+size_flags_vertical = 4
+texture = ExtResource("5_icon_wifi")
+expand_mode = 1
+stretch_mode = 5
+size_flags_horizontal = 4
+
+[node name="ConnectingLabel" type="Label" parent="ConnectingPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Connecting..."
+theme_type_variation = &"HUDCaption"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="ConnectingPanel/VBox"]
+layout_mode = 2
+text = "Waiting for the network..."
+theme_type_variation = &"MutedLabel"
+horizontal_alignment = 1
+
+[node name="CancelConnectButton" type="Button" parent="ConnectingPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "CANCEL"
+theme_type_variation = &"GhostButton"
+size_flags_horizontal = 4
+
+[node name="RoomPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 40.0
+offset_top = 92.0
+offset_right = -40.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="RoomPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="RoomPanel/VBox"]
+layout_mode = 2
+
+[node name="FlagIcon" type="TextureRect" parent="RoomPanel/VBox/HeaderRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(32, 32)
+size_flags_vertical = 4
+texture = ExtResource("9_icon_flag")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RoomTitle" type="Label" parent="RoomPanel/VBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "YOUR ROOM"
+theme_type_variation = &"HeaderLabel"
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="RoomPanel/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RoomMaxRow" type="HBoxContainer" parent="RoomPanel/VBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="RoomPanel/VBox/HeaderRow/RoomMaxRow"]
+layout_mode = 2
+text = "MAX"
+theme_type_variation = &"HUDCaption"
+vertical_alignment = 1
+
+[node name="RoomMaxPlayersOption" type="OptionButton" parent="RoomPanel/VBox/HeaderRow/RoomMaxRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(170, 0)
+theme_override_font_sizes/font_size = 16
+
+[node name="PlayerCountLabel" type="Label" parent="RoomPanel/VBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1 / 2 PLAYERS"
+theme_type_variation = &"HUDValue"
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+
+[node name="AddressLabel" type="Label" parent="RoomPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+theme_type_variation = &"MutedLabel"
+
+[node name="CardScroll" type="ScrollContainer" parent="RoomPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PlayerCards" type="HFlowContainer" parent="RoomPanel/VBox/CardScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="WaitingLabel" type="Label" parent="RoomPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "WAITING FOR PLAYERS..."
+theme_type_variation = &"HUDCaption"
+horizontal_alignment = 1
+
+[node name="BottomRow" type="HBoxContainer" parent="RoomPanel/VBox"]
+layout_mode = 2
+
+[node name="DisconnectButton" type="Button" parent="RoomPanel/VBox/BottomRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "LEAVE ROOM"
+theme_type_variation = &"DangerButton"
+icon = ExtResource("10_icon_exit")
+
+[node name="Spacer" type="Control" parent="RoomPanel/VBox/BottomRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ReadyButton" type="Button" parent="RoomPanel/VBox/BottomRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "NOT READY"
+theme_type_variation = &"ReadyToggle"
+icon = ExtResource("11_icon_cross")
+toggle_mode = true
+custom_minimum_size = Vector2(230, 0)
+
+[node name="StartRaceButton" type="Button" parent="RoomPanel/VBox/BottomRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "START RACE"
+theme_type_variation = &"PrimaryButton"
+icon = ExtResource("9_icon_flag")
+disabled = true
+
+[node name="Toast" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -320.0
+offset_top = -96.0
+offset_right = 320.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"InfoPanel"
+mouse_filter = 2
+
+[node name="ToastLabel" type="Label" parent="Toast"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="MockBackend" type="Node" parent="."]
+script = ExtResource("12_mock_lobby_b")

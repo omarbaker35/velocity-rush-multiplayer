@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/components/leaderboard_row.gd" id="1_leaderboard_"]
+[ext_resource type="Texture2D" path="res://assets/art/icons/icon_trophy.png" id="2_icon_trophy"]
+[ext_resource type="Texture2D" path="res://assets/art/avatars/avatar_1_blue.png" id="3_avatar_1_blu"]
+[ext_resource type="Texture2D" path="res://assets/art/icons/icon_ring.png" id="4_icon_ring"]
+
+[node name="LeaderboardRow" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 56)
+offset_right = 640.0
+offset_bottom = 56.0
+theme_type_variation = &"RowPanel"
+texture_filter = 1
+script = ExtResource("1_leaderboard_")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PositionLabel" type="Label" parent="HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1ST"
+theme_type_variation = &"HUDValue"
+custom_minimum_size = Vector2(80, 0)
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+
+[node name="Trophy" type="TextureRect" parent="HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(28, 28)
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("2_icon_trophy")
+
+[node name="Avatar" type="TextureRect" parent="HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(40, 40)
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("3_avatar_1_blu")
+
+[node name="NameLabel" type="Label" parent="HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Player"
+theme_type_variation = &"NameLabel"
+size_flags_horizontal = 3
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="TimeLabel" type="Label" parent="HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "00:00.00"
+theme_type_variation = &"HUDValue"
+custom_minimum_size = Vector2(150, 0)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 2
+
+[node name="RingIcon" type="TextureRect" parent="HBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(22, 22)
+size_flags_vertical = 4
+texture = ExtResource("4_icon_ring")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RingsLabel" type="Label" parent="HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+theme_type_variation = &"HUDValue"
+custom_minimum_size = Vector2(50, 0)
+theme_override_font_sizes/font_size = 16

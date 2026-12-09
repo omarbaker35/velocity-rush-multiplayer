@@ -1,0 +1,236 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/art/theme/velocity_rush_theme.tres" id="1_velocity_rus"]
+[ext_resource type="Script" path="res://scripts/ui/settings_menu.gd" id="2_settings_men"]
+[ext_resource type="Texture2D" path="res://assets/art/icons/icon_gear.png" id="3_icon_gear"]
+[ext_resource type="Texture2D" path="res://assets/art/icons/icon_volume.png" id="4_icon_volume"]
+[ext_resource type="Texture2D" path="res://assets/art/icons/icon_back.png" id="5_icon_back"]
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+process_mode = 3
+theme = ExtResource("1_velocity_rus")
+script = ExtResource("2_settings_men")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.043, 0.063, 0.188, 0.75)
+
+[node name="SettingsPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -300.0
+offset_right = 320.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleRow" type="HBoxContainer" parent="SettingsPanel/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="GearIcon" type="TextureRect" parent="SettingsPanel/VBox/TitleRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(36, 36)
+size_flags_vertical = 4
+texture = ExtResource("3_icon_gear")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="SettingsPanel/VBox/TitleRow"]
+layout_mode = 2
+text = "SETTINGS"
+theme_type_variation = &"HeaderLabel"
+
+[node name="AudioHeader" type="Label" parent="SettingsPanel/VBox"]
+layout_mode = 2
+text = "AUDIO"
+theme_type_variation = &"SubHeaderLabel"
+
+[node name="AudioGrid" type="GridContainer" parent="SettingsPanel/VBox"]
+layout_mode = 2
+columns = 4
+
+[node name="MasterIcon" type="TextureRect" parent="SettingsPanel/VBox/AudioGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 24)
+size_flags_vertical = 4
+texture = ExtResource("4_icon_volume")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MasterLabel" type="Label" parent="SettingsPanel/VBox/AudioGrid"]
+layout_mode = 2
+text = "MASTER"
+theme_type_variation = &"HUDCaption"
+custom_minimum_size = Vector2(110, 0)
+
+[node name="MasterSlider" type="HSlider" parent="SettingsPanel/VBox/AudioGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 28)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+step = 1.0
+value = 80.0
+
+[node name="MasterValue" type="Label" parent="SettingsPanel/VBox/AudioGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "80%"
+theme_type_variation = &"HUDCaption"
+custom_minimum_size = Vector2(64, 0)
+horizontal_alignment = 2
+
+[node name="MusicIcon" type="TextureRect" parent="SettingsPanel/VBox/AudioGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 24)
+size_flags_vertical = 4
+texture = ExtResource("4_icon_volume")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MusicLabel" type="Label" parent="SettingsPanel/VBox/AudioGrid"]
+layout_mode = 2
+text = "MUSIC"
+theme_type_variation = &"HUDCaption"
+custom_minimum_size = Vector2(110, 0)
+
+[node name="MusicSlider" type="HSlider" parent="SettingsPanel/VBox/AudioGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 28)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+step = 1.0
+value = 80.0
+
+[node name="MusicValue" type="Label" parent="SettingsPanel/VBox/AudioGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "80%"
+theme_type_variation = &"HUDCaption"
+custom_minimum_size = Vector2(64, 0)
+horizontal_alignment = 2
+
+[node name="SfxIcon" type="TextureRect" parent="SettingsPanel/VBox/AudioGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 24)
+size_flags_vertical = 4
+texture = ExtResource("4_icon_volume")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SfxLabel" type="Label" parent="SettingsPanel/VBox/AudioGrid"]
+layout_mode = 2
+text = "EFFECTS"
+theme_type_variation = &"HUDCaption"
+custom_minimum_size = Vector2(110, 0)
+
+[node name="SfxSlider" type="HSlider" parent="SettingsPanel/VBox/AudioGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 28)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+step = 1.0
+value = 80.0
+
+[node name="SfxValue" type="Label" parent="SettingsPanel/VBox/AudioGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "80%"
+theme_type_variation = &"HUDCaption"
+custom_minimum_size = Vector2(64, 0)
+horizontal_alignment = 2
+
+[node name="DisplayHeader" type="Label" parent="SettingsPanel/VBox"]
+layout_mode = 2
+text = "DISPLAY"
+theme_type_variation = &"SubHeaderLabel"
+
+[node name="FullscreenCheck" type="CheckButton" parent="SettingsPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="VsyncCheck" type="CheckButton" parent="SettingsPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "V-Sync"
+button_pressed = true
+
+[node name="ShakeCheck" type="CheckButton" parent="SettingsPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Screen shake"
+button_pressed = true
+
+[node name="PlayerHeader" type="Label" parent="SettingsPanel/VBox"]
+layout_mode = 2
+text = "PLAYER"
+theme_type_variation = &"SubHeaderLabel"
+
+[node name="NameRow" type="HBoxContainer" parent="SettingsPanel/VBox"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="SettingsPanel/VBox/NameRow"]
+layout_mode = 2
+text = "NAME"
+theme_type_variation = &"HUDCaption"
+custom_minimum_size = Vector2(110, 0)
+vertical_alignment = 1
+
+[node name="NameEdit" type="LineEdit" parent="SettingsPanel/VBox/NameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Your racer name"
+max_length = 16
+
+[node name="Gap" type="Control" parent="SettingsPanel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 8)
+
+[node name="Buttons" type="HBoxContainer" parent="SettingsPanel/VBox"]
+layout_mode = 2
+
+[node name="ResetButton" type="Button" parent="SettingsPanel/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "RESET"
+theme_type_variation = &"GhostButton"
+
+[node name="Spacer" type="Control" parent="SettingsPanel/VBox/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BackButton" type="Button" parent="SettingsPanel/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "BACK"
+theme_type_variation = &"PrimaryButton"
+icon = ExtResource("5_icon_back")

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="Poppins, Arial, sans-serif">
+<rect width="1600" height="900" fill="#0B1030"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#DCE1F5"/></marker></defs>
+<text x="40" y="60" font-size="34" font-weight="700" fill="#FFC93C">VELOCITY RUSH — SCREEN FLOW</text>
+<line x1="235" y1="430" x2="1035" y2="430" stroke="#DCE1F5" stroke-width="3"  marker-end="url(#a)"/>
+<text x="635" y="422" font-size="15" fill="#F4F6FF" text-anchor="middle">Single Player</text>
+<line x1="235" y1="430" x2="635" y2="260" stroke="#DCE1F5" stroke-width="3"  marker-end="url(#a)"/>
+<text x="435" y="337" font-size="15" fill="#F4F6FF" text-anchor="middle">Multiplayer</text>
+<line x1="235" y1="430" x2="235" y2="690" stroke="#DCE1F5" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#a)"/>
+<text x="235" y="552" font-size="15" fill="#F4F6FF" text-anchor="middle">Settings</text>
+<line x1="235" y1="430" x2="235" y2="210" stroke="#DCE1F5" stroke-width="3"  marker-end="url(#a)"/>
+<text x="235" y="312" font-size="15" fill="#F4F6FF" text-anchor="middle">Exit</text>
+<line x1="635" y1="260" x2="1035" y2="430" stroke="#DCE1F5" stroke-width="3"  marker-end="url(#a)"/>
+<text x="835" y="337" font-size="15" fill="#F4F6FF" text-anchor="middle">Start Race</text>
+<line x1="1035" y1="430" x2="1035" y2="690" stroke="#DCE1F5" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#a)"/>
+<text x="1035" y="552" font-size="15" fill="#F4F6FF" text-anchor="middle">Esc</text>
+<line x1="1035" y1="430" x2="1415" y2="690" stroke="#DCE1F5" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#a)"/>
+<text x="1225" y="552" font-size="15" fill="#F4F6FF" text-anchor="middle">Coach</text>
+<line x1="1035" y1="690" x2="1415" y2="690" stroke="#DCE1F5" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#a)"/>
+<text x="1225" y="682" font-size="15" fill="#F4F6FF" text-anchor="middle">AI Coach</text>
+<line x1="1035" y1="690" x2="235" y2="690" stroke="#DCE1F5" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#a)"/>
+<text x="635" y="682" font-size="15" fill="#F4F6FF" text-anchor="middle">Settings</text>
+<line x1="1035" y1="430" x2="1415" y2="260" stroke="#DCE1F5" stroke-width="3"  marker-end="url(#a)"/>
+<text x="1225" y="337" font-size="15" fill="#F4F6FF" text-anchor="middle">Finish</text>
+<line x1="1415" y1="260" x2="635" y2="260" stroke="#DCE1F5" stroke-width="3"  marker-end="url(#a)"/>
+<text x="1025" y="252" font-size="15" fill="#F4F6FF" text-anchor="middle">Back to Lobby</text>
+<line x1="1035" y1="690" x2="235" y2="430" stroke="#DCE1F5" stroke-width="3"  marker-end="url(#a)"/>
+<text x="635" y="552" font-size="15" fill="#F4F6FF" text-anchor="middle">Quit</text>
+<rect x="120" y="380" width="230" height="100" rx="14" fill="#2E8BFF" stroke="#0B1030" stroke-width="4"/>
+<text x="235.0" y="437" font-size="20" font-weight="700" fill="#0B1030" text-anchor="middle">MAIN MENU</text>
+<rect x="120" y="640" width="230" height="100" rx="14" fill="#2A3170" stroke="#0B1030" stroke-width="4"/>
+<text x="235.0" y="697" font-size="20" font-weight="700" fill="#0B1030" text-anchor="middle">SETTINGS</text>
+<rect x="520" y="210" width="230" height="100" rx="14" fill="#FF3E8A" stroke="#0B1030" stroke-width="4"/>
+<text x="635.0" y="255" font-size="20" font-weight="700" fill="#0B1030" text-anchor="middle">MULTIPLAYER</text>
+<text x="635.0" y="279" font-size="20" font-weight="700" fill="#0B1030" text-anchor="middle">LOBBY</text>
+<rect x="920" y="380" width="230" height="100" rx="14" fill="#3DDC6B" stroke="#0B1030" stroke-width="4"/>
+<text x="1035.0" y="425" font-size="20" font-weight="700" fill="#0B1030" text-anchor="middle">GAMEPLAY</text>
+<text x="1035.0" y="449" font-size="20" font-weight="700" fill="#0B1030" text-anchor="middle">+ HUD</text>
+<rect x="920" y="640" width="230" height="100" rx="14" fill="#FF7A1A" stroke="#0B1030" stroke-width="4"/>
+<text x="1035.0" y="697" font-size="20" font-weight="700" fill="#0B1030" text-anchor="middle">PAUSE MENU</text>
+<rect x="1300" y="640" width="230" height="100" rx="14" fill="#3FE0FF" stroke="#0B1030" stroke-width="4"/>
+<text x="1415.0" y="685" font-size="20" font-weight="700" fill="#0B1030" text-anchor="middle">AI COACH</text>
+<text x="1415.0" y="709" font-size="20" font-weight="700" fill="#0B1030" text-anchor="middle">CHAT</text>
+<rect x="1300" y="210" width="230" height="100" rx="14" fill="#FFC93C" stroke="#0B1030" stroke-width="4"/>
+<text x="1415.0" y="255" font-size="20" font-weight="700" fill="#0B1030" text-anchor="middle">GAME OVER /</text>
+<text x="1415.0" y="279" font-size="20" font-weight="700" fill="#0B1030" text-anchor="middle">RESULTS</text>
+<rect x="120" y="160" width="230" height="100" rx="14" fill="#FF4B4B" stroke="#0B1030" stroke-width="4"/>
+<text x="235.0" y="217" font-size="20" font-weight="700" fill="#0B1030" text-anchor="middle">EXIT GAME</text>
+</svg>
