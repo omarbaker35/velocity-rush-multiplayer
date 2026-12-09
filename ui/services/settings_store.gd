@@ -9,7 +9,7 @@ static func defaults() -> Dictionary:
 		"player_name": "Player",
 		"backend_url": "http://127.0.0.1:8000",
 		"agent_url": "http://127.0.0.1:8001",
-		"use_mock": true,
+		"use_mock": false,
 	}
 
 

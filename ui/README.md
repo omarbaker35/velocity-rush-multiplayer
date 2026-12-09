@@ -25,15 +25,31 @@ ui/
 └── tests/         headless scene smoke test
 ```
 
+## Role 1 screens and service integration
+
+The game now starts at Rua'a's Role 1 menu, `scenes/ui/MainMenu.tscn` (screens in `scenes/ui`, scripts in `scripts/ui`, art and audio in `assets/`, API in `docs/INTEGRATION.md`). Those screens are not edited. The `ServiceBridge` autoload (`ui/integration/service_bridge.gd`) attaches a `ServiceLink` child to each screen as it enters the tree and turns off that screen's mock:
+
+| Screen | Link | Connected to |
+|---|---|---|
+| `LobbyScreen` | `lobby_link.gd` | `NetworkManager` host/join/ready/start/leave on UDP 7777 (two seats), plus `ApiClient.create_room` (best effort) |
+| `CoachChat` | `coach_link.gd` | `AIService.ask` -> backend `POST /api/coach` -> agent. Shows an error with Retry when it falls back to an offline tip |
+| `SettingsMenu` | bridge | Copies the player name into `SettingsStore`, which the services read |
+
+When the host starts, every peer adds `ui/integration/online_race.tscn` at `/root/OnlineRace`: the networked `TestLevel` with the Role 1 HUD, Pause and CoachChat. The HUD shows timer, speed, position and progress from the replicated players. Rings and a finish line are not in the game yet. Single Player still opens Rua'a's mock race (`RacePreview.tscn`), but its coach is real.
+
+`SettingsStore.use_mock` now defaults to `false`. `ApiClient` and `AIService` still fall back to offline data when the backend is down. `scenes/ui/UIPreview.tscn` keeps its mocks for UI testing.
+
+Test: `godot --headless --path . ui/tests/integration_smoke.tscn` (also in `scripts/godot_smoke.sh`).
+
 ## Technology
 
 Godot 4, GDScript, Control nodes. No extra UI framework.
 
 ## Run
 
-Open the repository in Godot 4.3+ and press F5. The main scene is `ui/screens/main_menu.tscn`. The roster shows four sample players without the backend.
+Open the repository in Godot 4.3+ and press F5. The main scene is `scenes/ui/MainMenu.tscn`. Start `sh scripts/start_services.sh` for real coach answers and room records. Without it the game still runs on offline fallbacks.
 
-To call the real backend, open Settings, turn off "Use offline mock data", save, and start `python3 -m backend.src.main`.
+The older starter screens are still in `ui/screens/` and are used by `ui/tests/smoke_test.tscn`.
 
 ## Test
 

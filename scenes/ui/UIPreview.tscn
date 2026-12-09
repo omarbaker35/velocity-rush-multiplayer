@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/art/theme/velocity_rush_theme.tres" id="1_velocity_rus"]
+[ext_resource type="Script" path="res://scripts/ui/ui_preview.gd" id="2_ui_preview"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0.043, 0.063, 0.188, 1.0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.247, 0.878, 1.000, 0.5)
+
+[node name="UIPreview" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+theme = ExtResource("1_velocity_rus")
+script = ExtResource("2_ui_preview")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.020, 0.031, 0.110, 1.0)
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Sidebar" type="PanelContainer" parent="HBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(270, 0)
+theme_type_variation = &"TopBarPanel"
+
+[node name="Scroll" type="ScrollContainer" parent="HBox/Sidebar"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="VBox" type="VBoxContainer" parent="HBox/Sidebar/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="HBox/Sidebar/Scroll/VBox"]
+layout_mode = 2
+text = "UI PREVIEW"
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 24
+
+[node name="Sub" type="Label" parent="HBox/Sidebar/Scroll/VBox"]
+layout_mode = 2
+text = "Role 1 test bench - MOCK data only"
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+
+[node name="ScreensHeader" type="Label" parent="HBox/Sidebar/Scroll/VBox"]
+layout_mode = 2
+text = "SCREENS"
+theme_type_variation = &"SubHeaderLabel"
+
+[node name="ScreenButtons" type="VBoxContainer" parent="HBox/Sidebar/Scroll/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MockHeader" type="Label" parent="HBox/Sidebar/Scroll/VBox"]
+layout_mode = 2
+text = "MOCK DATA"
+theme_type_variation = &"SubHeaderLabel"
+
+[node name="MockButtons" type="VBoxContainer" parent="HBox/Sidebar/Scroll/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="FrameHeader" type="Label" parent="HBox/Sidebar/Scroll/VBox"]
+layout_mode = 2
+text = "FRAME SIZE (RESPONSIVE)"
+theme_type_variation = &"SubHeaderLabel"
+
+[node name="FrameButtons" type="VBoxContainer" parent="HBox/Sidebar/Scroll/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LogLabel" type="Label" parent="HBox/Sidebar/Scroll/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+
+[node name="Stage" type="Control" parent="HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+clip_contents = true
+
+[node name="Frame" type="Panel" parent="HBox/Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 1010.0
+offset_bottom = 720.0
+clip_contents = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
