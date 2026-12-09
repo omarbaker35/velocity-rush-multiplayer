@@ -13,3 +13,5 @@ fi
 "$GODOT" --headless --path . ui/tests/smoke_test.tscn
 "$GODOT" --headless --path . multiplayer/godot/network_smoke.tscn
 "$GODOT" --headless --path . multiplayer/godot/disconnect_test.tscn
+"$GODOT" --headless --path . multiplayer/godot/interpolation_test.tscn
+"$GODOT" --headless --path . multiplayer/godot/prediction_test.tscn
