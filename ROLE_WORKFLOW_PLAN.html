@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Velocity Rush — Role Plans & Workflow</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-2: #121c2e;
+      --panel: rgba(18, 28, 46, 0.92);
+      --line: rgba(125, 211, 252, 0.18);
+      --text: #e8eef8;
+      --muted: #93a4bd;
+      --cyan: #38bdf8;
+      --lime: #84cc16;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+      --sky: #67e8f9;
+      --ui: #38bdf8;
+      --backend: #84cc16;
+      --multi: #f59e0b;
+      --agent: #fb7185;
+      --shared: #a78bfa;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+      --font-display: "Segoe UI", "Avenir Next", "Helvetica Neue", sans-serif;
+      --font-body: "Segoe UI", "Avenir Next", "Helvetica Neue", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: var(--font-body);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(56, 189, 248, 0.18), transparent 55%),
+        radial-gradient(900px 500px at 95% 5%, rgba(132, 204, 22, 0.12), transparent 50%),
+        radial-gradient(800px 500px at 50% 100%, rgba(251, 113, 133, 0.1), transparent 55%),
+        linear-gradient(180deg, #07101c 0%, #0b1220 40%, #0e1626 100%);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem;
+    }
+
+    .hero {
+      display: grid;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+      animation: rise 0.7s ease both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--sky);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--lime));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .nav a, .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .nav a:hover, .btn:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(56,189,248,0.25), rgba(132,204,22,0.18));
+      border-color: rgba(56, 189, 248, 0.45);
+      font-weight: 700;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      backdrop-filter: blur(10px);
+      animation: rise 0.8s ease both;
+    }
+
+    .panel h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .panel .sub {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* System flow */
+    .system-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      position: relative;
+      overflow: hidden;
+      padding: 0.5rem 0 0.25rem;
+    }
+
+    .sys-node {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1rem 0.85rem;
+      background: rgba(255,255,255,0.025);
+      min-height: 118px;
+      transition: 0.25s ease;
+    }
+
+    .sys-node.active {
+      transform: translateY(-3px);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent),
+                  0 12px 30px color-mix(in srgb, var(--accent) 18%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+
+    .sys-node[data-role="ui"] { --accent: var(--ui); }
+    .sys-node[data-role="backend"] { --accent: var(--backend); }
+    .sys-node[data-role="multi"] { --accent: var(--multi); }
+    .sys-node[data-role="agent"] { --accent: var(--agent); }
+
+    .sys-node .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .sys-node strong { display: block; font-size: 1.02rem; margin-bottom: 0.25rem; }
+    .sys-node p { margin: 0; color: var(--muted); font-size: 0.86rem; }
+
+    .flow-track {
+      position: relative;
+      height: 8px;
+      margin: 1.1rem 0 0.35rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      overflow: hidden;
+    }
+
+    .flow-runner {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 28%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--lime), transparent);
+      animation: none;
+    }
+
+    .flow-runner.running {
+      animation: runAcross 8s linear infinite;
+    }
+
+    .flow-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      min-height: 1.4rem;
+    }
+
+    .flow-caption b { color: var(--text); }
+
+    /* Role tabs */
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .role-tab {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 0.9rem 0.75rem;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.2s ease;
+    }
+
+    .role-tab:hover { transform: translateY(-1px); }
+    .role-tab.active {
+      border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+
+    .role-tab[data-role="ui"] { --accent: var(--ui); }
+    .role-tab[data-role="backend"] { --accent: var(--backend); }
+    .role-tab[data-role="multi"] { --accent: var(--multi); }
+    .role-tab[data-role="agent"] { --accent: var(--agent); }
+
+    .role-tab .who {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .role-tab .title { font-weight: 800; margin-top: 0.15rem; }
+    .role-tab .folder {
+      margin-top: 0.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .role-view { display: none; }
+    .role-view.active {
+      display: grid;
+      gap: 1rem;
+      animation: fadeSlide 0.35s ease both;
+    }
+
+    .role-header {
+      display: grid;
+      gap: 0.55rem;
+      padding: 1rem;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+        rgba(255,255,255,0.02);
+    }
+
+    .role-header[data-role="ui"] { --accent: var(--ui); }
+    .role-header[data-role="backend"] { --accent: var(--backend); }
+    .role-header[data-role="multi"] { --accent: var(--multi); }
+    .role-header[data-role="agent"] { --accent: var(--agent); }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: rgba(0,0,0,0.18);
+    }
+
+    .chip strong { color: var(--text); font-weight: 700; }
+
+    /* Workflow animation steps */
+    .workflow {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .workflow-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.25rem;
+    }
+
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 0.85rem;
+      align-items: start;
+      padding: 0.95rem;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.025);
+      opacity: 0.55;
+      transform: translateX(-6px);
+      transition: 0.35s ease;
+    }
+
+    .step.done {
+      opacity: 0.9;
+      transform: none;
+      border-color: color-mix(in srgb, var(--accent, var(--cyan)) 35%, transparent);
+    }
+
+    .step.current {
+      opacity: 1;
+      transform: translateX(0);
+      border-color: color-mix(in srgb, var(--accent, var(--cyan)) 70%, transparent);
+      background: color-mix(in srgb, var(--accent, var(--cyan)) 10%, transparent);
+      box-shadow: 0 10px 28px color-mix(in srgb, var(--accent, var(--cyan)) 14%, transparent);
+    }
+
+    .step-num {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      background: rgba(0,0,0,0.25);
+      border: 1px solid var(--line);
+      color: var(--text);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step.current .step-num {
+      border-color: color-mix(in srgb, var(--accent, var(--cyan)) 60%, transparent);
+      color: var(--accent, var(--cyan));
+    }
+
+    .step.current .step-num::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 0deg, transparent, color-mix(in srgb, var(--accent, var(--cyan)) 70%, transparent), transparent 40%);
+      animation: spin 1.4s linear infinite;
+      opacity: 0.55;
+    }
+
+    .step-body h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.02rem;
+    }
+
+    .step-body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .step-body code, .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      color: var(--sky);
+      background: rgba(103, 232, 249, 0.08);
+      padding: 0.05rem 0.35rem;
+      border-radius: 6px;
+    }
+
+    .checklist {
+      margin: 0.65rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .checklist li {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 0.55rem;
+      align-items: start;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .checklist li::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      margin-top: 0.25rem;
+      border-radius: 4px;
+      border: 1.5px solid color-mix(in srgb, var(--accent, var(--cyan)) 55%, transparent);
+      background: color-mix(in srgb, var(--accent, var(--cyan)) 18%, transparent);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1rem;
+    }
+
+    .info-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1rem;
+      background: rgba(255,255,255,0.025);
+    }
+
+    .info-card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 0.98rem;
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .info-card li { color: var(--muted); }
+    .info-card li strong { color: var(--text); }
+
+    /* Match timeline */
+    .match-steps {
+      display: grid;
+      gap: 0.55rem;
+      counter-reset: match;
+    }
+
+    .match-step {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 0.75rem;
+      align-items: start;
+      padding: 0.75rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: rgba(255,255,255,0.02);
+      opacity: 0.45;
+      transition: 0.3s ease;
+    }
+
+    .match-step.on {
+      opacity: 1;
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .match-step .dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      background: rgba(0,0,0,0.28);
+      border: 1px solid var(--line);
+    }
+
+    .match-step.on .dot {
+      border-color: rgba(56,189,248,0.55);
+      color: var(--cyan);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.65rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    td strong { color: var(--text); }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .legend i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); }
+      70% { box-shadow: 0 0 0 12px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+
+    @keyframes runAcross {
+      0% { left: -30%; }
+      100% { left: 100%; }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 900px) {
+      .system-flow,
+      .role-tabs,
+      .two-col { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 1.2rem, 1120px); padding-top: 1.5rem; }
+      .system-flow,
+      .role-tabs,
+      .two-col { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 42px 1fr; }
+      .step-num { width: 42px; height: 42px; border-radius: 12px; }
+      .flow-caption { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Velocity Rush Multiplayer</div>
+      <h1>Role Plans &amp; <span>Workflow Animation</span></h1>
+      <p class="lead">
+        Complete English walkthrough for every role and module: what each person owns,
+        the exact steps they should follow, and how the pieces talk to each other.
+      </p>
+      <div class="nav">
+        <button class="btn primary" id="playAllBtn" type="button">Play full workflow</button>
+        <a href="#roles">Jump to roles</a>
+        <a href="#match">Match flow</a>
+        <a href="#integration">Integration rules</a>
+        <a href="#commands">Commands</a>
+      </div>
+    </header>
+
+    <!-- SYSTEM OVERVIEW ANIMATION -->
+    <section class="panel" id="overview">
+      <h2>System workflow (animated)</h2>
+      <p class="sub">Watch how a request moves across modules. The highlight follows the live path.</p>
+
+      <div class="system-flow" id="systemFlow">
+        <article class="sys-node" data-role="ui" data-index="0">
+          <div class="tag">Role 1 · UI/UX</div>
+          <strong>Rua’a Saleh</strong>
+          <p>Menus, lobby shell, settings, HUD, mock API client.</p>
+        </article>
+        <article class="sys-node" data-role="backend" data-index="1">
+          <div class="tag">Role 2 · Backend</div>
+          <strong>Dalia Moqadi</strong>
+          <p>Players, rooms, sessions, GameState, player controller.</p>
+        </article>
+        <article class="sys-node" data-role="multi" data-index="2">
+          <div class="tag">Role 3 · Multiplayer</div>
+          <strong>Mu’min Awwad</strong>
+          <p>ENet lobby, spawn, replication, TCP event server.</p>
+        </article>
+        <article class="sys-node" data-role="agent" data-index="3">
+          <div class="tag">Role 4 · AI</div>
+          <strong>Omar Baker</strong>
+          <p>Coach prompts, tools, mock/OpenAI provider.</p>
+        </article>
+      </div>
+
+      <div class="flow-track"><div class="flow-runner running" id="flowRunner"></div></div>
+      <div class="flow-caption">
+        <div id="flowCaption"><b>Idle</b> — press Play full workflow to start.</div>
+        <div class="legend">
+          <span><i style="background:var(--ui)"></i> UI</span>
+          <span><i style="background:var(--backend)"></i> Backend</span>
+          <span><i style="background:var(--multi)"></i> Multiplayer</span>
+          <span><i style="background:var(--agent)"></i> Agent</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROLE PLANS -->
+    <section class="panel" id="roles">
+      <h2>Per-role plans</h2>
+      <p class="sub">Select a role to walk its module workflow step by step. Use Play to animate the checklist.</p>
+
+      <div class="role-tabs" id="roleTabs">
+        <button class="role-tab active" data-role="ui" type="button">
+          <div class="who">Rua’a Saleh</div>
+          <div class="title">UI / UX</div>
+          <div class="folder">ui/</div>
+        </button>
+        <button class="role-tab" data-role="backend" type="button">
+          <div class="who">Dalia Moqadi</div>
+          <div class="title">Backend / GDScript</div>
+          <div class="folder">backend/ · scripts/player/</div>
+        </button>
+        <button class="role-tab" data-role="multi" type="button">
+          <div class="who">Mu’min Awwad</div>
+          <div class="title">Multiplayer</div>
+          <div class="folder">multiplayer/</div>
+        </button>
+        <button class="role-tab" data-role="agent" type="button">
+          <div class="who">Omar Baker</div>
+          <div class="title">AI Coach</div>
+          <div class="folder">agent/</div>
+        </button>
+      </div>
+
+      <!-- UI ROLE -->
+      <div class="role-view active" data-role="ui" id="view-ui">
+        <div class="role-header" data-role="ui">
+          <div class="meta">
+            <span class="chip"><strong>Owner:</strong> Rua’a Saleh</span>
+            <span class="chip"><strong>Module:</strong> ui/</span>
+            <span class="chip"><strong>Branch:</strong> feature/ui-setup</span>
+            <span class="chip"><strong>Stack:</strong> Godot 4 · Control nodes · GDScript</span>
+          </div>
+          <p style="margin:0;color:var(--muted)">
+            Own the client screens and presentation. Call NetworkManager and ApiClient.
+            Do not implement match rules or peer sockets.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="workflow-controls">
+              <button class="btn primary" type="button" data-play="ui">Play UI workflow</button>
+              <button class="btn" type="button" data-reset="ui">Reset</button>
+              <span class="chip" id="progress-ui"><strong>Step</strong> 0 / 8</span>
+            </div>
+            <div class="workflow" data-workflow="ui" style="--accent:var(--ui)">
+              <article class="step" data-step="1">
+                <div class="step-num">01</div>
+                <div class="step-body">
+                  <h3>Open the client foundation</h3>
+                  <p>Work inside <code>ui/screens/</code>, <code>ui/src/</code>, <code>ui/components/</code>, and <code>ui/services/</code>.</p>
+                  <ul class="checklist">
+                    <li>Keep main scene as <code>ui/screens/main_menu.tscn</code></li>
+                    <li>Confirm F5 boots with offline mock data</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="2">
+                <div class="step-num">02</div>
+                <div class="step-body">
+                  <h3>Polish screen flow</h3>
+                  <p>Main menu → lobby → settings → loading → error → game shell → pause.</p>
+                  <ul class="checklist">
+                    <li>Use Tween transitions between screens</li>
+                    <li>Route phase changes through GameState autoload</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="3">
+                <div class="step-num">03</div>
+                <div class="step-body">
+                  <h3>Wire lobby buttons to NetworkManager</h3>
+                  <p>Host, Join, Ready, Start, Leave must call the multiplayer autoload only.</p>
+                  <ul class="checklist">
+                    <li><code>host_game</code>, <code>join_game</code>, <code>set_ready</code>, <code>start_match</code>, <code>leave_game</code></li>
+                    <li>Listen to <code>players_changed</code>, <code>match_started</code>, <code>server_closed</code></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="4">
+                <div class="step-num">04</div>
+                <div class="step-body">
+                  <h3>Keep PlayerInfo reusable</h3>
+                  <p>Roster rows show name, ready state, and host badge without networking logic.</p>
+                  <ul class="checklist">
+                    <li>Refresh from signals, not polling sockets</li>
+                    <li>Support up to 4 players visually</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="5">
+                <div class="step-num">05</div>
+                <div class="step-body">
+                  <h3>Settings + mock toggle</h3>
+                  <p><code>SettingsStore</code> controls offline mock mode and client preferences.</p>
+                  <ul class="checklist">
+                    <li>Default: offline mock ON</li>
+                    <li>When OFF, ApiClient hits backend on port 8000</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="6">
+                <div class="step-num">06</div>
+                <div class="step-body">
+                  <h3>Coach box through AIService</h3>
+                  <p>UI never talks to OpenAI. Ask coach text via backend proxy, or local mock when offline.</p>
+                  <ul class="checklist">
+                    <li>POST <code>/api/coach</code> when mock is off</li>
+                    <li>Keep replies short and readable in the HUD shell</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="7">
+                <div class="step-num">07</div>
+                <div class="step-body">
+                  <h3>Theme, art, responsive HUD</h3>
+                  <p>Final theme, tile art, audio, and HUD slots for speed/rings once Dalia exposes values.</p>
+                  <ul class="checklist">
+                    <li>Replace placeholder colors</li>
+                    <li>Do not invent match stats in shared contracts</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="8">
+                <div class="step-num">08</div>
+                <div class="step-body">
+                  <h3>Verify and open PR</h3>
+                  <p>Run Godot manually and the headless smoke test before merge.</p>
+                  <ul class="checklist">
+                    <li><code>godot --headless --path . ui/tests/smoke_test.tscn</code></li>
+                    <li>Commit prefix: <code>ui:</code></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <aside>
+            <div class="info-card" style="margin-bottom:1rem">
+              <h3>Owns</h3>
+              <ul>
+                <li>Menu, lobby presentation, settings</li>
+                <li>HUD shell and theme</li>
+                <li>Client API mock + SettingsStore</li>
+              </ul>
+            </div>
+            <div class="info-card" style="margin-bottom:1rem">
+              <h3>Does NOT own</h3>
+              <ul>
+                <li>Match rules / physics</li>
+                <li>Peer sockets / ENet host</li>
+                <li>Database or coach prompts</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h3>Talks to</h3>
+              <ul>
+                <li><strong>Multiplayer</strong> via NetworkManager autoload</li>
+                <li><strong>Backend</strong> via ApiClient HTTP</li>
+                <li><strong>Agent</strong> only through backend / local mock</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- BACKEND ROLE -->
+      <div class="role-view" data-role="backend" id="view-backend">
+        <div class="role-header" data-role="backend">
+          <div class="meta">
+            <span class="chip"><strong>Owner:</strong> Dalia Moqadi</span>
+            <span class="chip"><strong>Module:</strong> backend/ · scripts/player/</span>
+            <span class="chip"><strong>Branch:</strong> feature/backend-setup</span>
+            <span class="chip"><strong>Also:</strong> Integration lead for pulls into main</span>
+          </div>
+          <p style="margin:0;color:var(--muted)">
+            Persist players, games, rooms, and sessions. Own GameState phase and the placeholder player
+            that becomes real movement. Do not simulate live multiplayer traffic on REST.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="workflow-controls">
+              <button class="btn primary" type="button" data-play="backend">Play Backend workflow</button>
+              <button class="btn" type="button" data-reset="backend">Reset</button>
+              <span class="chip" id="progress-backend"><strong>Step</strong> 0 / 8</span>
+            </div>
+            <div class="workflow" data-workflow="backend" style="--accent:var(--backend)">
+              <article class="step" data-step="1">
+                <div class="step-num">01</div>
+                <div class="step-body">
+                  <h3>Run the API process</h3>
+                  <p>Start backend on port 8000 and confirm health.</p>
+                  <ul class="checklist">
+                    <li><code>python3 -m backend.src.main</code></li>
+                    <li><code>curl http://127.0.0.1:8000/health</code></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="2">
+                <div class="step-num">02</div>
+                <div class="step-body">
+                  <h3>Own saved records</h3>
+                  <p>SQLite schema + repositories for players, games, rooms, sessions.</p>
+                  <ul class="checklist">
+                    <li>Validate names (trim, max 16 chars)</li>
+                    <li>Return shared error body on failures</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="3">
+                <div class="step-num">03</div>
+                <div class="step-body">
+                  <h3>Keep REST contracts stable</h3>
+                  <p>Players, games, rooms, sessions, and coach proxy match <code>docs/API_CONTRACTS.md</code>.</p>
+                  <ul class="checklist">
+                    <li>Leave <code>AUTH_REQUIRED</code> false until UI sends <code>X-Player-Token</code></li>
+                    <li>Never accept position updates on this API</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="4">
+                <div class="step-num">04</div>
+                <div class="step-body">
+                  <h3>Coach proxy only</h3>
+                  <p>Forward <code>POST /api/coach</code> to Omar’s agent. No prompt logic in backend.</p>
+                  <ul class="checklist">
+                    <li>Call <code>POST {AGENT_URL}/agent/process</code></li>
+                    <li>Fail soft if agent is down</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="5">
+                <div class="step-num">05</div>
+                <div class="step-body">
+                  <h3>Maintain GameState autoload</h3>
+                  <p><code>backend/src/game_state.gd</code> tracks menu, lobby, playing, paused, error, settings.</p>
+                  <ul class="checklist">
+                    <li>This is client screen phase, not the database</li>
+                    <li>UI reads/writes phase through this autoload</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="6">
+                <div class="step-num">06</div>
+                <div class="step-body">
+                  <h3>Replace placeholder player</h3>
+                  <p>Grow <code>scripts/player/placeholder_player.gd</code> into Sonic-style movement.</p>
+                  <ul class="checklist">
+                    <li>Keep host-authoritative simulation</li>
+                    <li>Add checkpoints / win-lose only after team agreement</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="7">
+                <div class="step-num">07</div>
+                <div class="step-body">
+                  <h3>Integration leadership</h3>
+                  <p>Lead merges into main. Do not absorb realtime code to do that.</p>
+                  <ul class="checklist">
+                    <li>Coordinate shared room id with Mu’min</li>
+                    <li>Persist session id when host starts a match</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="8">
+                <div class="step-num">08</div>
+                <div class="step-body">
+                  <h3>Test, export readiness, PR</h3>
+                  <p>Unit tests first, then Godot playthrough for player changes.</p>
+                  <ul class="checklist">
+                    <li><code>python3 -m unittest discover -s backend/tests -t .</code></li>
+                    <li>Commit prefix: <code>backend:</code></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <aside>
+            <div class="info-card" style="margin-bottom:1rem">
+              <h3>Owns</h3>
+              <ul>
+                <li>Saved players, games, rooms, sessions</li>
+                <li>GameState screen phases</li>
+                <li>Placeholder → real player controller</li>
+                <li>Coach HTTP proxy</li>
+              </ul>
+            </div>
+            <div class="info-card" style="margin-bottom:1rem">
+              <h3>Does NOT own</h3>
+              <ul>
+                <li>Live ENet lobby sockets</li>
+                <li>Coach prompts / provider keys</li>
+                <li>UI theme / screen layout</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h3>Talks to</h3>
+              <ul>
+                <li><strong>UI</strong> over REST</li>
+                <li><strong>Agent</strong> over HTTP process call</li>
+                <li><strong>Multiplayer</strong> — no direct sockets</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- MULTIPLAYER ROLE -->
+      <div class="role-view" data-role="multi" id="view-multi">
+        <div class="role-header" data-role="multi">
+          <div class="meta">
+            <span class="chip"><strong>Owner:</strong> Mu’min Awwad</span>
+            <span class="chip"><strong>Module:</strong> multiplayer/</span>
+            <span class="chip"><strong>Branch:</strong> feature/multiplayer-setup</span>
+            <span class="chip"><strong>Ports:</strong> UDP 7777 · TCP 7778</span>
+          </div>
+          <p style="margin:0;color:var(--muted)">
+            Own live presence: Godot ENet host plus the standalone TCP event server.
+            Host authority stays absolute. Do not store players in a database.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="workflow-controls">
+              <button class="btn primary" type="button" data-play="multi">Play Multiplayer workflow</button>
+              <button class="btn" type="button" data-reset="multi">Reset</button>
+              <span class="chip" id="progress-multi"><strong>Step</strong> 0 / 8</span>
+            </div>
+            <div class="workflow" data-workflow="multi" style="--accent:var(--multi)">
+              <article class="step" data-step="1">
+                <div class="step-num">01</div>
+                <div class="step-body">
+                  <h3>Protect the working ENet path</h3>
+                  <p><code>NetworkManager</code> already hosts on UDP 7777. Keep spawn and movement sync intact.</p>
+                  <ul class="checklist">
+                    <li>Host / join / ready / start / leave stay host-authoritative</li>
+                    <li>Never bind the event server to 7777</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="2">
+                <div class="step-num">02</div>
+                <div class="step-body">
+                  <h3>Two-instance lobby check</h3>
+                  <p>Godot Debug → Customize Run Instances → 2.</p>
+                  <ul class="checklist">
+                    <li>Host in window 1, Join empty IP in window 2</li>
+                    <li>Both Ready, host Starts, squares move</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="3">
+                <div class="step-num">03</div>
+                <div class="step-body">
+                  <h3>Replicate movement correctly</h3>
+                  <p>Each owner sends input. Only the host moves bodies and replicates positions.</p>
+                  <ul class="checklist">
+                    <li>Use MultiplayerSpawner / Synchronizer paths already in place</li>
+                    <li>Do not push movement through backend REST</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="4">
+                <div class="step-num">04</div>
+                <div class="step-body">
+                  <h3>Run the TCP event server</h3>
+                  <p>Protocol lab on TCP 7778 for rooms, presence, matchmaking, and events.</p>
+                  <ul class="checklist">
+                    <li><code>python3 -m multiplayer.src.main</code></li>
+                    <li>Speak shared event names only</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="5">
+                <div class="step-num">05</div>
+                <div class="step-body">
+                  <h3>Cover connect → end events</h3>
+                  <p>Implement and test: connect, disconnect, create/join/leave, ready, start, action, end.</p>
+                  <ul class="checklist">
+                    <li>Start needs 2+ ready players</li>
+                    <li>Host leave ends the room; non-host can reconnect</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="6">
+                <div class="step-num">06</div>
+                <div class="step-body">
+                  <h3>Disconnect UX path</h3>
+                  <p>When a client dies, remaining players return to lobby without killing the whole app.</p>
+                  <ul class="checklist">
+                    <li>Leaver square already removed on host</li>
+                    <li>UI return trip is the missing piece</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="7">
+                <div class="step-num">07</div>
+                <div class="step-body">
+                  <h3>Decide transport strategy with Dalia</h3>
+                  <p>Should Godot also emit TCP events, or keep ENet as the only live transport?</p>
+                  <ul class="checklist">
+                    <li>Saved backend room ≠ live ENet lobby until shared id exists</li>
+                    <li>Document the decision in networking docs</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="8">
+                <div class="step-num">08</div>
+                <div class="step-body">
+                  <h3>Test with more than one peer</h3>
+                  <p>Never merge multiplayer changes tried with only one instance.</p>
+                  <ul class="checklist">
+                    <li><code>python3 -m unittest discover -s multiplayer/tests -t .</code></li>
+                    <li>Godot network smoke + commit prefix <code>multiplayer:</code></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <aside>
+            <div class="info-card" style="margin-bottom:1rem">
+              <h3>Owns</h3>
+              <ul>
+                <li>ENet lobby, spawn, replication</li>
+                <li>Event server, matchmaking, presence</li>
+                <li>Disconnect / reconnect rules</li>
+              </ul>
+            </div>
+            <div class="info-card" style="margin-bottom:1rem">
+              <h3>Does NOT own</h3>
+              <ul>
+                <li>Player database</li>
+                <li>Coach prompts</li>
+                <li>Menu theme / HUD art</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h3>Talks to</h3>
+              <ul>
+                <li><strong>UI</strong> via NetworkManager API</li>
+                <li><strong>Peers</strong> via ENet RPC / synchronizers</li>
+                <li><strong>Event clients</strong> via TCP JSON lines</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- AGENT ROLE -->
+      <div class="role-view" data-role="agent" id="view-agent">
+        <div class="role-header" data-role="agent">
+          <div class="meta">
+            <span class="chip"><strong>Owner:</strong> Omar Baker</span>
+            <span class="chip"><strong>Module:</strong> agent/</span>
+            <span class="chip"><strong>Branch:</strong> feature/agent-setup</span>
+            <span class="chip"><strong>Port:</strong> 8001</span>
+          </div>
+          <p style="margin:0;color:var(--muted)">
+            Own the in-game coach. Keep the API key on the agent process only.
+            Default to mock provider so the team can develop offline.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="workflow-controls">
+              <button class="btn primary" type="button" data-play="agent">Play Agent workflow</button>
+              <button class="btn" type="button" data-reset="agent">Reset</button>
+              <span class="chip" id="progress-agent"><strong>Step</strong> 0 / 8</span>
+            </div>
+            <div class="workflow" data-workflow="agent" style="--accent:var(--agent)">
+              <article class="step" data-step="1">
+                <div class="step-num">01</div>
+                <div class="step-body">
+                  <h3>Boot the coach service</h3>
+                  <p>Run agent on 8001 with mock provider by default.</p>
+                  <ul class="checklist">
+                    <li><code>python3 -m agent.src.main</code></li>
+                    <li>Confirm <code>/health</code> and a sample <code>/agent/process</code></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="2">
+                <div class="step-num">02</div>
+                <div class="step-body">
+                  <h3>Keep CoachAgent public API stable</h3>
+                  <p><code>initialize()</code>, <code>process(dict)</code>, <code>get_state()</code>, <code>reset()</code>.</p>
+                  <ul class="checklist">
+                    <li>Validate with AgentRequest / AgentResponse schemas</li>
+                    <li>Never let Godot hold the OpenAI key</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="3">
+                <div class="step-num">03</div>
+                <div class="step-body">
+                  <h3>Maintain prompts and hint tools</h3>
+                  <p>System prompt in <code>agent/prompts/coach_system.txt</code> plus keyword hint tool.</p>
+                  <ul class="checklist">
+                    <li>Answer controls: arrows move, Space jumps</li>
+                    <li>Keep replies short and actionable</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="4">
+                <div class="step-num">04</div>
+                <div class="step-body">
+                  <h3>Memory stays process-local</h3>
+                  <p>Short memory of recent turns. No database access from agent.</p>
+                  <ul class="checklist">
+                    <li>Do not read backend SQLite</li>
+                    <li>Reset clears conversation state</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="5">
+                <div class="step-num">05</div>
+                <div class="step-body">
+                  <h3>Safe provider fallback</h3>
+                  <p>If OpenAI is configured but fails, return the mock hint.</p>
+                  <ul class="checklist">
+                    <li><code>AGENT_PROVIDER=openai</code> + <code>OPENAI_API_KEY</code> on agent only</li>
+                    <li>Log failures without leaking secrets</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="6">
+                <div class="step-num">06</div>
+                <div class="step-body">
+                  <h3>Align with backend proxy</h3>
+                  <p>Backend is the only production caller. Godot AIService uses mock offline.</p>
+                  <ul class="checklist">
+                    <li>Test end-to-end: UI → backend → agent</li>
+                    <li>Keep response latency low for HUD display</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="7">
+                <div class="step-num">07</div>
+                <div class="step-body">
+                  <h3>Level-aware prompts later</h3>
+                  <p>Tighten the system prompt against real level names once they exist.</p>
+                  <ul class="checklist">
+                    <li>Do not invent rings/checkpoints in contracts</li>
+                    <li>Voice STT/TTS is a bonus after text coach is wired live</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step" data-step="8">
+                <div class="step-num">08</div>
+                <div class="step-body">
+                  <h3>Unit tests and PR</h3>
+                  <p>Mock provider must keep CI green with no paid key.</p>
+                  <ul class="checklist">
+                    <li><code>python3 -m unittest discover -s agent/tests -t .</code></li>
+                    <li>Commit prefix: <code>agent:</code></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <aside>
+            <div class="info-card" style="margin-bottom:1rem">
+              <h3>Owns</h3>
+              <ul>
+                <li>Coach interface and prompts</li>
+                <li>Hint tools + short memory</li>
+                <li>Mock provider and optional OpenAI transport</li>
+              </ul>
+            </div>
+            <div class="info-card" style="margin-bottom:1rem">
+              <h3>Does NOT own</h3>
+              <ul>
+                <li>Database / room records</li>
+                <li>Lobby sockets</li>
+                <li>Secrets inside Godot</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h3>Talks to</h3>
+              <ul>
+                <li><strong>Backend</strong> receives HTTP process calls</li>
+                <li><strong>UI</strong> never calls agent directly in live mode</li>
+                <li><strong>Shared</strong> AgentRequest / AgentResponse</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATCH FLOW -->
+    <section class="panel" id="match">
+      <h2>Live match workflow (what the player sees)</h2>
+      <p class="sub">Animated sequence of the current playable match. Roles supporting each beat are listed beside it.</p>
+      <div class="workflow-controls">
+        <button class="btn primary" id="playMatchBtn" type="button">Play match animation</button>
+        <button class="btn" id="resetMatchBtn" type="button">Reset</button>
+        <span class="chip" id="matchProgress"><strong>Beat</strong> 0 / 6</span>
+      </div>
+      <div class="match-steps" id="matchSteps">
+        <article class="match-step" data-match="1">
+          <div class="dot">1</div>
+          <div>
+            <strong>Host opens lobby</strong>
+            <div style="color:var(--muted);font-size:0.9rem">UI calls NetworkManager.host_game. Backend may create a saved room record if mock is off.</div>
+          </div>
+        </article>
+        <article class="match-step" data-match="2">
+          <div class="dot">2</div>
+          <div>
+            <strong>Friends join (same machine / LAN)</strong>
+            <div style="color:var(--muted);font-size:0.9rem">Second Godot instance joins empty IP. Multiplayer updates roster via players_changed.</div>
+          </div>
+        </article>
+        <article class="match-step" data-match="3">
+          <div class="dot">3</div>
+          <div>
+            <strong>Everyone toggles Ready</strong>
+            <div style="color:var(--muted);font-size:0.9rem">UI ready buttons → NetworkManager.set_ready. Host can_start becomes true at 2+ ready.</div>
+          </div>
+        </article>
+        <article class="match-step" data-match="4">
+          <div class="dot">4</div>
+          <div>
+            <strong>Host starts the match</strong>
+            <div style="color:var(--muted);font-size:0.9rem">All peers load the test level. GameState moves to playing. Optional session row is created by backend.</div>
+          </div>
+        </article>
+        <article class="match-step" data-match="5">
+          <div class="dot">5</div>
+          <div>
+            <strong>Squares spawn and move</strong>
+            <div style="color:var(--muted);font-size:0.9rem">Arrows move, Space jumps. Owners send input; host simulates and replicates. Coach can answer control questions.</div>
+          </div>
+        </article>
+        <article class="match-step" data-match="6">
+          <div class="dot">6</div>
+          <div>
+            <strong>Leave returns to lobby</strong>
+            <div style="color:var(--muted);font-size:0.9rem">Client leave keeps host alive. Host leave ends the session. Disconnect UI return path is still open work for Mu’min + Rua’a.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTEGRATION -->
+    <section class="panel" id="integration">
+      <h2>Integration rules (everyone)</h2>
+      <p class="sub">Shared contracts and communication boundaries. Break these and modules start fighting each other.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Detail</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Stay in your folder</strong></td>
+              <td>UI → <code>ui/</code>, Backend → <code>backend/</code> + <code>scripts/player/</code>, Multiplayer → <code>multiplayer/</code>, Agent → <code>agent/</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>shared/ needs all four</strong></td>
+              <td>Any change under <code>shared/</code> needs review from the other three. Update Python + GDScript event names together.</td>
+            </tr>
+            <tr>
+              <td><strong>No cross imports</strong></td>
+              <td>Modules may import <code>shared</code> only. They must not import each other’s internals. Godot is the composition root.</td>
+            </tr>
+            <tr>
+              <td><strong>Backend ≠ realtime</strong></td>
+              <td>Backend stores records. Multiplayer owns live presence. Do not push movement sync through REST.</td>
+            </tr>
+            <tr>
+              <td><strong>Agent ≠ database</strong></td>
+              <td>Agent never reads SQLite. Backend never owns prompts. Keys stay on the agent process.</td>
+            </tr>
+            <tr>
+              <td><strong>Dalia leads integration</strong></td>
+              <td>She merges into main, but does not take over realtime code to do that.</td>
+            </tr>
+            <tr>
+              <td><strong>One module per PR</strong></td>
+              <td>Describe how you tested. Multiplayer PRs require a two-instance check.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="legend" style="margin-top:1rem">
+        <span><i style="background:var(--cyan)"></i> Still open: shared room id between saved room and ENet lobby</span>
+        <span><i style="background:var(--amber)"></i> Still open: TCP events from Godot vs ENet-only</span>
+        <span><i style="background:var(--rose)"></i> Still open: rings, final art, voice, full Sonic physics</span>
+      </div>
+    </section>
+
+    <!-- COMMANDS -->
+    <section class="panel" id="commands">
+      <h2>Commands cheat sheet</h2>
+      <p class="sub">Run from the repository root. Godot stays on the host machine even when Docker runs the Python services.</p>
+      <div class="two-col">
+        <div class="info-card">
+          <h3>Start services</h3>
+          <ul>
+            <li><strong>Godot:</strong> open folder → F5</li>
+            <li><strong>Agent:</strong> <code>python3 -m agent.src.main</code></li>
+            <li><strong>Backend:</strong> <code>python3 -m backend.src.main</code></li>
+            <li><strong>Event server:</strong> <code>python3 -m multiplayer.src.main</code></li>
+            <li><strong>All three:</strong> <code>sh scripts/start_services.sh</code></li>
+            <li><strong>Docker:</strong> <code>docker compose up --build</code></li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>Tests</h3>
+          <ul>
+            <li><strong>All Python:</strong> <code>sh scripts/test_all.sh</code></li>
+            <li><strong>UI smoke:</strong> <code>godot --headless --path . ui/tests/smoke_test.tscn</code></li>
+            <li><strong>Network smoke:</strong> <code>godot --headless --path . multiplayer/godot/network_smoke.tscn</code></li>
+            <li><strong>Two players:</strong> Debug → Run Instances → 2</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN CHECKLIST SUMMARY -->
+    <section class="panel" id="open-work">
+      <h2>Original open checklist (still open)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Open work</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rua’a</strong></td>
+              <td>Final theme, tile art, audio, responsive HUD for speed and rings once those values exist.</td>
+            </tr>
+            <tr>
+              <td><strong>Dalia</strong></td>
+              <td>Sonic-style movement beyond the placeholder square, checkpoints, win/lose, export.</td>
+            </tr>
+            <tr>
+              <td><strong>Mu’min</strong></td>
+              <td>Disconnect path back to lobby without killing the app; decide TCP event server vs ENet-only transport.</td>
+            </tr>
+            <tr>
+              <td><strong>Omar</strong></td>
+              <td>Keep the key on the agent process, short replies, then the voice bonus.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Velocity Rush — Multiplayer · Role workflow plan generated from project docs · English content for all four modules
+    </footer>
+  </div>
+
+  <script>
+    const systemCaptions = [
+      { role: "ui", text: "UI emits lobby actions and optional HTTP calls from screens / ApiClient." },
+      { role: "backend", text: "Backend stores players/rooms/sessions and proxies coach text to the agent." },
+      { role: "multi", text: "NetworkManager owns the live ENet session; event server validates room protocol." },
+      { role: "agent", text: "Coach returns a short hint (mock by default, OpenAI optional on the agent process)." }
+    ];
+
+    const nodes = [...document.querySelectorAll(".sys-node")];
+    const caption = document.getElementById("flowCaption");
+    let systemTimer = null;
+    let systemIndex = 0;
+
+    function clearSystemActive() {
+      nodes.forEach(n => n.classList.remove("active"));
+    }
+
+    function setSystemStep(i) {
+      clearSystemActive();
+      const item = systemCaptions[i];
+      const node = nodes.find(n => n.dataset.role === item.role);
+      if (node) node.classList.add("active");
+      caption.innerHTML = `<b>${item.role.toUpperCase()}</b> — ${item.text}`;
+    }
+
+    function playSystemFlow() {
+      clearInterval(systemTimer);
+      systemIndex = 0;
+      setSystemStep(0);
+      systemTimer = setInterval(() => {
+        systemIndex = (systemIndex + 1) % systemCaptions.length;
+        setSystemStep(systemIndex);
+      }, 2000);
+    }
+
+    // Role tabs
+    const tabs = [...document.querySelectorAll(".role-tab")];
+    const views = [...document.querySelectorAll(".role-view")];
+
+    function showRole(role) {
+      tabs.forEach(t => t.classList.toggle("active", t.dataset.role === role));
+      views.forEach(v => v.classList.toggle("active", v.dataset.role === role));
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => showRole(tab.dataset.role));
+    });
+
+    // Per-role workflow animation
+    const workflowTimers = {};
+
+    function resetWorkflow(role) {
+      clearInterval(workflowTimers[role]);
+      const steps = [...document.querySelectorAll(`[data-workflow="${role}"] .step`)];
+      steps.forEach(s => s.classList.remove("done", "current"));
+      const progress = document.getElementById(`progress-${role}`);
+      if (progress) progress.innerHTML = `<strong>Step</strong> 0 / ${steps.length}`;
+    }
+
+    function playWorkflow(role) {
+      resetWorkflow(role);
+      const steps = [...document.querySelectorAll(`[data-workflow="${role}"] .step`)];
+      let i = 0;
+      const progress = document.getElementById(`progress-${role}`);
+
+      function paint() {
+        steps.forEach((s, idx) => {
+          s.classList.toggle("done", idx < i);
+          s.classList.toggle("current", idx === i);
+        });
+        progress.innerHTML = `<strong>Step</strong> ${Math.min(i + 1, steps.length)} / ${steps.length}`;
+      }
+
+      paint();
+      workflowTimers[role] = setInterval(() => {
+        if (i >= steps.length - 1) {
+          steps.forEach(s => {
+            s.classList.add("done");
+            s.classList.remove("current");
+          });
+          progress.innerHTML = `<strong>Step</strong> ${steps.length} / ${steps.length} · complete`;
+          clearInterval(workflowTimers[role]);
+          return;
+        }
+        i += 1;
+        paint();
+        steps[i].scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 1600);
+    }
+
+    document.querySelectorAll("[data-play]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const role = btn.getAttribute("data-play");
+        showRole(role);
+        playWorkflow(role);
+      });
+    });
+
+    document.querySelectorAll("[data-reset]").forEach(btn => {
+      btn.addEventListener("click", () => resetWorkflow(btn.getAttribute("data-reset")));
+    });
+
+    // Match animation
+    let matchTimer = null;
+    const matchSteps = [...document.querySelectorAll("#matchSteps .match-step")];
+    const matchProgress = document.getElementById("matchProgress");
+
+    function resetMatch() {
+      clearInterval(matchTimer);
+      matchSteps.forEach(s => s.classList.remove("on"));
+      matchProgress.innerHTML = `<strong>Beat</strong> 0 / ${matchSteps.length}`;
+    }
+
+    function playMatch() {
+      resetMatch();
+      let i = 0;
+      matchSteps[0].classList.add("on");
+      matchProgress.innerHTML = `<strong>Beat</strong> 1 / ${matchSteps.length}`;
+      matchTimer = setInterval(() => {
+        if (i >= matchSteps.length - 1) {
+          clearInterval(matchTimer);
+          matchProgress.innerHTML = `<strong>Beat</strong> ${matchSteps.length} / ${matchSteps.length} · complete`;
+          return;
+        }
+        i += 1;
+        matchSteps[i].classList.add("on");
+        matchProgress.innerHTML = `<strong>Beat</strong> ${i + 1} / ${matchSteps.length}`;
+      }, 1400);
+    }
+
+    document.getElementById("playMatchBtn").addEventListener("click", playMatch);
+    document.getElementById("resetMatchBtn").addEventListener("click", resetMatch);
+
+    // Full workflow: system + rotate roles
+    document.getElementById("playAllBtn").addEventListener("click", () => {
+      playSystemFlow();
+      const order = ["ui", "backend", "multi", "agent"];
+      let idx = 0;
+      showRole(order[0]);
+      playWorkflow(order[0]);
+      const rotate = setInterval(() => {
+        idx += 1;
+        if (idx >= order.length) {
+          clearInterval(rotate);
+          playMatch();
+          document.getElementById("match").scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        showRole(order[idx]);
+        playWorkflow(order[idx]);
+        document.getElementById("roles").scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 14000);
+    });
+
+    // Auto-start gentle overview highlight
+    playSystemFlow();
+  </script>
+</body>
+</html>
