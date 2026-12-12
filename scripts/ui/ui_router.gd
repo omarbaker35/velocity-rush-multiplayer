@@ -1,9 +1,7 @@
-## UIRouter - central list of UI scene paths + the current "session" info.
-## Role 1 (UI/UX) helper. It has NO game or network logic.
-##
-## Role 2 (GDScript / integration) can change `gameplay_scene` to the real
-## level scene, or set `auto_navigate = false` on the screens and handle
-## navigation in GameState instead.
+
+## UIRouter - central list of UI scene paths.
+## Role 2 - Real gameplay and GameState integration.
+
 class_name UIRouter
 extends RefCounted
 
@@ -15,13 +13,11 @@ const SETTINGS := "res://scenes/ui/Settings.tscn"
 const GAME_OVER := "res://scenes/ui/GameOver.tscn"
 const UI_PREVIEW := "res://scenes/ui/UIPreview.tscn"
 
-## Scene that is loaded when a race starts. The default is the UI preview race
-## (demo level + HUD with MOCK data). Role 2 should point this to the real game scene.
+const SINGLE_PLAYER_SCENE := "res://scenes/levels/Level1.tscn"
+
+# Keep multiplayer route until integration
 static var gameplay_scene: String = "res://scenes/ui/RacePreview.tscn"
 
-## Shared, simple data passed between screens.
-## "mode": UIRouter.Mode, "players": Array of player Dictionaries (see docs/INTEGRATION.md),
-## "results": results Dictionary / Array for the Game Over screen.
 static var session: Dictionary = {
 	"mode": Mode.SINGLE_PLAYER,
 	"players": [],
@@ -31,6 +27,19 @@ static var session: Dictionary = {
 
 
 static func go_to(scene_path: String) -> void:
+	match scene_path:
+		MAIN_MENU:
+			GameState.open_menu()
+
+		LOBBY:
+			GameState.open_lobby()
+
+		SETTINGS:
+			GameState.set_phase(GameState.Phase.SETTINGS)
+
+		SINGLE_PLAYER_SCENE:
+			GameState.load_game()
+
 	SceneTransition.change_scene(scene_path)
 
 
@@ -41,7 +50,9 @@ static func go_to_main_menu() -> void:
 static func start_single_player() -> void:
 	session["mode"] = Mode.SINGLE_PLAYER
 	session["players"] = []
-	go_to(gameplay_scene)
+	session["results"] = null
+
+	go_to(SINGLE_PLAYER_SCENE)
 
 
 static func open_lobby() -> void:
@@ -52,11 +63,25 @@ static func open_lobby() -> void:
 static func start_multiplayer_race(players: Array) -> void:
 	session["mode"] = Mode.MULTIPLAYER
 	session["players"] = players.slice(0, 2).duplicate(true)
+	session["results"] = null
+
+	GameState.load_game()
+
 	go_to(gameplay_scene)
 
 
 static func show_results(results: Variant) -> void:
 	session["results"] = results
+
+	if results is Dictionary:
+		if bool(results.get("completed", false)):
+			GameState.finish_game()
+		else:
+			GameState.game_over()
+
+	elif results is Array:
+		GameState.finish_game()
+
 	go_to(GAME_OVER)
 
 

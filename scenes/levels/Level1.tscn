@@ -1,0 +1,32 @@
+
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/level1.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/levels/DemoLevel.tscn" id="2_DemoLevel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="3_HUD"]
+[ext_resource type="PackedScene" path="res://scenes/ui/Pause.tscn" id="4_Pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/CoachChat.tscn" id="5_CoachChat"]
+[ext_resource type="PackedScene" path="res://scenes/player/PlaceholderPlayer.tscn" id="6_Player"]
+
+[node name="Level1" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_level")
+
+[node name="Level" parent="." instance=ExtResource("2_DemoLevel")]
+enable_test_tools = false
+
+[node name="Player" parent="." instance=ExtResource("6_Player")]
+position = Vector2(96, 480)
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="HUD" parent="UILayer" instance=ExtResource("3_HUD")]
+unique_name_in_owner = true
+
+[node name="Pause" parent="UILayer" instance=ExtResource("4_Pause")]
+unique_name_in_owner = true
+
+[node name="CoachChat" parent="UILayer" instance=ExtResource("5_CoachChat")]
+unique_name_in_owner = true
+
