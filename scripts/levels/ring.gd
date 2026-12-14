@@ -5,8 +5,11 @@ signal collected
 
 var _taken: bool = false
 
+@export var multiplayer_ring: bool = false
+
 
 func _ready() -> void:
+
 	collision_layer = 0
 	collision_mask = 2
 
@@ -19,10 +22,12 @@ func _ready() -> void:
 	add_child(collision)
 
 	body_entered.connect(_on_body_entered)
+
 	queue_redraw()
 
 
 func _draw() -> void:
+
 	draw_arc(
 		Vector2.ZERO,
 		11.0,
@@ -36,10 +41,53 @@ func _draw() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
+
 	if _taken:
 		return
 
-	if body is CharacterBody2D:
+	if not body is CharacterBody2D:
+		return
+
+	# Multiplayer collection.
+	if multiplayer_ring:
+
+		if not multiplayer.is_server():
+			return
+
+		if body.get("eliminated") or body.get("race_finished"):
+			return
+
 		_taken = true
+
+		body.set(
+			"rings",
+			int(body.get("rings")) + 1
+		)
+
+		print(
+			"Player ",
+			body.get("peer_id"),
+			" collected a ring. Total: ",
+			body.get("rings")
+		)
+
+		_remove_ring.rpc()
+
+	# Single-player collection.
+	else:
+
+		_taken = true
+
 		collected.emit()
+
 		queue_free()
+
+
+@rpc("authority", "call_local", "reliable")
+func _remove_ring() -> void:
+
+	_taken = true
+
+	hide()
+
+	queue_free()
