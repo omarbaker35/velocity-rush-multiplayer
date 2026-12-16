@@ -47,17 +47,28 @@ var _pending_music: String = ""
 # ---------------- static API (call these) ----------------
 
 static func play_sfx(sfx_name: String, pitch_variation: float = 0.0) -> void:
+	if not has_output():
+		return
 	var audio := _get_instance()
 	if audio.is_inside_tree():
 		audio._play_sfx(sfx_name, pitch_variation)
 
 
 static func play_music(music_name: String) -> void:
+	if not has_output():
+		return
 	var audio := _get_instance()
 	if audio.is_inside_tree():
 		audio._play_music(music_name)
 	else:
 		audio._pending_music = music_name
+
+
+## False with no audio device (headless runs, CI): there is nothing to hear,
+## and a sound still playing at exit would be reported as a leaked resource,
+## because the Dummy driver never gets to release it.
+static func has_output() -> bool:
+	return AudioServer.get_driver_name() != "Dummy"
 
 
 static func stop_music() -> void:
