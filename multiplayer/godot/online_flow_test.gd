@@ -1,13 +1,14 @@
 
 extends Node
-## The online match flow through the real Role 1 screens, host and client
-## processes: Lobby -> OnlineRace -> Lobby.
+## The online match flow through the real Role 1 screens, host and client.
+## Lobby -> OnlineRace -> Lobby.
 
 const SETTINGS := preload("res://ui/services/settings_store.gd")
 const PORT := 7794
 const SCENE := "res://multiplayer/godot/online_flow_test.tscn"
 const LOBBY := "res://scenes/ui/Lobby.tscn"
 const STEP_TIMEOUT := 15.0
+
 
 ## Counts engine and script errors in this process.
 class ErrorCounter extends Logger:
@@ -19,7 +20,12 @@ class ErrorCounter extends Logger:
 			_script_backtraces: Array[ScriptBacktrace]) -> void:
 		count += 1
 		if first.is_empty():
-			first = "%s (%s:%d %s)" % [rationale if rationale else code, file, line, function]
+			first = "%s (%s:%d %s)" % [
+				rationale if rationale else code,
+				file,
+				line,
+				function
+			]
 
 	func _log_message(_message: String, _error: bool) -> void:
 		pass
@@ -33,12 +39,17 @@ var _speed_report: Array = []
 var _measured := false
 
 
+# ==========================================
+# Initialization
+# ==========================================
+
 func _ready() -> void:
 
 	OS.add_logger(_errors)
 
 	net = get_node("/root/NetworkManager")
 
+	# Keep this test node alive during scene changes.
 	var stand_in := Node.new()
 	get_tree().root.add_child.call_deferred(stand_in)
 
@@ -46,10 +57,12 @@ func _ready() -> void:
 
 	get_tree().current_scene = stand_in
 
+	# Client process.
 	if "--role=client" in OS.get_cmdline_user_args():
 		_run_client()
 		return
 
+	# Host process.
 	var saved: Dictionary = SETTINGS.load_settings()
 	var mocked := saved.duplicate()
 
@@ -58,12 +71,19 @@ func _ready() -> void:
 
 	var failure := await _host_steps()
 
+	# Stop the client process if it is still running.
 	if _client_pid:
 		OS.kill(_client_pid)
+		_client_pid = 0
 
+	# Leave multiplayer session.
 	net.leave_game()
 
+	# Restore original settings.
 	SETTINGS.save_settings(saved)
+
+	# Clean audio resources before exiting.
+	await _shutdown_audio()
 
 	if failure.is_empty() and _errors.count > 0:
 		failure = "the host logged %d error(s), first: %s" % [
@@ -71,12 +91,77 @@ func _ready() -> void:
 			_errors.first
 		]
 
+	# Final result.
 	if failure.is_empty():
 		print("ONLINE_FLOW_OK")
 		get_tree().quit(0)
 	else:
 		print("ONLINE_FLOW_FAIL: ", failure)
 		get_tree().quit(1)
+
+
+# ==========================================
+# Audio cleanup
+# ==========================================
+
+func _shutdown_audio() -> void:
+
+	# Stop and release every audio player first,
+	# including UIAudio's players.
+	var audio_players: Array[Node] = []
+	_collect_audio_players(get_tree().root, audio_players)
+
+	for player in audio_players:
+		if not is_instance_valid(player):
+			continue
+
+		if player is AudioStreamPlayer:
+			player.stop()
+			player.stream = null
+		elif player is AudioStreamPlayer2D:
+			player.stop()
+			player.stream = null
+		elif player is AudioStreamPlayer3D:
+			player.stop()
+			player.stream = null
+
+		if not player.is_queued_for_deletion():
+			player.queue_free()
+
+	# Let queued players and their playback objects be destroyed.
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+	# Clear UIAudio static resources and remove custom buses.
+	UIAudio.shutdown()
+
+	await get_tree().process_frame
+
+
+func _collect_audio_players(
+	node: Node,
+	result: Array[Node]
+) -> void:
+
+	for child in node.get_children():
+
+		var is_audio_player := (
+			child is AudioStreamPlayer
+			or child is AudioStreamPlayer2D
+			or child is AudioStreamPlayer3D
+		)
+
+		if is_audio_player:
+			result.append(child)
+		else:
+			_collect_audio_players(child, result)
+
+
+func _on_client_server_closed() -> void:
+
+	await _shutdown_audio()
+
+	get_tree().quit(0)
 
 
 # ==========================================
@@ -238,10 +323,7 @@ func _run_client() -> void:
 
 	net.match_ended.connect(_on_client_match_ended)
 
-	net.server_closed.connect(
-		func() -> void:
-			get_tree().quit(0)
-	)
+	net.server_closed.connect(_on_client_server_closed)
 
 	lobby.join_requested.emit("Client", "127.0.0.1", PORT)
 
@@ -339,7 +421,7 @@ func _measure_hud_speed() -> void:
 		if hud._boost_label.visible:
 			boost += 1
 
-	# Release the movement input.
+	# Release movement input.
 	Input.action_release("ui_right")
 
 	var shown: String = "060" if at_top == 20 else str(values.keys())
@@ -416,3 +498,5 @@ func _wait(condition: Callable) -> bool:
 func _seconds(duration: float) -> void:
 
 	await get_tree().create_timer(duration).timeout
+
+
