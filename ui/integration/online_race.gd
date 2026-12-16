@@ -21,8 +21,6 @@ var match_seed := 0
 @onready var _chat: CoachChat = %CoachChat
 
 var _time := 0.0
-var _last_local_x := NAN
-var _shown_speed := 0.0
 var _quitting := false
 
 
@@ -60,7 +58,7 @@ func _process(delta: float) -> void:
 	for node in _players_root.get_children():
 		var body := node as Node2D
 		if body:
-			standings.append({"id": int(body.get("peer_id")), "x": body.position.x})
+			standings.append({"id": int(body.get("peer_id")), "x": body.position.x, "body": body})
 	standings.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.x > b.x)
 	for i in standings.size():
 		var entry: Dictionary = standings[i]
@@ -68,12 +66,11 @@ func _process(delta: float) -> void:
 		if entry.id == local_id:
 			_hud.set_local_progress(progress)
 			_hud.set_race_position(i + 1, standings.size())
-			# Clients do not receive velocity, so derive speed from movement.
-			if not is_nan(_last_local_x) and delta > 0.0:
-				# Positions arrive on network ticks, not every frame: smooth it.
-				_shown_speed = lerpf(_shown_speed, absf(entry.x - _last_local_x) / delta, 0.2)
-				_hud.set_speed(_shown_speed, MAX_SPEED)
-			_last_local_x = entry.x
+			# Our own square is simulated on this peer (the host runs every
+			# player; a client predicts its own), so its velocity is exact.
+			var own := entry.body as CharacterBody2D
+			if own:
+				_hud.set_speed(absf(own.velocity.x), MAX_SPEED)
 		else:
 			var opponent := _opponent_base(entry.id)
 			if opponent.is_empty():

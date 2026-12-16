@@ -83,7 +83,7 @@ func set_speed(speed: float, max_speed: float) -> void:
 	var ratio := clampf(absf(speed) / maxf(max_speed, 0.001), 0.0, 1.5)
 	_speed_bar.value = minf(ratio, 1.0) * 100.0
 	_speed_label.text = "%03d" % int(absf(speed) / 10.0)  # shown as "km/h"-style arcade number
-	var boosting := ratio >= 1.0
+	var boosting := ratio > 1.0  # above top speed; running at top speed is not a boost
 	if boosting != _boost_active:
 		_boost_active = boosting
 		_speed_bar.theme_type_variation = &"BoostBar" if boosting else &"SpeedBar"
