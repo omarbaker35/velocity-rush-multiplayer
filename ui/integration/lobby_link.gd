@@ -39,9 +39,24 @@ func _ready() -> void:
 	NetworkManager.match_started.connect(_on_match_started)
 	ApiClient.room_recorded.connect(_on_room_recorded)
 
-	if UIRouter.session.has(NOTICE_KEY):
+	if _in_session():
+		# Back from a match that ended while connected (the host ended it, or
+		# everyone else left): reopen the room, not the host/join form.
+		UIRouter.session.erase(NOTICE_KEY)
+		_lobby.show_room(multiplayer.is_server(), ROOM_SIZE, multiplayer.get_unique_id(),
+				"Match over - press Ready to race again")
+		_on_players_changed()
+	elif UIRouter.session.has(NOTICE_KEY):
 		_lobby.show_disconnected(str(UIRouter.session[NOTICE_KEY]))
 		UIRouter.session.erase(NOTICE_KEY)
+
+
+## Still hosting, or still connected to a host, with our own entry in the lobby.
+func _in_session() -> bool:
+	var peer := multiplayer.multiplayer_peer
+	return peer is ENetMultiplayerPeer \
+			and peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED \
+			and NetworkManager.players.has(multiplayer.get_unique_id())
 
 
 # ------------------------------------------------------------ screen -> network

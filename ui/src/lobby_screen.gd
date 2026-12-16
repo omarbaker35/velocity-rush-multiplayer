@@ -111,6 +111,10 @@ func _on_match_ended() -> void:
 		_level.queue_free()
 		_level = null
 	show()
+	# Ready flags reset when a match ends; keep the toggle in step with them.
+	ready_button.set_pressed_no_signal(false)
+	if multiplayer.multiplayer_peer is ENetMultiplayerPeer:
+		_set_status("Match over. Press Ready to play again.")
 	GameState.set_phase(GameState.Phase.LOBBY)
 
 
