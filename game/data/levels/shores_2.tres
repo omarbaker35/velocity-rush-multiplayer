@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelInfo" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/level_info.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shores_2"
+display_name = "Solar Shores"
+subtitle = "Act 2"
+description = "Cliffside routes over open water. Keep momentum through the long drops."
+theme = &"shores"
+map_path = "res://data/maps/shores_2.txt"
+music = &"shores"
+par_time_sec = 35.0
+difficulty = 2
+order = 1
+unlock_after = &"shores_1"
+time_limit_sec = 600.0

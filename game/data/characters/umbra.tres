@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="CharacterStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/character_stats.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"umbra"
+display_name = "Umbra"
+species = "Rift lynx"
+tagline = "Already gone."
+description = "A cool-headed lynx who bends space instead of fighting it. Umbra is heavier and slower to spin up, but owns the air and can blink through danger."
+primary_color = Color(0.11, 0.1, 0.14, 1)
+secondary_color = Color(0.898, 0.1451, 0.2078, 1)
+accent_color = Color(1, 0.8431, 0, 1)
+trail_color = Color(0.898, 0.1451, 0.2078, 1)
+ear_style = 1
+accel = 720.0
+brake = 3200.0
+friction = 1200.0
+top_speed = 690.0
+max_speed = 1550.0
+slope_factor = 1000.0
+air_accel = 1180.0
+air_drag = 0.99
+gravity = 1680.0
+jump_velocity = 690.0
+jump_cut = 0.4
+max_fall_speed = 1300.0
+coyote_time = 0.08
+jump_buffer = 0.12
+roll_min_speed = 140.0
+roll_friction = 260.0
+roll_brake = 1000.0
+roll_slope_down = 1600.0
+roll_slope_up = 500.0
+can_charge_roll = false
+ability_kind = &"rift_dash"
+ability_name = "Rift Dash"
+ability_description = "Tap to blink-dash in any of 8 directions, on the ground or in mid-air. Invulnerable while dashing and breaks enemies. Costs energy; one air dash per jump."
+energy_max = 100.0
+energy_per_ring = 5.0
+energy_regen_per_sec = 9.0
+dash_speed = 1150.0
+dash_time = 0.17
+dash_cost = 28.0
+dash_cooldown = 0.5
+dash_carry = 0.8

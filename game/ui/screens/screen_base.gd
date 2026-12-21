@@ -1,0 +1,39 @@
+class_name ScreenBase
+extends Control
+## Common menu screen: animated background, safe-area margin container, back handling (Esc / B).
+
+var content: MarginContainer
+var background: MenuBackground
+
+func _init() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background = MenuBackground.new()
+	add_child(background)
+	content = MarginContainer.new()
+	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right"]:
+		content.add_theme_constant_override("margin_" + side, 64)
+	content.add_theme_constant_override("margin_top", 40)
+	content.add_theme_constant_override("margin_bottom", 36)
+	add_child(content)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"ui_cancel"):
+		get_viewport().set_input_as_handled()
+		on_back()
+
+## Override for custom back behaviour.
+func on_back() -> void:
+	Audio.sfx(&"ui_back")
+	Router.back()
+
+func back_button() -> Button:
+	var b := UiKit.small_button("‹  BACK")
+	b.pressed.connect(on_back)
+	return b
+
+## Focus the first focusable control so keyboard/gamepad navigation works immediately.
+func focus_first(node: Control) -> void:
+	await get_tree().process_frame
+	if is_instance_valid(node) and node.is_visible_in_tree():
+		node.grab_focus()

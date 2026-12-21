@@ -1,1 +1,0 @@
-"""Outbound event envelopes."""

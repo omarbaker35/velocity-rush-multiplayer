@@ -1,1 +1,0 @@
-"""TCP JSON event transport."""

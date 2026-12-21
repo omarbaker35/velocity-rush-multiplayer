@@ -1,60 +1,84 @@
-# Testing Guide – Role 1 Contribution
+# Ring Rush — Testing
 
-> **Honest status:** No Godot binary was available where these files were made, so **nothing here has been run in Godot yet**. The checks that were done are listed in `VALIDATION_REPORT.md` (all file references, node paths, unique names, script/node types, TileSet data and tile map data were checked by a script). Everything below **must be tested in the Godot editor (4.3 or newer; the team uses 4.7.x)**. Please tick the boxes as you go and report any error from the Output/Debugger panel.
+Everything below runs locally and in CI (`.github/workflows/ci.yml`).
 
-## 0. First open
-1. Copy the files into the project (see the root `README.md`).
-2. Open the project in Godot. It imports the PNG/WAV/TTF files the first time (this takes a few seconds).
-3. Look at the **Output** panel. It should not show any “Failed to load resource” or parse errors. If a script shows an error, open it. The Script editor marks the exact line.
+## Game (Godot) — `godot --headless --path game -- --run-tests [--suite=test_ui]`
 
-## 1. Standalone UI preview (fastest check)
-Open `scenes/ui/UIPreview.tscn` → **F6**.
-- [ ] Clicking each screen name on the left loads that screen into the frame.
-- [ ] The **MOCK DATA** buttons change the screen (rings, lives, opponents, lobby players, results, chat states).
-- [ ] The bottom-left log shows the signal name whenever a screen button is pressed (e.g. `signal: host_requested`).
-- [ ] **FRAME SIZE** buttons (16:9, 4:3, 21:9, 800×600) resize the frame, and every screen still fits (see section 3).
+47 tests across `game/tests/`:
 
-## 2. Full navigation (auto_navigate = true)
-Open `scenes/ui/MainMenu.tscn` → **F6** (or set it as the main scene on a test branch).
-- [ ] The logo drops in, the buttons appear one by one, menu music plays and hovering a button scales it and plays a blip.
-- [ ] **Single Player** → fade → RacePreview: countdown 3-2-1-GO, then the timer, speed bar, rings, the “OUCH!” life loss at about 12 s and a checkpoint. FINISH → Game Over shows single-player results with stars.
-- [ ] In the race press **Esc** → Pause menu. The race stops (single player). Resume works. Settings opens on top. AI Coach opens the chat.
-- [ ] **COACH** button in the HUD → the chat slides in. Type a message → “thinking…” → mock reply. Typing `error` shows the error banner + Retry. `offline` switches to offline tips, `online` switches back.
-- [ ] Game Over → **Retry** / **Main Menu** work.
-- [ ] **Multiplayer** → Lobby. Type the name and press **HOST GAME** → room view. Mock bots join one by one (cards pop in) and turn ready. **START RACE** is enabled only when everyone is ready.
-- [ ] Press **READY** (toggle) → the card changes to READY in green.
-- [ ] **F8** in the room = a bot disconnects (toast), **F9** = host connection lost → back to Host/Join with a red message.
-- [ ] Join with IP `10.0.0.99` → “Connection timed out” error + shake. Join with `abc` → invalid IP message. Join with `127.0.0.1` → mock room (host = MockHost), and after you press ready the mock host starts the race.
-- [ ] Multiplayer race: rivals list (3 rows), position “xTH/4”, coloured markers on the progress track. **Esc** opens “MENU – THE RACE KEEPS GOING!” and the race **does not stop**.
-- [ ] Multiplayer Game Over: leaderboard sorted by time, DNF at the bottom, the local row has a gold border, **Back to Lobby** works.
-- [ ] Settings: the sliders change the volume immediately (the SFX slider plays a ring sound). Fullscreen toggles. Close the game and open it again: the values were saved.
+| Suite | Covers |
+|---|---|
+| `test_scoring` | score/grade/XP formulas against `shared/scoring_vectors.json` (same file the backend tests use) |
+| `test_core` | input axes, progression & unlocks, settings rebinding, translations registered |
+| `test_protocol` | ticket sign/verify incl. the known-answer vector, tampering, expiry, codecs |
+| `test_registry` | characters are mechanically distinct (≥ 6 differing parameters, different abilities); every level parses with its required markers; unlock chain |
+| `test_physics` | acceleration/stopping, jump height, variable jump, landing keeps momentum, Bolt charge roll and boost (energy-gated), Umbra rift dash + one air dash, springs, ring pickup, hits (health/ring loss/invulnerability), death and checkpoint respawn, falling out of the world, character feel |
+| `test_netcode` | deterministic rewind/replay, server input ordering, validation, rate limit, sequence restart after reconnect |
+| `test_ui` | theme builds; **every button on every screen is wired** (no dead buttons); main menu has all eight entries with translations; pause menu; chat BBCode escaping; AI context whitelist; number formatting; licence notices |
+| `test_audio` | every sound referenced in code or data exists and loads; music loops cover the whole track |
+| `test_levels_bot` | the CPU bot completes every level with both characters within the time limit (levels are beatable) |
 
-## 3. Responsive UI testing
-1. **UIPreview frame buttons** (quick, works inside the editor).
-2. **Real window:** run MainMenu with F6 and drag the window edge. For exact sizes use *Project Settings → Display → Window → Size* (window override) on a test branch.
+## Backend — `cd backend && npm test`
 
-Check for each screen at 1280×720, 1920×1080, 960×720 (4:3), 1280×540 (21:9) and 800×600:
-- [ ] Nothing is cut off or overlapping, and panels stay centred.
-- [ ] Lobby cards wrap onto 2 lines on narrow widths (HFlowContainer).
-- [ ] HUD corners stay in the corners, and the progress track does not cover the rivals panel.
+24 tests (`node --test`) against a real PostgreSQL database (`.env.test`, created with
+`node scripts/dev-secrets.ts .env.test`, then point `DATABASE_URL` at a test DB). The schema is
+dropped and re-migrated per run.
 
-For proper scaling across resolutions, the team should approve the stretch settings in `PROJECT_SETTINGS_PROPOSAL.md` (`canvas_items` + `expand`).
+* unit: scoring parity with the client, grades/XP, ticket known-answer vector, tamper/expiry, JWT
+  (expiry, wrong key, `alg:none`), scrypt, Elo, production config refusing weak/shared secrets.
+* API: health/readiness; register/login/enumeration-safe errors; refresh rotation + reuse detection;
+  logout; guest accounts; login and upgrade throttling; per-IP flood guard; profile/rename/upgrade;
+  solo runs (server-side rescoring, implausible runs rejected, time-attack vs ranked boards);
+  internal auth; full matchmaking → ticket → heartbeat assignment → authoritative result flow (Elo,
+  achievements, idempotent retries, strangers/wrong server/impossible times rejected); room release
+  and re-allocation; full/started rooms; ORBIT SSE streaming, context system message, caching, JSON
+  mode, validation, refusals, offline provider, guest daily caps; metrics endpoint.
+* The AI tests use a fake provider, so they never make billed calls.
 
-## 4. TileSet / collision testing
-See **`TILESET_GUIDE.md › Collision testing instructions`** (DemoLevel.tscn + F6: click to drop balls, C shows collision, hover to read the custom data).
-- [ ] The level is drawn (not empty). If the Output shows “painting from DemoLevelLayout (fallback)”, tell Rua'a. The level still works, but the saved tile data did not load in your Godot version.
-- [ ] Balls land on the ground, roll down the slopes, stop on platforms, turn red on spikes/lava and turn gold on boost pads.
-- [ ] Terrain painting works in the TileMap editor (Terrains tab).
+`npm run typecheck` runs `tsc --noEmit` (strict).
 
-## 5. Multiplayer integration test (with Role 3)
-1. Role 3 connects `LobbyScreen` to the NetworkManager (see `INTEGRATION.md`) and sets `use_mock_backend = false`.
-2. **Debug → Customize Run Instances → 2 instances** (Godot 4.3+ “Run Multiple Instances”).
-3. Instance A: Multiplayer → Host. Instance B: Join `127.0.0.1`.
-- [ ] Both lobbies show the same cards, and the local card is gold in each.
-- [ ] Ready on B updates A’s card. Start Race works only from the host.
-- [ ] Closing B shows the disconnect toast on A. Closing A sends B back with “Host closed the room”.
-- [ ] In the race, each HUD shows the other player as a rival. **Esc on one instance does not pause the other.**
-4. Repeat with 3 and 4 instances and with max players 2/3/4.
+## End-to-end multiplayer — `scripts/e2e_multiplayer.sh`
 
-## 6. AI Coach integration (with Role 4)
-Set `CoachChat.use_mock_responder = false`, connect the signals as in `INTEGRATION.md`, then test a normal reply, a slow reply (the loading dots should show), a timeout (the error banner and Retry should show) and no model / offline (the offline tips should show).
+Starts the real backend (migrations on boot), a headless authoritative game server, and two
+headless **bot clients** (`--bot-client`) that sign in as guests, create/join a private room through
+the HTTP API, connect over ENet with signed tickets, ready up, race with the bot AI, and receive
+backend-verified results. The joining bot drops its connection 6 s into the race with an already
+expired ticket (`TICKET_TTL_SEC=10`); the test requires it to reconnect with a fresh ticket, finish,
+and reconverge (≤ 30 prediction corrections). The script refuses to run if its ports are already in
+use (a stale process would otherwise silently answer).
+
+`E2E_BACKEND=http://127.0.0.1:8080 scripts/e2e_multiplayer.sh` runs only the bots against an
+already-running stack (e.g. `docker compose up`) — used to validate the Docker images.
+
+## Release-build checks
+
+* `godot --headless --path game --export-pack "Linux Server" out.pck` then
+  `godot --headless --main-pack out.pck -- --check-content` — the exported pack contains every
+  level map and config (CI and the game-server Docker build run this).
+* Development modes (`--run-tests`, `--bot-client`, …) are absent from release packs and refuse to run.
+
+## Performance — `godot --headless --path game -- --perf` / `godot --path game -- --perf --render`
+
+Budgets (the probe exits non-zero when exceeded):
+
+| Measure | Budget | Measured on the dev machine (Apple Silicon, Retina, GL Compatibility) |
+|---|---|---|
+| Server tick, 6 bots, per level | p99 ≤ 2 ms (tick period 16.7 ms) | avg 63–88 µs, p99 128–195 µs (≈ 190–260 rooms of simulation per core; excludes network I/O) |
+| Client frame time, vsync off | p95 ≤ 16.7 ms | median 7.4–9.4 ms (106–134 fps), p95 12.4–16.9 ms |
+
+Off-screen culling of animated entities (`OffscreenCull`) was A/B-measured: p95 frame time dropped
+from up to 23 ms to ≤ 17 ms. Measure with other heavy processes (e.g. Docker) stopped — they skew results.
+
+## Visual review — `godot --path game -- --screenshot-tour --out=/abs/dir [--live]`
+
+Captures every screen (boot, menu, character/level select, settings, profile, lobby, AI chat, two
+levels in play, results). `--live` also signs in against the configured backend, upgrades the guest
+to an account, and captures the signed-in profile, matchmaking view and a real room on a real game
+server.
+
+## Not covered by automation (manual / environment-limited)
+
+* A real Claude API call from ORBIT: the provider is exercised through the SDK's error path
+  (no credentials here → "ORBIT is offline"); streaming/caching/limits are tested with a fake provider.
+* Native desktop exports (no export templates installed locally; `release.yml` builds them in CI).
+* Play across separate machines/networks with real latency and loss (localhost and Docker only).

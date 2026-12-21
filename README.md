@@ -1,103 +1,77 @@
-# Velocity Rush — Multiplayer
+# Velocity Rush
 
-<p align="center">
-  <img src="docs/images/velocity-rush-banner.jpg" alt="Velocity Rush Banner" width="900"/>
-</p>
+A 2D high-speed platform racer for desktop (Windows, Linux, macOS) built with **Godot 4.8**:
+momentum platforming, two mechanically distinct racers, solo races against CPU rivals, and
+**server-authoritative online multiplayer** for 2–6 players, backed by a TypeScript/PostgreSQL API
+and an in-game AI coach (**ORBIT**). The demo build answers with no account or email; a live Claude coach can stream through the backend when credentials are present.
 
-Sonic-style party game for four developers. Godot 4 is the client and the ENet host. Python services cover saved records, the coach, and a testable room-event server.
+All characters, levels, art and audio are original — see [docs/LICENSING.md](docs/LICENSING.md).
 
-Repository: [omarbaker35/velocity-rush-multiplayer](https://github.com/omarbaker35/velocity-rush-multiplayer)
+## Quick start
 
-## Game
+**Downloads / status:** see [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md). Builds are produced by
+`scripts/package_release.sh`, and the public landing page lives in `landing/` (Next.js).
 
-A host opens a lobby. Friends join on the same machine or LAN. When everyone is ready the host starts a match: each player is a square that moves with the arrow keys and jumps with Space. A text coach can answer questions about those controls. Rings, final art, and voice are not in this starter. Details: [docs/GAME_OVERVIEW.md](docs/GAME_OVERVIEW.md).
+**Two-window LAN multiplayer (no account):** Multiplayer → LAN / LOCAL → HOST GAME, then
+OPEN 2ND GAME WINDOW (or JOIN GAME from another window or computer with the address + room code).
+Details: [docs/MULTIPLAYER_LAN.md](docs/MULTIPLAYER_LAN.md).
 
-## Team
-
-| Role | Name | Folder |
-|---|---|---|
-| UI / UX | **Rua’a Saleh** | `ui/` |
-| Game services and GDScript | **Dalia Moqadi** | `backend/`, `scripts/player/` |
-| Multiplayer | **Mu’min Awwad** | `multiplayer/` |
-| AI coach | **Omar Baker** | `agent/` |
-
-Dalia leads integration. Full checklists: [docs/TEAM_RESPONSIBILITIES.md](docs/TEAM_RESPONSIBILITIES.md).
-
-## Architecture
-
-```text
-UI  --signals-->  NetworkManager (ENet, UDP 7777)
-UI  --HTTP------>  Backend :8000  --HTTP-->  Agent :8001
-Multiplayer event server :7778 TCP   (protocol tests and future lobby events)
-shared/   contracts used by all four
+**Play (solo):**
+```bash
+godot --path game            # Godot 4.8; or open game/project.godot in the editor
 ```
 
-The backend does not simulate the match. The agent does not read the database. The event server does not replace the working Godot host. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/COMMUNICATION_FLOW.md](docs/COMMUNICATION_FLOW.md).
+**Run the backend locally** (Node ≥ 24, PostgreSQL ≥ 16):
+```bash
+cd backend && npm ci
+createdb ringrush_dev
+node scripts/dev-secrets.ts .env        # random local secrets (gitignored)
+npm run dev                             # http://127.0.0.1:8080, migrates on start
+```
+ORBIT answers in the demo build with no account, email, or backend. A live Claude coach is optional
+and needs Anthropic credentials on the **backend** machine: `ant auth login   # or set ANTHROPIC_API_KEY`.
+
+**Run a game server** (needs the same secrets as the backend):
+```bash
+set -a; source backend/.env; set +a
+godot --headless --path game -- --server --port=7777 --min-players=2
+```
+
+**Or the whole stack in Docker:**
+```bash
+node backend/scripts/dev-secrets.ts .env --compose
+docker compose up --build
+```
 
 ## Repository
 
-```text
-velocity-rush-multiplayer/
-├── README.md
-├── CONTRIBUTING.md
-├── project.godot
-├── .env.example
-├── docker-compose.yml
-├── docs/
-├── ui/            Rua’a
-├── backend/       Dalia
-├── agent/         Omar
-├── multiplayer/   Mu’min
-├── shared/
-├── scenes/        test level, placeholder player, original lobby scene
-└── scripts/player/
-```
-
-## Install and run
-
-Requirements: Godot 4.3+, Python 3.11+, Git. No pip packages for the starter.
-
-```bash
-git clone https://github.com/omarbaker35/velocity-rush-multiplayer.git
-cd velocity-rush-multiplayer
-```
-
-Godot: open this folder and press F5. The menu works with offline mock data.
-
-Services, from this folder:
-
-```bash
-python3 -m agent.src.main
-python3 -m backend.src.main
-python3 -m multiplayer.src.main
-```
-
-`sh scripts/start_services.sh` starts all three. `docker compose up --build` starts the same three in containers. The Godot window stays on the host and talks to `localhost`.
-
-Two players: Godot → Debug → Customize Run Instances → 2. Host, then Join with an empty IP. Both Ready, host starts.
-
-More commands: [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md).
-
-## Tests
-
-```bash
-sh scripts/test_all.sh
-GODOT_BIN=/path/to/Godot sh scripts/godot_smoke.sh
-```
-
-## Workflow
-
-`main` plus `develop`, feature branches `feature/ui-setup`, `feature/backend-setup`, `feature/agent-setup`, `feature/multiplayer-setup`. Rules: [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Status
-
-| Piece | State |
+| Path | What |
 |---|---|
-| Godot lobby, spawn, host-authoritative movement | Kept from the existing project |
-| Role 1 menus, lobby, HUD, pause, coach chat, theme, audio | Wired to NetworkManager, backend and agent through `ServiceBridge` |
-| Players, games, rooms, sessions, health, coach proxy | Runnable API and unit tests |
-| Coach `initialize` / `process` / `get_state` / `reset` | Mock provider, optional OpenAI via env |
-| TCP room events | Runnable and unit tested, not yet driven by the Godot lobby |
-| Rings, final art, voice, full physics | Not started |
+| `game/` | Godot project: `autoload/` (services), `core/` (data, scoring, i18n), `gameplay/` (player, level builder, entities, FX), `net/` (protocol, authoritative server, predicting client), `ai/` (ORBIT client), `ui/` (golden-ring design system + every screen), `tests/`, `tools/` (bots, perf, screenshots) |
+| `backend/` | Fastify API: auth, profiles, progression, leaderboards, matchmaking, game-server registry, match results, ORBIT proxy, metrics; SQL migrations; tests |
+| `shared/` | `levels.json` (exported from the game; used by the backend for validation) and scoring test vectors shared by both test suites |
+| `deploy/` | Dockerfiles, compose file for staging/production hosts, env templates (no secrets) |
+| `scripts/` | e2e multiplayer test, deploy/rollback, backup/restore |
+| `tools/` | level composer, procedural audio generator |
+| `landing/` | public landing page (Next.js 16, TypeScript, Tailwind, Motion): downloads, features, gameplay video, AI, team, challenges |
+| `.github/workflows/` | CI (tests, e2e, images, staging deploy) and release (desktop builds, production deploy) |
 
-Nothing here has been pushed. Commit and push when you want the team to see it.
+## Commands
+
+| | |
+|---|---|
+| `godot --headless --path game -- --run-tests` | 47 game tests (physics, netcode, UI wiring, audio, bot playthroughs, …) |
+| `cd backend && npm test && npm run typecheck` | 24 API/unit tests against PostgreSQL |
+| `scripts/e2e_lan.sh` | two independent game processes: host spawns the LAN room server, join (wrong code rejected), race, host leave ends the session |
+| `scripts/package_release.sh` | export + verify + package Windows/macOS downloads for the landing page |
+| `scripts/e2e_multiplayer.sh` | two bots matchmake, race on an authoritative server (with a mid-race reconnect), results verified |
+| `godot --headless --path game -- --perf` | server tick cost; add `--render` (windowed) for client frame time |
+| `godot --path game -- --screenshot-tour --out=/abs/dir [--live]` | capture every screen |
+| `godot --headless --path game -- --export-meta` | regenerate `shared/levels.json` after editing levels |
+| `python3 tools/gen_audio.py` | regenerate all music and SFX |
+
+## Documentation
+
+[Architecture](docs/ARCHITECTURE.md) · [Network protocol](docs/NETWORK_PROTOCOL.md) ·
+[HTTP API](docs/API.md) · [Deployment & operations](docs/DEPLOYMENT.md) ·
+[Testing](docs/TESTING.md) · [LAN multiplayer](docs/MULTIPLAYER_LAN.md) · [Recording](docs/RECORDING.md) · [Final report](docs/FINAL_REPORT.md) · [Security](docs/SECURITY.md) · [Licensing](docs/LICENSING.md)

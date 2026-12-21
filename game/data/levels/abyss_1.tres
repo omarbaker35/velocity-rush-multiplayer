@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelInfo" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/level_info.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"abyss_1"
+display_name = "Neon Abyss"
+subtitle = "Act 1"
+description = "A red-lit megastructure. Lasers, conveyors of hazards and narrow catwalks."
+theme = &"abyss"
+map_path = "res://data/maps/abyss_1.txt"
+music = &"abyss"
+par_time_sec = 40.0
+difficulty = 3
+order = 2
+unlock_after = &"shores_2"
+time_limit_sec = 600.0

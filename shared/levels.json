@@ -1,0 +1,54 @@
+[
+  {
+    "checkpoints": 2,
+    "enemyTotal": 5,
+    "id": "shores_1",
+    "minTimeMs": 5080,
+    "name": "Solar Shores Act 1",
+    "order": 0,
+    "parTimeSec": 30.0,
+    "ringTotal": 118,
+    "theme": "shores",
+    "timeLimitSec": 600.0,
+    "unlockAfter": ""
+  },
+  {
+    "checkpoints": 3,
+    "enemyTotal": 7,
+    "id": "shores_2",
+    "minTimeMs": 5640,
+    "name": "Solar Shores Act 2",
+    "order": 1,
+    "parTimeSec": 35.0,
+    "ringTotal": 80,
+    "theme": "shores",
+    "timeLimitSec": 600.0,
+    "unlockAfter": "shores_1"
+  },
+  {
+    "checkpoints": 4,
+    "enemyTotal": 7,
+    "id": "abyss_1",
+    "minTimeMs": 5540,
+    "name": "Neon Abyss Act 1",
+    "order": 2,
+    "parTimeSec": 40.0,
+    "ringTotal": 117,
+    "theme": "abyss",
+    "timeLimitSec": 600.0,
+    "unlockAfter": "shores_2"
+  },
+  {
+    "checkpoints": 3,
+    "enemyTotal": 9,
+    "id": "abyss_2",
+    "minTimeMs": 5940,
+    "name": "Neon Abyss Act 2",
+    "order": 3,
+    "parTimeSec": 55.0,
+    "ringTotal": 112,
+    "theme": "abyss",
+    "timeLimitSec": 600.0,
+    "unlockAfter": "abyss_1"
+  }
+]

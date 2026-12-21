@@ -1,0 +1,116 @@
+name: Release
+
+# Tag v1.2.3 → desktop builds for Windows/Linux/macOS attached to a draft GitHub Release, then a
+# production deploy of the same commit's images (built by CI) behind the "production" environment's
+# required reviewers. Staging builds: run manually with channel=staging.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      channel: { description: "staging or production", default: staging, required: true }
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.8"
+  GODOT_SHA512: 3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b
+  TEMPLATES_SHA512: 1a9f118018565249d83751c9278940b08c1c00bf5c02951a55741a122cefed497fe7178832ec3818b3887f7adab03b0e4f07b0526080325292d2a08679f7e307
+
+jobs:
+  desktop:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Godot + export templates (checksum-pinned)
+        run: |
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          curl -fsSL -o godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          curl -fsSL -o templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          echo "${GODOT_SHA512}  godot.zip" | sha512sum -c -
+          echo "${TEMPLATES_SHA512}  templates.tpz" | sha512sum -c -
+          unzip -q godot.zip && sudo mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
+          dest="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$dest" && unzip -q templates.tpz -d /tmp/t && mv /tmp/t/templates/* "$dest/"
+      - name: Select channel
+        run: |
+          channel="${{ github.event.inputs.channel || 'production' }}"
+          sed -i "s/custom_features=\"production/custom_features=\"$channel/" game/export_presets.cfg
+          echo "CHANNEL=$channel" >> "$GITHUB_ENV"
+      - run: godot --headless --path game --import
+      - run: godot --headless --path game -- --run-tests
+      - name: Export
+        run: |
+          mkdir -p build/windows build/linux build/macos
+          godot --headless --path game --export-release "Windows Desktop" ../build/windows/VelocityRush.exe
+          godot --headless --path game --export-release "Linux" ../build/linux/VelocityRush.x86_64
+          godot --headless --path game --export-release "macOS" ../build/macos/VelocityRush-macOS.zip
+          build/linux/VelocityRush.x86_64 --headless -- --check-content
+      - name: Package (same names as scripts/package_release.sh / the landing page)
+        run: |
+          ver="${GITHUB_REF_NAME#v}"; [ "$GITHUB_REF_TYPE" = tag ] || ver="${CHANNEL}-${GITHUB_SHA::8}"
+          cp docs/LICENSING.md build/windows/ && cp docs/LICENSING.md build/linux/
+          (cd build/windows && zip -qr "../VelocityRush-${ver}-Windows-x64.zip" .)
+          (cd build/linux && tar czf "../VelocityRush-${ver}-Linux-x64.tar.gz" .)
+          mv build/macos/VelocityRush-macOS.zip "build/VelocityRush-${ver}-macOS.zip"
+          (cd build && sha256sum VelocityRush-* > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-builds
+          path: |
+            build/VelocityRush-*
+            build/SHA256SUMS.txt
+
+  # Launch each exported build on its own OS: the pack must load and contain every level.
+  smoke-windows:
+    needs: desktop
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: desktop-builds, path: dl }
+      - shell: pwsh
+        run: |
+          $zip = Get-ChildItem dl/VelocityRush-*-Windows-x64.zip | Select-Object -First 1
+          Expand-Archive $zip.FullName -DestinationPath win
+          $p = Start-Process win/VelocityRush.exe -ArgumentList '--headless','--','--check-content' -Wait -PassThru -NoNewWindow
+          if ($p.ExitCode -ne 0) { throw "Windows build content check failed ($($p.ExitCode))" }
+
+  smoke-macos:
+    needs: desktop
+    runs-on: macos-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: desktop-builds, path: dl }
+      - run: |
+          ditto -x -k dl/VelocityRush-*-macOS.zip mac
+          "mac/Velocity Rush.app/Contents/MacOS/Velocity Rush" --headless -- --check-content
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [smoke-windows, smoke-macos]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: desktop-builds, path: build }
+      - name: Draft GitHub release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "$GITHUB_REF_NAME" build/VelocityRush-* build/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --draft --generate-notes
+
+  deploy-production:
+    if: github.ref_type == 'tag'
+    needs: release
+    runs-on: ubuntu-24.04
+    environment: production       # require manual approval in Settings → Environments
+    concurrency: deploy-production
+    steps:
+      - name: Deploy over SSH (pre-deploy backup + readiness gate + auto-rollback in deploy.sh)
+        env:
+          SSH_KEY: ${{ secrets.PRODUCTION_SSH_KEY }}
+          SSH_HOST: ${{ secrets.PRODUCTION_SSH_HOST }}
+          SSH_KNOWN_HOSTS: ${{ secrets.PRODUCTION_SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh "deploy@$SSH_HOST" "cd /opt/ringrush && git fetch --depth 1 origin ${{ github.sha }} && git checkout -q ${{ github.sha }} && REGISTRY=ghcr.io/${{ github.repository_owner }} scripts/deploy.sh production ${{ github.sha }}"

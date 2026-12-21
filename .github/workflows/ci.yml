@@ -1,0 +1,141 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.8"
+  GODOT_SHA512: 3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b
+
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18
+        env: { POSTGRES_USER: ci, POSTGRES_PASSWORD: ci-only-ephemeral, POSTGRES_DB: ringrush_test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U ci" --health-interval 5s --health-retries 20
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: "26", cache: npm, cache-dependency-path: backend/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Test env (random per-run secrets)
+        run: |
+          node scripts/dev-secrets.ts .env.test
+          sed -i 's#^DATABASE_URL=.*#DATABASE_URL=postgres://ci:ci-only-ephemeral@localhost:5432/ringrush_test#; s/^APP_ENV=.*/APP_ENV=test/; s/^LOG_LEVEL=.*/LOG_LEVEL=silent/' .env.test
+      - run: npm test
+      - name: Dependency audit
+        run: npm audit --omit=dev --audit-level=high
+
+  game:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Godot (checksum-pinned)
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          echo "${GODOT_SHA512}  godot.zip" | sha512sum -c -
+          unzip -q godot.zip && sudo mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
+      - run: godot --headless --path game --import
+      - name: Unit, physics, netcode, UI, audio and bot-playthrough tests
+        run: godot --headless --path game -- --run-tests
+      - name: Levels metadata is in sync with the backend copy
+        run: |
+          godot --headless --path game -- --export-meta
+          git diff --exit-code shared/levels.json
+      - name: Release packs contain all content
+        run: |
+          mkdir -p out
+          godot --headless --path game --export-pack "Linux Server" out/server.pck
+          godot --headless --path game --export-pack "Windows Desktop" out/client.pck
+          godot --headless --main-pack out/server.pck -- --check-content
+          godot --headless --main-pack out/client.pck -- --check-content
+      - uses: actions/upload-artifact@v4
+        with: { name: server-pck, path: out/server.pck, retention-days: 7 }
+
+  e2e:
+    needs: [backend, game]
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18
+        env: { POSTGRES_USER: ci, POSTGRES_PASSWORD: ci-only-ephemeral, POSTGRES_DB: ringrush_dev }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U ci" --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: "26", cache: npm, cache-dependency-path: backend/package-lock.json }
+      - run: npm ci
+        working-directory: backend
+      - name: Install Godot
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          echo "${GODOT_SHA512}  godot.zip" | sha512sum -c -
+          unzip -q godot.zip && sudo mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
+          godot --headless --path game --import
+      - name: Two bots matchmake, race on an authoritative server, results verified by the backend
+        env: { DEV_DATABASE_URL: "postgres://ci:ci-only-ephemeral@localhost:5432/ringrush_dev" }
+        run: |
+          (cd backend && node scripts/dev-secrets.ts .env && echo "AI_ENABLED=false" >> .env)
+          scripts/e2e_multiplayer.sh
+
+  images:
+    needs: [backend, game]
+    runs-on: ubuntu-24.04
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        if: github.event_name == 'push'
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: Backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/backend.Dockerfile
+          push: ${{ github.event_name == 'push' }}
+          tags: ghcr.io/${{ github.repository_owner }}/ringrush-backend:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Game server image (build fails if the pack is missing content)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/gameserver.Dockerfile
+          push: ${{ github.event_name == 'push' }}
+          tags: ghcr.io/${{ github.repository_owner }}/ringrush-gameserver:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy-staging:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [e2e, images]
+    runs-on: ubuntu-24.04
+    environment: staging          # configure reviewers/secrets in repo Settings → Environments
+    concurrency: deploy-staging
+    steps:
+      - name: Deploy over SSH (scripts/deploy.sh on the staging host)
+        env:
+          SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+          SSH_KNOWN_HOSTS: ${{ secrets.STAGING_SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh "deploy@$SSH_HOST" "cd /opt/ringrush && git fetch --depth 1 origin ${{ github.sha }} && git checkout -q ${{ github.sha }} && REGISTRY=ghcr.io/${{ github.repository_owner }} scripts/deploy.sh staging ${{ github.sha }}"

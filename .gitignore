@@ -1,9 +1,26 @@
-.venv/
-.godot/
+# Secrets — never commit
 .env
-__pycache__/
-*.py[cod]
-.pytest_cache/
-*.db
-backend/data/
+.env.*
+!*.env.example
+backend/.env
+backend/.env.test
+/etc/
+
+# Dependencies / build output
+node_modules/
+build/
+backups/
+*.pck
+*.dump
+
+# Godot
+game/.godot/
+*.translation
+
+# OS / editor
 .DS_Store
+*.log
+
+# Landing page
+landing/.next/
+landing/public/downloads/

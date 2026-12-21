@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Palette shared with the game (game/ui/theme/palette.gd). */
+@theme {
+  --color-navy-deep: #070a12;
+  --color-navy: #101522;
+  --color-navy-light: #1a2236;
+  --color-gold: #ffd700;
+  --color-gold-dark: #b8860b;
+  --color-bolt: #087bff;
+  --color-umbra: #e52535;
+  --color-cyan: #00d9ff;
+  --color-dim: #8b96b0;
+  --font-display: var(--font-russo);
+  --font-sans: var(--font-exo);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-navy-deep);
+  color: #eef2ff;
+}
+
+/* Pixel grid backdrop: the game's pixel-art identity without decorative noise. */
+.pixel-grid {
+  background-image:
+    linear-gradient(rgba(0, 217, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 217, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Stepped "pixel" frame used on cards and media. */
+.pixel-frame {
+  box-shadow:
+    0 0 0 2px var(--color-navy-light),
+    4px 4px 0 2px rgba(0, 0, 0, 0.55);
+}
+
+.neon-text {
+  text-shadow: 0 0 18px rgba(0, 217, 255, 0.45);
+}
+
+.gold-text {
+  color: var(--color-gold);
+  text-shadow: 3px 3px 0 #000, 0 0 24px rgba(255, 215, 0, 0.35);
+}
+
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
