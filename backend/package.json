@@ -1,0 +1,29 @@
+{
+  "name": "ring-rush-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ring Rush backend: accounts, profiles, leaderboards, matchmaking, match results and the ORBIT AI proxy.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "node --env-file-if-exists=.env --watch src/server.ts",
+    "migrate": "node --env-file-if-exists=.env src/migrate.ts",
+    "secrets:dev": "node scripts/dev-secrets.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --env-file-if-exists=.env.test --test --test-concurrency=1 \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "fastify": "^5.12.10",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.0.2"
+  }
+}

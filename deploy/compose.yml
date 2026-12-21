@@ -1,0 +1,34 @@
+# Staging / production stack on a Docker host. Images are prebuilt by CI and pinned by tag:
+#   IMAGE_TAG=<git-sha> RINGRUSH_ENV_FILE=/etc/ringrush/production.env \
+#     docker compose -f deploy/compose.yml --env-file /etc/ringrush/production.env up -d
+# Secrets live ONLY in the host-side env file (mode 600, from your secret manager); see
+# deploy/env/*.env.example for the variable list. The database is managed PostgreSQL (DATABASE_URL);
+# production config refuses a localhost database.
+name: ringrush-${RINGRUSH_ENV:-production}
+
+x-common: &common
+  restart: unless-stopped
+  env_file: [ "${RINGRUSH_ENV_FILE:?set RINGRUSH_ENV_FILE}" ]
+  logging:
+    driver: json-file
+    options: { max-size: "20m", max-file: "5" }
+
+services:
+  backend:
+    <<: *common
+    image: ${REGISTRY:-ghcr.io/ringrush}/ringrush-backend:${IMAGE_TAG:?set IMAGE_TAG}
+    ports: ["127.0.0.1:8080:8080"]   # behind the TLS reverse proxy / load balancer
+
+  gameserver-1:
+    <<: *common
+    image: ${REGISTRY:-ghcr.io/ringrush}/ringrush-gameserver:${IMAGE_TAG:?}
+    environment: { SERVER_ID: "${HOSTNAME_TAG:-host}-gs-1", GAME_PORT: "7777", RING_RUSH_BACKEND: "http://backend:8080" }
+    ports: ["7777:7777/udp"]
+    depends_on: [backend]
+
+  gameserver-2:
+    <<: *common
+    image: ${REGISTRY:-ghcr.io/ringrush}/ringrush-gameserver:${IMAGE_TAG:?}
+    environment: { SERVER_ID: "${HOSTNAME_TAG:-host}-gs-2", GAME_PORT: "7778", RING_RUSH_BACKEND: "http://backend:8080" }
+    ports: ["7778:7778/udp"]
+    depends_on: [backend]

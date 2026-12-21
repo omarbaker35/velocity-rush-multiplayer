@@ -1,0 +1,9 @@
+[
+  {"rings": 0, "enemies": 0, "timeMs": 0, "parTimeSec": 60, "placement": 0, "players": 1, "expected": 9000},
+  {"rings": 50, "enemies": 3, "timeMs": 45000, "parTimeSec": 60, "placement": 0, "players": 1, "expected": 10250},
+  {"rings": 12, "enemies": 0, "timeMs": 95000, "parTimeSec": 60, "placement": 0, "players": 1, "expected": 1200},
+  {"rings": 30, "enemies": 1, "timeMs": 61234, "parTimeSec": 65, "placement": 1, "players": 4, "expected": 9876},
+  {"rings": 30, "enemies": 1, "timeMs": 61234, "parTimeSec": 65, "placement": 4, "players": 4, "expected": 6876},
+  {"rings": 7, "enemies": 2, "timeMs": 120001, "parTimeSec": 80, "placement": 2, "players": 2, "expected": 1200},
+  {"rings": 100, "enemies": 10, "timeMs": 30500, "parTimeSec": 100, "placement": 1, "players": 6, "expected": 29450}
+]

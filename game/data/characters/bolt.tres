@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="CharacterStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/character_stats.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bolt"
+display_name = "Bolt"
+species = "Jackrabbit courier"
+tagline = "Fastest delivery on the coast."
+description = "An upbeat courier who never met a straightaway he didn't like. Bolt builds speed explosively and turns rings into raw boost energy."
+primary_color = Color(0.0314, 0.4824, 1, 1)
+secondary_color = Color(1, 0.94, 0.86, 1)
+accent_color = Color(1, 0.8431, 0, 1)
+trail_color = Color(0, 0.851, 1, 1)
+ear_style = 0
+accel = 980.0
+brake = 2800.0
+friction = 950.0
+top_speed = 620.0
+max_speed = 1500.0
+slope_factor = 900.0
+air_accel = 860.0
+air_drag = 0.985
+gravity = 1500.0
+jump_velocity = 640.0
+jump_cut = 0.45
+max_fall_speed = 1200.0
+coyote_time = 0.09
+jump_buffer = 0.12
+roll_min_speed = 120.0
+roll_friction = 220.0
+roll_brake = 900.0
+roll_slope_down = 1500.0
+roll_slope_up = 450.0
+can_charge_roll = true
+charge_base = 760.0
+charge_per_tap = 130.0
+charge_max = 1280.0
+ability_kind = &"boost"
+ability_name = "Overdrive Boost"
+ability_description = "Hold to burn energy for a sustained burst at boost speed. Smashes enemies on contact. Rings refill the meter."
+energy_max = 100.0
+energy_per_ring = 6.0
+energy_regen_per_sec = 3.0
+boost_speed = 980.0
+boost_drain_per_sec = 30.0
+boost_min_energy = 15.0
