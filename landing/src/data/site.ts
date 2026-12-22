@@ -22,7 +22,7 @@ export type TeamMember = {
 };
 
 // Team from the repository README / docs/TEAM_RESPONSIBILITIES.md (omarbaker35/velocity-rush-multiplayer).
-// Photos are not in the repository: add them under public/team/ and set `photo`.
+// Team cards show initials. To use photos instead, add them under public/team/ and set `photo`.
 export const TEAM: TeamMember[] = [
   { name: "Rua’a Saleh", role: "UI / UX", contribution: "Visual identity, theme, menus, lobby presentation, HUD and the coach chat interface." },
   { name: "Dalia Moqadi", role: "Game services & GDScript · Integration lead", contribution: "Player movement and game state, saved players and room records, and integration of every module into main." },
