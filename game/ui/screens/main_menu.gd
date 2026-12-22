@@ -16,6 +16,7 @@ func _ready() -> void:
 	logo.title_size = 72
 	logo.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	root.add_child(logo)
+	_attach_logo_animation(logo)
 
 	var mid := HBoxContainer.new()
 	mid.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -98,6 +99,27 @@ func _check_server() -> void:
 		return
 	_server_dot.color = Palette.SUCCESS if res.ok else Palette.RED
 	_server_dot.tooltip_text = "Online services available" if res.ok else "Online services unreachable: %s" % res.error
+
+## Idle "breathing" glow on the logo, driven by an AnimationPlayer (Tween handles the one-shot
+## entrances elsewhere; AnimationPlayer owns this looping, editor-style animation).
+func _attach_logo_animation(logo: Control) -> void:
+	var anim := Animation.new()
+	anim.length = 3.0
+	anim.loop_mode = Animation.LOOP_LINEAR
+	var track := anim.add_track(Animation.TYPE_VALUE)
+	anim.track_set_path(track, NodePath(".:modulate"))
+	anim.value_track_set_update_mode(track, Animation.UPDATE_CONTINUOUS)
+	anim.track_insert_key(track, 0.0, Color(1, 1, 1, 1))
+	anim.track_insert_key(track, 1.5, Color(1.25, 1.2, 1.0, 1))
+	anim.track_insert_key(track, 3.0, Color(1, 1, 1, 1))
+	var lib := AnimationLibrary.new()
+	lib.add_animation(&"idle", anim)
+	var player := AnimationPlayer.new()
+	player.name = "LogoAnimation"
+	player.add_animation_library(&"", lib)
+	logo.add_child(player) # root_node defaults to the parent, so ".:modulate" targets the logo
+	player.speed_scale = Settings.motion_scale()
+	player.play(&"idle")
 
 func _quit() -> void:
 	await get_tree().create_timer(0.15).timeout

@@ -22,6 +22,7 @@ var world_time: float = 0.0
 var race_ticks: int = 0
 var racing: bool = false
 var summary: Dictionary = {}
+var grid: Grid ## data grid the level was built from (source of truth for the layout)
 var players: Array[Player] = []
 var drivers: Dictionary = {} # Player -> driver object with get_bits(player) -> int
 var rings: Array[Ring] = []

@@ -27,24 +27,16 @@ static func load_rows(path: String) -> PackedStringArray:
 		rows.remove_at(rows.size() - 1)
 	return rows
 
-static func _at(rows: PackedStringArray, x: int, y: int) -> String:
-	if y < 0 or y >= rows.size() or x < 0 or x >= rows[y].length():
-		return " "
-	return rows[y][x]
-
-static func _solidish(ch: String) -> bool:
-	return ch == "#" or ch == "/" or ch == "\\" or ch == "H" or ch == "h"
-
 ## Populates `level` (see Level.gd) from `info`. Returns a summary dictionary used by tests and
 ## the backend metadata export.
 static func build(level: Node, info: LevelInfo) -> Dictionary:
 	var rows := load_rows(info.map_path)
+	var grid := Grid.from_rows(rows)
+	level.grid = grid
 	var terrain: TileMapLayer = level.terrain
 	terrain.tile_set = TilesetFactory.build(info.theme)
-	var width := 0
-	for r in rows:
-		width = maxi(width, r.length())
-	var height := rows.size()
+	var width := grid.width
+	var height := grid.height
 	var ring_id := 0
 	var enemy_id := 0
 	var checkpoints: Array[Checkpoint] = []
@@ -63,8 +55,7 @@ static func build(level: Node, info: LevelInfo) -> Dictionary:
 			var floor_pos := Vector2(x * TILE + TILE / 2.0, (y + 1) * TILE)
 			match ch:
 				"#":
-					var above := _at(rows, x, y - 1)
-					var atlas := TilesetFactory.TOP if not _solidish(above) else TilesetFactory.FILL
+					var atlas := TilesetFactory.TOP if not grid.is_solid(Vector2i(x, y - 1)) else TilesetFactory.FILL
 					if atlas == TilesetFactory.FILL and (x * 7 + y * 3) % 11 == 0:
 						atlas = TilesetFactory.FILL_ALT
 					terrain.set_cell(cell, 0, atlas)

@@ -60,7 +60,7 @@ docker compose up --build
 
 | | |
 |---|---|
-| `godot --headless --path game -- --run-tests` | 47 game tests (physics, netcode, UI wiring, audio, bot playthroughs, …) |
+| `godot --headless --path game -- --run-tests` | 53 game tests (physics, netcode, UI wiring, audio, bot playthroughs, …) |
 | `cd backend && npm test && npm run typecheck` | 24 API/unit tests against PostgreSQL |
 | `scripts/e2e_lan.sh` | two independent game processes: host spawns the LAN room server, join (wrong code rejected), race, host leave ends the session |
 | `scripts/package_release.sh` | export + verify + package Windows/macOS downloads for the landing page |
