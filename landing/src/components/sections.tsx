@@ -232,8 +232,15 @@ export function TeamSection() {
                 {m.photo ? (
                   <Image src={m.photo} alt={`Photo of ${m.name}`} width={72} height={72} className="h-18 w-18 object-cover" />
                 ) : (
-                  <div className="flex h-18 w-18 items-center justify-center border border-dashed border-dim/60 text-dim" aria-label="Photo placeholder">
-                    <RingMark className="h-8 w-8 opacity-40" />
+                  <div
+                    className="flex h-18 w-18 shrink-0 items-center justify-center border border-gold/50 bg-navy-deep font-display text-2xl text-gold"
+                    aria-hidden="true"
+                  >
+                    {m.name
+                      .split(" ")
+                      .map((w) => w[0])
+                      .slice(0, 2)
+                      .join("")}
                   </div>
                 )}
                 <div>
@@ -244,7 +251,6 @@ export function TeamSection() {
               <p className="mt-4 text-sm text-dim">{m.contribution}</p>
               <div className="mt-4 flex items-center gap-3">
                 {m.isPlaceholder && <Badge tone="red">Placeholder — add real member</Badge>}
-                {!m.photo && <Badge tone="dim">Photo to be added</Badge>}
                 {m.contact && (
                   <a href={m.contact} className="text-sm text-gold hover:underline">
                     Contact
@@ -297,7 +303,7 @@ export function Footer({ downloads }: { downloads: Download[] }) {
   const contacts = TEAM.filter((m) => m.contact && !m.isPlaceholder);
   return (
     <footer className="border-t border-white/10 bg-navy">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
+      <div className={`mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 ${contacts.length > 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         <div>
           <p className="flex items-center gap-2 font-display text-lg">
             <RingMark className="h-6 w-6" /> <span className="text-gold">VELOCITY</span> RUSH
@@ -329,6 +335,7 @@ export function Footer({ downloads }: { downloads: Download[] }) {
             </li>
           </ul>
         </div>
+        {contacts.length > 0 && (
         <div>
           <h3 className="font-display text-sm tracking-widest text-cyan uppercase">Team contacts</h3>
           <ul className="mt-3 space-y-2 text-sm">
@@ -345,6 +352,7 @@ export function Footer({ downloads }: { downloads: Download[] }) {
             )}
           </ul>
         </div>
+        )}
         <div>
           <h3 className="font-display text-sm tracking-widest text-cyan uppercase">Course</h3>
           <p className="mt-3 text-sm text-white">
