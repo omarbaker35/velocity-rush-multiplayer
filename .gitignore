@@ -24,3 +24,9 @@ game/.godot/
 # Landing page
 landing/.next/
 landing/public/downloads/
+
+# NobodyWho native libraries (110-150 MB each, over GitHub's 100 MB limit): scripts/setup_nobodywho.sh
+game/addons/nobodywho/libnobodywho-godot-*
+# Local LLM weights
+*.gguf
+models/
