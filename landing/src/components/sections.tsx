@@ -215,6 +215,27 @@ export function AiSection() {
           </figure>
         </Reveal>
       </div>
+      <Reveal>
+        <div className="mt-14">
+          <h3 className="font-display text-xl text-white">Talking NPCs, powered by NobodyWho</h3>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-dim">
+            Each level has a robot NPC: <b className="text-white">Kai</b> on Solar Shores and <b className="text-white">Vex</b> in Neon Abyss. Walk up and press
+            E to chat. Replies are generated on your own computer by a small local language model (Qwen2.5-1.5B) running through the
+            NobodyWho Godot extension. No cloud, no account. If the model file is not installed, the NPC falls back to scripted answers
+            and says so. The NPC is local scenery, so it never touches the authoritative multiplayer simulation. The recording
+            below is silent: it shows both levels, the NPC chats, the two-window LAN race and the UI screens. Multiplayer racers there are bot-driven.
+          </p>
+          <figure className="pixel-frame mt-6 overflow-hidden bg-black">
+            <video controls preload="metadata" playsInline poster="/media/npc-poster.jpg" className="h-auto w-full" aria-label="Velocity Rush talking NPC with NobodyWho and LAN multiplayer demo">
+              <source src="/media/npc-demo.mp4" type="video/mp4" />
+              Your browser can&apos;t play this video. <a href="/media/npc-demo.mp4">Download the MP4</a>.
+            </video>
+            <figcaption className="p-4 text-sm text-dim">
+              <Badge tone="gold">Demo</Badge> <span className="ml-2">2 min 43 s: Solar Shores + Neon Abyss NPC conversations, LAN multiplayer, UI tour.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </Reveal>
     </Section>
   );
 }
