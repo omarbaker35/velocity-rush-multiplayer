@@ -347,8 +347,12 @@ export function Footer({ downloads }: { downloads: Download[] }) {
         </div>
         <div>
           <h3 className="font-display text-sm tracking-widest text-cyan uppercase">Course</h3>
-          <p className="mt-3 text-sm text-white">{COURSE.name || <span className="text-dim">Course name — to be added</span>}</p>
+          <p className="mt-3 text-sm text-white">
+            {COURSE.name || <span className="text-dim">Course name — to be added</span>}
+            {COURSE.name && COURSE.term ? ` · ${COURSE.term}` : ""}
+          </p>
           <p className="mt-1 text-sm text-white">{COURSE.university || <span className="text-dim">University — to be added</span>}</p>
+          {COURSE.instructor && <p className="mt-1 text-sm text-dim">Instructor: {COURSE.instructor}</p>}
         </div>
       </div>
       <p className="border-t border-white/5 px-5 py-5 text-center text-xs text-dim">

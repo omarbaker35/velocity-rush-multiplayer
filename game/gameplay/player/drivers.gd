@@ -3,10 +3,14 @@ extends RefCounted
 ## Input sources for Player.simulate(). Each driver exposes get_bits(player) -> int.
 
 
-## Keyboard / gamepad through the InputMap.
+## Keyboard / gamepad through the InputMap. `prefix` "p1_" / "p2_" selects one of the two
+## same-keyboard player action sets (see Settings.PLAYER_ACTIONS); "" uses the shared actions.
 class LocalDriver extends RefCounted:
+	var prefix := ""
+	func _init(p_prefix: String = "") -> void:
+		prefix = p_prefix
 	func get_bits(_p: Player) -> int:
-		return InputFrame.from_actions()
+		return InputFrame.from_actions(prefix)
 
 
 ## Fixed scripted input (tests).

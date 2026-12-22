@@ -5,6 +5,9 @@ momentum platforming, two mechanically distinct racers, solo races against CPU r
 **server-authoritative online multiplayer** for 2–6 players, backed by a TypeScript/PostgreSQL API
 and an in-game AI coach (**ORBIT**). The demo build answers with no account or email; a live Claude coach can stream through the backend when credentials are present.
 
+Course project for **Ai and Games** (Fall 2K26/2K27), An-Najah National University. Instructor: Zaina SaadEddin.
+Team: Rua’a Saleh (UI/UX), Dalia Moqadi (GDScript, integration), Mu’min Awwad (multiplayer), Omar Baker (AI coach).
+
 All characters, levels, art and audio are original — see [docs/LICENSING.md](docs/LICENSING.md).
 
 ## Quick start
@@ -60,7 +63,7 @@ docker compose up --build
 
 | | |
 |---|---|
-| `godot --headless --path game -- --run-tests` | 47 game tests (physics, netcode, UI wiring, audio, bot playthroughs, …) |
+| `godot --headless --path game -- --run-tests` | 53 game tests (physics, netcode, UI wiring, audio, bot playthroughs, …) |
 | `cd backend && npm test && npm run typecheck` | 24 API/unit tests against PostgreSQL |
 | `scripts/e2e_lan.sh` | two independent game processes: host spawns the LAN room server, join (wrong code rejected), race, host leave ends the session |
 | `scripts/package_release.sh` | export + verify + package Windows/macOS downloads for the landing page |

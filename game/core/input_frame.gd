@@ -12,14 +12,15 @@ const JUMP := 16
 const ABILITY := 32
 const ALL := 63
 
-static func from_actions() -> int:
+## `prefix` selects an action set: "" = the shared actions, "p1_" / "p2_" = the two local-player sets.
+static func from_actions(prefix: String = "") -> int:
 	var b := 0
-	if Input.is_action_pressed(&"move_left"): b |= LEFT
-	if Input.is_action_pressed(&"move_right"): b |= RIGHT
-	if Input.is_action_pressed(&"move_up"): b |= UP
-	if Input.is_action_pressed(&"move_down"): b |= DOWN
-	if Input.is_action_pressed(&"jump"): b |= JUMP
-	if Input.is_action_pressed(&"ability"): b |= ABILITY
+	if Input.is_action_pressed(StringName(prefix + "move_left")): b |= LEFT
+	if Input.is_action_pressed(StringName(prefix + "move_right")): b |= RIGHT
+	if Input.is_action_pressed(StringName(prefix + "move_up")): b |= UP
+	if Input.is_action_pressed(StringName(prefix + "move_down")): b |= DOWN
+	if Input.is_action_pressed(StringName(prefix + "jump")): b |= JUMP
+	if Input.is_action_pressed(StringName(prefix + "ability")): b |= ABILITY
 	return b
 
 static func axis_x(bits: int) -> float:

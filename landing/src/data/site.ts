@@ -6,8 +6,10 @@
 export const GITHUB_URL = process.env.NEXT_PUBLIC_GITHUB_URL ?? "https://github.com/omarbaker35/velocity-rush-multiplayer";
 
 export const COURSE = {
-  name: process.env.NEXT_PUBLIC_COURSE_NAME ?? "",
-  university: process.env.NEXT_PUBLIC_UNIVERSITY ?? "",
+  name: process.env.NEXT_PUBLIC_COURSE_NAME ?? "Ai and Games",
+  term: process.env.NEXT_PUBLIC_COURSE_TERM ?? "Fall 2K26/2K27",
+  university: process.env.NEXT_PUBLIC_UNIVERSITY ?? "An-Najah National University",
+  instructor: process.env.NEXT_PUBLIC_INSTRUCTOR ?? "Zaina SaadEddin",
 };
 
 export type TeamMember = {

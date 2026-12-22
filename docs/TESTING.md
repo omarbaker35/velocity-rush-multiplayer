@@ -1,10 +1,10 @@
-# Ring Rush — Testing
+# Velocity Rush — Testing
 
 Everything below runs locally and in CI (`.github/workflows/ci.yml`).
 
 ## Game (Godot) — `godot --headless --path game -- --run-tests [--suite=test_ui]`
 
-47 tests across `game/tests/`:
+53 tests across `game/tests/`:
 
 | Suite | Covers |
 |---|---|
@@ -16,6 +16,7 @@ Everything below runs locally and in CI (`.github/workflows/ci.yml`).
 | `test_netcode` | deterministic rewind/replay, server input ordering, validation, rate limit, sequence restart after reconnect |
 | `test_ui` | theme builds; **every button on every screen is wired** (no dead buttons); main menu has all eight entries with translations; pause menu; chat BBCode escaping; AI context whitelist; number formatting; licence notices |
 | `test_audio` | every sound referenced in code or data exists and loads; music loops cover the whole track |
+| `test_project_requirements` | course-brief items: `Grid` data grid, TileSet terrain set + custom data layers, `p1_`/`p2_` input maps and drivers, AnimationPlayer on the main-menu logo |
 | `test_levels_bot` | the CPU bot completes every level with both characters within the time limit (levels are beatable) |
 
 ## Backend — `cd backend && npm test`

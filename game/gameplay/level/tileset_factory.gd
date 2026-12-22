@@ -27,6 +27,18 @@ const THEMES := {
 	},
 }
 
+## Custom data layers every tile carries (read with TileData.get_custom_data).
+const DATA_IS_HAZARD := "is_hazard"
+const DATA_SURFACE := "surface_type"
+const DATA_SPEED := "speed_multiplier"
+const DATA_DAMAGE := "damage"
+## Terrain set 0 ("Ground", Match Sides): which sides of a tile connect to other ground tiles.
+const TERRAIN_SET := 0
+const TERRAIN_GROUND := 0
+const SURFACES := {
+	0: "ground", 1: "grass", 2: "slope", 3: "slope", 4: "one_way", 5: "secret", 6: "ground",
+}
+
 static var _cache: Dictionary = {}
 
 static func build(theme: StringName) -> TileSet:
@@ -38,6 +50,12 @@ static func build(theme: StringName) -> TileSet:
 	ts.add_physics_layer()
 	ts.set_physics_layer_collision_layer(0, Player.LAYER_WORLD)
 	ts.set_physics_layer_collision_mask(0, 0)
+	_add_custom_data_layers(ts)
+	ts.add_terrain_set()
+	ts.set_terrain_set_mode(TERRAIN_SET, TileSet.TERRAIN_MODE_MATCH_SIDES)
+	ts.add_terrain(TERRAIN_SET)
+	ts.set_terrain_name(TERRAIN_SET, TERRAIN_GROUND, "Ground")
+	ts.set_terrain_color(TERRAIN_SET, TERRAIN_GROUND, pal["top"])
 	var src := TileSetAtlasSource.new()
 	src.texture = ImageTexture.create_from_image(_paint_atlas(theme, pal))
 	src.texture_region_size = Vector2i(TILE, TILE)
@@ -51,8 +69,41 @@ static func build(theme: StringName) -> TileSet:
 	_poly(src, SLOPE_UP, [Vector2(-h, h), Vector2(h, -h), Vector2(h, h)])
 	_poly(src, SLOPE_DOWN, [Vector2(-h, -h), Vector2(h, h), Vector2(-h, h)])
 	_poly(src, ONE_WAY, [Vector2(-h, -h), Vector2(h, -h), Vector2(h, -h + 10), Vector2(-h, -h + 10)], true)
+	_setup_tile_data(src)
 	_cache[theme] = ts
 	return ts
+
+static func _add_custom_data_layers(ts: TileSet) -> void:
+	var layers := [
+		[DATA_IS_HAZARD, TYPE_BOOL], [DATA_SURFACE, TYPE_STRING],
+		[DATA_SPEED, TYPE_FLOAT], [DATA_DAMAGE, TYPE_INT],
+	]
+	for i in layers.size():
+		ts.add_custom_data_layer()
+		ts.set_custom_data_layer_name(i, layers[i][0])
+		ts.set_custom_data_layer_type(i, layers[i][1])
+
+## Terrain membership + peering bits (Match Sides) and custom data for every atlas tile.
+## Slopes and top tiles are open on the sides that face the air; fills connect on all four sides.
+static func _setup_tile_data(src: TileSetAtlasSource) -> void:
+	var R := TileSet.CELL_NEIGHBOR_RIGHT_SIDE
+	var B := TileSet.CELL_NEIGHBOR_BOTTOM_SIDE
+	var L := TileSet.CELL_NEIGHBOR_LEFT_SIDE
+	var T := TileSet.CELL_NEIGHBOR_TOP_SIDE
+	var connections := {
+		0: [R, B, L, T], 1: [R, B, L], 2: [B, R], 3: [B, L], 6: [R, B, L, T],
+	}
+	for col in COLUMNS:
+		var td := src.get_tile_data(Vector2i(col, 0), 0)
+		td.set_custom_data(DATA_IS_HAZARD, false)
+		td.set_custom_data(DATA_SURFACE, SURFACES[col])
+		td.set_custom_data(DATA_SPEED, 1.0)
+		td.set_custom_data(DATA_DAMAGE, 0)
+		if connections.has(col):
+			td.terrain_set = TERRAIN_SET
+			td.terrain = TERRAIN_GROUND
+			for side in connections[col]:
+				td.set_terrain_peering_bit(side, TERRAIN_GROUND)
 
 static func _poly(src: TileSetAtlasSource, coords: Vector2i, pts: Array, one_way := false) -> void:
 	var td := src.get_tile_data(coords, 0)

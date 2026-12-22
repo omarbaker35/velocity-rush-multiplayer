@@ -18,6 +18,13 @@ const DEFAULT_PADS := {
 	&"move_up": [JOY_BUTTON_DPAD_UP], &"move_down": [JOY_BUTTON_DPAD_DOWN],
 	&"jump": [JOY_BUTTON_A], &"ability": [JOY_BUTTON_X], &"pause": [JOY_BUTTON_START],
 }
+## Same-keyboard two-player action sets: p1_move_left, p2_jump, ... (not user-rebindable; the
+## shared actions above stay the default for a single window).
+const PLAYER_ACTIONS: Array[StringName] = [&"move_left", &"move_right", &"move_up", &"move_down", &"jump", &"ability"]
+const PLAYER_KEYS := {
+	"p1_": {&"move_left": KEY_A, &"move_right": KEY_D, &"move_up": KEY_W, &"move_down": KEY_S, &"jump": KEY_SPACE, &"ability": KEY_SHIFT},
+	"p2_": {&"move_left": KEY_LEFT, &"move_right": KEY_RIGHT, &"move_up": KEY_UP, &"move_down": KEY_DOWN, &"jump": KEY_ENTER, &"ability": KEY_SLASH},
+}
 const RESOLUTIONS: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i(2560, 1440)]
 const LANGUAGES := {"en": "English", "es": "Español", "fr": "Français"}
 
@@ -163,6 +170,20 @@ func apply_input_map() -> void:
 	rt.axis = JOY_AXIS_TRIGGER_RIGHT
 	rt.axis_value = 1.0
 	InputMap.action_add_event(&"ability", rt)
+	_apply_player_actions()
+
+## Registers the p1_* / p2_* actions used by two players sharing one keyboard.
+func _apply_player_actions() -> void:
+	for prefix in PLAYER_KEYS:
+		for action in PLAYER_ACTIONS:
+			var act := StringName(prefix + String(action))
+			if InputMap.has_action(act):
+				InputMap.action_erase_events(act)
+			else:
+				InputMap.add_action(act, 0.35)
+			var ev := InputEventKey.new()
+			ev.physical_keycode = PLAYER_KEYS[prefix][action]
+			InputMap.action_add_event(act, ev)
 
 func _add_axis(action: StringName, axis: JoyAxis, value: float) -> void:
 	var m := InputEventJoypadMotion.new()
