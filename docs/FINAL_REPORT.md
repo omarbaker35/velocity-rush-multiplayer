@@ -1,5 +1,8 @@
 # Velocity Rush — final report (v1.0.0, 2026-12-21)
 
+**Course:** Ai and Games, Fall 2K26/2K27 · **University:** An-Najah National University · **Instructor:** Zaina SaadEddin
+**Team:** Rua’a Saleh (UI/UX) · Dalia Moqadi (GDScript, integration lead) · Mu’min Awwad (Multiplayer) · Omar Baker (AI coach)
+
 Everything below was run on the build machine (macOS, Apple M4, Godot 4.8 stable) unless the
 status says otherwise.
 
@@ -19,7 +22,7 @@ status says otherwise.
 | AI demo | PASS | `landing/public/media/ai-demo.mp4` (19.5 s): in-game recording of ORBIT answering Charge Roll, characters, Solar Shores, and an Arabic scoring question |
 | Deployment | PARTIAL | Source is on GitHub (`omarbaker35/velocity-rush-multiplayer`, currently private). The landing page is not yet deployed to Vercel and no GitHub Release with the two builds exists, so there is no public site or public download URL yet. Commands below |
 | Team section | PARTIAL | Four real team cards (Rua’a Saleh, Dalia Moqadi, Mu’min Awwad, Omar Baker) in `landing/src/data/site.ts`; no member photos yet (`public/team/`) |
-| Footer (course/university/GitHub) | PARTIAL | GitHub link is set. Course and university render as "to be added" until `NEXT_PUBLIC_COURSE_NAME` / `NEXT_PUBLIC_UNIVERSITY` are set (`landing/.env.example`) |
+| Footer (course/university/GitHub) | PASS (local) | GitHub link, course (Ai and Games, Fall 2K26/2K27), university (An-Najah National University) and instructor (Zaina SaadEddin) are set as defaults in `landing/src/data/site.ts`; `NEXT_PUBLIC_*` variables override them |
 
 ## Course brief (Group 4 roles PDF) → implementation
 
@@ -86,8 +89,6 @@ RELEASE_BASE_URL=https://github.com/<org>/velocity-rush/releases/download/v1.0.0
 npm i -g vercel && cd landing && vercel login
 vercel env add NEXT_PUBLIC_GITHUB_URL production     # https://github.com/<org>/velocity-rush
 vercel env add NEXT_PUBLIC_SITE_URL production
-vercel env add NEXT_PUBLIC_COURSE_NAME production
-vercel env add NEXT_PUBLIC_UNIVERSITY production
 vercel --prod
 node scripts/check_links.mjs https://<your-site>.vercel.app   # verify public URL + downloads
 ```

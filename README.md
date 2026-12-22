@@ -5,6 +5,9 @@ momentum platforming, two mechanically distinct racers, solo races against CPU r
 **server-authoritative online multiplayer** for 2–6 players, backed by a TypeScript/PostgreSQL API
 and an in-game AI coach (**ORBIT**). The demo build answers with no account or email; a live Claude coach can stream through the backend when credentials are present.
 
+Course project for **Ai and Games** (Fall 2K26/2K27), An-Najah National University. Instructor: Zaina SaadEddin.
+Team: Rua’a Saleh (UI/UX), Dalia Moqadi (GDScript, integration), Mu’min Awwad (multiplayer), Omar Baker (AI coach).
+
 All characters, levels, art and audio are original — see [docs/LICENSING.md](docs/LICENSING.md).
 
 ## Quick start
