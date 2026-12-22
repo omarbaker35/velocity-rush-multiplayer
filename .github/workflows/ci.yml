@@ -59,12 +59,12 @@ jobs:
       - name: Release packs contain all content
         run: |
           mkdir -p out
-          godot --headless --path game --export-pack "Linux Server" out/server.pck
-          godot --headless --path game --export-pack "Windows Desktop" out/client.pck
-          godot --headless --main-pack out/server.pck -- --check-content
-          godot --headless --main-pack out/client.pck -- --check-content
+          godot --headless --path game --export-pack "Linux Server" "$PWD/out/server.pck"
+          godot --headless --path game --export-pack "Windows Desktop" "$PWD/out/client.pck"
+          godot --headless --main-pack "$PWD/out/server.pck" -- --check-content
+          godot --headless --main-pack "$PWD/out/client.pck" -- --check-content
       - uses: actions/upload-artifact@v4
-        with: { name: server-pck, path: out/server.pck, retention-days: 7 }
+        with: { name: server-pck, path: "$PWD/out/server.pck", retention-days: 7 }
 
   e2e:
     needs: [backend, game]
