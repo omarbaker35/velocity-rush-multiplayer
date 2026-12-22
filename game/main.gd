@@ -7,6 +7,9 @@ extends Node
 ##   --bot-client    headless bot that matchmakes, joins and races (end-to-end tests)
 ##   --screenshot-tour  dev: capture every screen to PNG and exit (needs a window)
 ##   --ai-demo          dev: open ORBIT and ask demo questions (needs a window)
+##   --npc-demo [--level=shores_1] [--character=bolt]  dev: solo race where the racer walks up to the
+##                   talking NPC and a scripted conversation plays (needs a window + the local model)
+##   --ui-tour          dev: slowly visit every screen (for screen recordings)
 ##   --check-content    verify this build contains every level map/config; exit 1 if not (CI/Docker)
 ##   --lan-join=HOST:PORT --code=ABCD [--player-name=N] [--character=bolt]
 ##                   open straight into a LAN room (used by OPEN 2ND GAME WINDOW)
@@ -24,6 +27,8 @@ const DEV_MODES := {
 	"bot-client": "res://tools/bot_client.gd",
 	"screenshot-tour": "res://tools/screenshot_tour.gd",
 	"ai-demo": "res://tools/ai_demo.gd",
+	"npc-demo": "res://tools/npc_demo.gd",
+	"ui-tour": "res://tools/ui_tour.gd",
 	"perf": "res://tools/perf_probe.gd",
 }
 

@@ -37,7 +37,11 @@ func _ready() -> void:
 # ------------------------------------------------------------------ solo
 
 func _setup_solo(info: LevelInfo) -> void:
-	local = level.spawn_player(GameState.character(), 1, Api.display_name() if Api.is_logged_in() else "You", true, 0, Drivers.LocalDriver.new())
+	var local_driver: Object = Drivers.LocalDriver.new()
+	if GameConfig.has_flag("npc-demo"): # recording: walk up to the NPC and stay there
+		local_driver = Drivers.NpcWalker.new()
+		local_driver.level = level
+	local = level.spawn_player(GameState.character(), 1, Api.display_name() if Api.is_logged_in() else "You", true, 0, local_driver)
 	var rival_names := ["Kestrel", "Nyx", "Comet"]
 	for i in GameState.rivals:
 		var cid: StringName = &"umbra" if (GameState.character_id == &"bolt") == (i % 2 == 0) else &"bolt"

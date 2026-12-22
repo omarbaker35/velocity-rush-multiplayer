@@ -13,6 +13,22 @@ class LocalDriver extends RefCounted:
 		return InputFrame.from_actions(prefix)
 
 
+## Recording helper (`--npc-demo`): runs the course like a CPU racer, but stops next to the talking NPC
+## and stays there so the conversation can be filmed.
+class NpcWalker extends RefCounted:
+	var level: Level
+	var stop_distance := 200.0
+	var _bot := BotDriver.new(1.0, 7)
+	func get_bits(p: Player) -> int:
+		if level != null:
+			for n in level.decor.get_children():
+				if n is NpcGuide:
+					if n.is_talking() or (not n.demo_done and absf(n.global_position.x - p.global_position.x) <= stop_distance):
+						return 0
+					break
+		return _bot.get_bits(p)
+
+
 ## Fixed scripted input (tests).
 class ScriptedDriver extends RefCounted:
 	var bits := 0

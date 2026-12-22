@@ -15,10 +15,14 @@ var _near := false
 var _t := 0.0
 var _wave := 0.0
 var _auto_demo := false
+var demo_done := false ## --npc-demo: the scripted conversation has finished
+var _radius := TALK_RADIUS
 
 func _ready() -> void:
 	z_index = 5
-	_auto_demo = GameConfig.get_arg("npc-demo", null) != null
+	_auto_demo = GameConfig.has_flag("npc-demo")
+	if _auto_demo:
+		_radius = 320.0
 	set_process(true)
 
 func _process(delta: float) -> void:
@@ -26,12 +30,12 @@ func _process(delta: float) -> void:
 	_wave = maxf(_wave - delta, 0.0)
 	var p := level.local_player if level else null
 	var was_near := _near
-	_near = p != null and is_instance_valid(p) and not p.dead and p.global_position.distance_to(global_position) < TALK_RADIUS
+	_near = p != null and is_instance_valid(p) and not p.dead and p.global_position.distance_to(global_position) < _radius
 	if _near and not was_near:
 		_wave = 1.2
-	if _near and (_dialogue == null) and (Input.is_action_just_pressed(&"interact") or _auto_demo):
+	if _near and (_dialogue == null) and (Input.is_action_just_pressed(&"interact") or (_auto_demo and not demo_done)):
 		open_dialogue()
-	if _dialogue != null and not _near:
+	if _dialogue != null and not _near and not _auto_demo:
 		close_dialogue()
 	queue_redraw()
 
@@ -44,7 +48,9 @@ func open_dialogue() -> void:
 	_dialogue.brain = brain
 	_dialogue.persona = persona
 	_dialogue.auto_demo = _auto_demo
-	_dialogue.closed.connect(func() -> void: _dialogue = null)
+	_dialogue.closed.connect(func() -> void:
+		_dialogue = null
+		demo_done = true)
 	level.add_child(_dialogue)
 
 func close_dialogue() -> void:

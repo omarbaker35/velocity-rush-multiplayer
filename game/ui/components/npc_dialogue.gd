@@ -119,8 +119,8 @@ func _on_token(piece: String) -> void:
 func _on_reply_done(full: String) -> void:
 	if _closing:
 		return
-	_add_line("npc", full if not full.is_empty() else "…(no answer)")
 	_streaming = ""
+	_add_line("npc", full if not full.is_empty() else "…(no answer)")
 	_set_busy(false)
 
 func _set_busy(b: bool) -> void:
@@ -192,3 +192,5 @@ func _run_demo() -> void:
 		while brain.busy:
 			await tree.process_frame
 		await tree.create_timer(2.5).timeout
+	await tree.create_timer(1.5).timeout
+	close() # demo finished: hand control back so the race continues
