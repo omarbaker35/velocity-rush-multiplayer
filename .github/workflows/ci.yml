@@ -64,7 +64,7 @@ jobs:
           godot --headless --main-pack "$PWD/out/server.pck" -- --check-content
           godot --headless --main-pack "$PWD/out/client.pck" -- --check-content
       - uses: actions/upload-artifact@v4
-        with: { name: server-pck, path: "$PWD/out/server.pck", retention-days: 7 }
+        with: { name: server-pck, path: out/server.pck, retention-days: 7 }
 
   e2e:
     needs: [backend, game]
