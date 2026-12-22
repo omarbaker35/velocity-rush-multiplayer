@@ -3,20 +3,20 @@ extends Node
 ## Stored in user://settings.cfg. Emits Events.settings_changed after any apply().
 
 const PATH := "user://settings.cfg"
-const ACTIONS: Array[StringName] = [&"move_left", &"move_right", &"move_up", &"move_down", &"jump", &"ability", &"pause"]
+const ACTIONS: Array[StringName] = [&"move_left", &"move_right", &"move_up", &"move_down", &"jump", &"ability", &"pause", &"interact"]
 const ACTION_LABELS := {
 	&"move_left": "Move Left", &"move_right": "Move Right", &"move_up": "Look Up",
-	&"move_down": "Crouch / Roll", &"jump": "Jump", &"ability": "Ability", &"pause": "Pause",
+	&"move_down": "Crouch / Roll", &"jump": "Jump", &"ability": "Ability", &"pause": "Pause", &"interact": "Talk / Interact",
 }
 const DEFAULT_KEYS := {
 	&"move_left": [KEY_A, KEY_LEFT], &"move_right": [KEY_D, KEY_RIGHT],
 	&"move_up": [KEY_W, KEY_UP], &"move_down": [KEY_S, KEY_DOWN],
-	&"jump": [KEY_SPACE, KEY_K], &"ability": [KEY_SHIFT, KEY_J], &"pause": [KEY_ESCAPE, KEY_P],
+	&"jump": [KEY_SPACE, KEY_K], &"ability": [KEY_SHIFT, KEY_J], &"pause": [KEY_ESCAPE, KEY_P], &"interact": [KEY_E],
 }
 const DEFAULT_PADS := {
 	&"move_left": [JOY_BUTTON_DPAD_LEFT], &"move_right": [JOY_BUTTON_DPAD_RIGHT],
 	&"move_up": [JOY_BUTTON_DPAD_UP], &"move_down": [JOY_BUTTON_DPAD_DOWN],
-	&"jump": [JOY_BUTTON_A], &"ability": [JOY_BUTTON_X], &"pause": [JOY_BUTTON_START],
+	&"jump": [JOY_BUTTON_A], &"ability": [JOY_BUTTON_X], &"pause": [JOY_BUTTON_START], &"interact": [JOY_BUTTON_Y],
 }
 ## Same-keyboard two-player action sets: p1_move_left, p2_jump, ... (not user-rebindable; the
 ## shared actions above stay the default for a single window).

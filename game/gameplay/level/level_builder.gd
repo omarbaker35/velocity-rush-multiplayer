@@ -168,8 +168,31 @@ static func build(level: Node, info: LevelInfo) -> Dictionary:
 	for i in checkpoints.size():
 		checkpoints[i].index = i
 
+	if level.visuals:
+		_add_npc(level, info, grid, start)
+
 	var bounds := Rect2(0, 0, width * TILE, height * TILE)
 	return {
 		"width": width, "height": height, "bounds": bounds, "start": start, "goal_x": goal_x,
 		"rings": ring_id, "enemies": enemy_id, "checkpoints": checkpoints.size(),
 	}
+
+## Places the talking NPC (NpcGuide) a few cells after the start, on flat ground. Local-only scenery:
+## it is never created on the dedicated server and never enters the synced entity lists.
+const NPC_CELLS_AFTER_START := 9
+
+static func _add_npc(level: Node, info: LevelInfo, grid: Grid, start: Vector2) -> void:
+	var start_row := int(start.y / TILE) - 1
+	var base_col := int(start.x / TILE) + NPC_CELLS_AFTER_START
+	for col in range(base_col, base_col + 8):
+		for row in range(start_row - 3, start_row + 7):
+			var cell := Vector2i(col, row)
+			if grid.get_cell(cell) == "#" and not grid.is_solid(Vector2i(col, row - 1)) \
+					and grid.get_cell(Vector2i(col - 1, row)) == "#" and grid.get_cell(Vector2i(col + 1, row)) == "#" \
+					and grid.get_cell(Vector2i(col, row - 2)) == " " and grid.get_cell(Vector2i(col, row - 3)) == " ":
+				var npc := NpcGuide.new()
+				npc.level = level
+				npc.persona = NpcBrain.persona_for(info.theme, info.display_name)
+				npc.position = Vector2(col * TILE + TILE / 2.0, row * TILE)
+				level.decor.add_child(npc)
+				return

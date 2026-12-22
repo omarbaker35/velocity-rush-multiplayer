@@ -39,3 +39,13 @@ resource replaces the procedural character renderer without code changes).
 * Have trademark clearance done for the final title and character names in your target markets.
 * Replace or keep the procedurally generated audio/art deliberately — they are placeholders of
   production quality for a prototype, not a substitute for an art/audio team.
+
+## Local AI for the talking NPCs
+
+* **NobodyWho** Godot addon 14.0.0: EUPL-1.2 (`game/addons/nobodywho/LICENSE`). Its prebuilt libraries also
+  contain the optional Kokoro text-to-speech backend and `espeak-ng` (GPL-3.0-or-later), which the game does not
+  use. If you redistribute builds that bundle those libraries, check the GPL obligations; the source of this
+  project is public.
+* **Qwen2.5-1.5B-Instruct** (GGUF, Q4_K_M): Apache-2.0. Downloaded by `scripts/setup_nobodywho.sh --model`,
+  not stored in the repository.
+* NPC art (Kai, Vex) is drawn in code and is original.
