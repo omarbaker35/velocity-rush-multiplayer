@@ -24,10 +24,10 @@ export type TeamMember = {
 // Team from the repository README / docs/TEAM_RESPONSIBILITIES.md (omarbaker35/velocity-rush-multiplayer).
 // Team cards show initials. To use photos instead, add them under public/team/ and set `photo`.
 export const TEAM: TeamMember[] = [
-  { name: "Rua’a Saleh", role: "UI / UX", contribution: "Visual identity, theme, menus, lobby presentation, HUD and the coach chat interface." },
-  { name: "Dalia Moqadi", role: "Game services & GDScript · Integration lead", contribution: "Player movement and game state, saved players and room records, and integration of every module into main." },
-  { name: "Mu’min Awwad", role: "Multiplayer", contribution: "ENet lobby, player spawning, movement replication, disconnect handling and matchmaking." },
-  { name: "Omar Baker", role: "AI coach", contribution: "The in-game AI coach: interface, prompts and tools, with the API key kept on the server side." },
+  { name: "Rua’a Saleh", role: "UI / UX", contribution: "Visual identity, theme, menus, lobby presentation, HUD and the coach chat interface.", contact: "mailto:rua.saleh2004@gmail.com" },
+  { name: "Dalia Moqadi", role: "Game services & GDScript · Integration lead", contribution: "Player movement and game state, saved players and room records, and integration of every module into main.", contact: "mailto:daliamoqadi2026@gmail.com" },
+  { name: "Mu’min Awwad", role: "Multiplayer", contribution: "ENet lobby, player spawning, movement replication, disconnect handling and matchmaking.", contact: "mailto:mo2mn.3wwad@gmail.com" },
+  { name: "Omar Baker", role: "AI coach", contribution: "The in-game AI coach: interface, prompts and tools, with the API key kept on the server side.", contact: "mailto:omarrayyan35@gmail.com" },
 ];
 
 export const FEATURES = [
