@@ -38,7 +38,7 @@ jobs:
           channel="${{ github.event.inputs.channel || 'production' }}"
           sed -i "s/custom_features=\"production/custom_features=\"$channel/" game/export_presets.cfg
           echo "CHANNEL=$channel" >> "$GITHUB_ENV"
-      - run: godot --headless --path game --import
+      - run: bash scripts/setup_nobodywho.sh && godot --headless --path game --import
       - run: godot --headless --path game -- --run-tests
       - name: Export
         run: |
