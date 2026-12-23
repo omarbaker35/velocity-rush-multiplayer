@@ -1,0 +1,629 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/screens/results_screen.gd" id="1_46ur3"]
+[ext_resource type="Script" path="res://ui/components/menu_background.gd" id="2_b3ft6"]
+[ext_resource type="Script" path="res://ui/components/ring_emblem.gd" id="3_dysyd"]
+[ext_resource type="FontFile" path="res://ui/fonts/RussoOne-Regular.ttf" id="4_fpiyi"]
+[ext_resource type="FontFile" path="res://ui/fonts/Exo2.ttf" id="5_qlwlp"]
+[ext_resource type="Script" path="res://ui/components/ring_button.gd" id="6_cfgte"]
+
+[sub_resource type="FontVariation" id="FontVariation_2ego4"]
+base_font = ExtResource("4_fpiyi")
+spacing_glyph = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_r2u4k"]
+font = SubResource("FontVariation_2ego4")
+font_size = 44
+font_color = Color(1, 0.84313726, 0, 1)
+outline_size = 8
+outline_color = Color(0.03137255, 0.043137256, 0.07450981, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="FontVariation" id="FontVariation_1sy0u"]
+base_font = ExtResource("5_qlwlp")
+variation_opentype = {
+2003265652: 500
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_ow7xv"]
+font = SubResource("FontVariation_1sy0u")
+font_size = 18
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_we31t"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.0627451, 0.08235294, 0.13333334, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.84313726, 0, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 16
+
+[sub_resource type="LabelSettings" id="LabelSettings_m6hbw"]
+font = SubResource("FontVariation_2ego4")
+font_size = 140
+font_color = Color(0.3219608, 0.63764703, 1, 1)
+outline_size = 18
+outline_color = Color(0.03137255, 0.043137256, 0.07450981, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5whr8"]
+font = SubResource("FontVariation_2ego4")
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8j5cj"]
+font = SubResource("FontVariation_2ego4")
+font_size = 22
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_nv623"]
+font = SubResource("FontVariation_2ego4")
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_y2qwn"]
+font = SubResource("FontVariation_2ego4")
+font_size = 22
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_g3pya"]
+font = SubResource("FontVariation_2ego4")
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wbhre"]
+font = SubResource("FontVariation_2ego4")
+font_size = 22
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4el61"]
+font = SubResource("FontVariation_2ego4")
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_w7ugl"]
+font = SubResource("FontVariation_2ego4")
+font_size = 22
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_i34qr"]
+font = SubResource("FontVariation_2ego4")
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4qtsk"]
+font = SubResource("FontVariation_2ego4")
+font_size = 30
+font_color = Color(1, 0.84313726, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n1lm6"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.0627451, 0.08235294, 0.13333334, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.8509804, 1, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 16
+
+[sub_resource type="LabelSettings" id="LabelSettings_r6c03"]
+font = SubResource("FontVariation_2ego4")
+font_size = 15
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xwh0e"]
+font = SubResource("FontVariation_2ego4")
+font_size = 15
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dxv8w"]
+font = SubResource("FontVariation_2ego4")
+font_size = 15
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4bjnh"]
+font = SubResource("FontVariation_2ego4")
+font_size = 15
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7vtfi"]
+font = SubResource("FontVariation_2ego4")
+font_size = 15
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_g55wl"]
+font = SubResource("FontVariation_2ego4")
+font_size = 15
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6sowk"]
+font = SubResource("FontVariation_2ego4")
+font_size = 20
+font_color = Color(1, 0.84313726, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fluao"]
+font = SubResource("FontVariation_1sy0u")
+font_size = 18
+font_color = Color(1, 0.84313726, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5pyle"]
+font = SubResource("FontVariation_1sy0u")
+font_size = 18
+font_color = Color(1, 0.84313726, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hlkgb"]
+font = SubResource("FontVariation_1sy0u")
+font_size = 18
+font_color = Color(1, 0.84313726, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_old2l"]
+font = SubResource("FontVariation_1sy0u")
+font_size = 18
+font_color = Color(1, 0.84313726, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_i2s6b"]
+font = SubResource("FontVariation_1sy0u")
+font_size = 18
+font_color = Color(1, 0.84313726, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ut8pw"]
+font = SubResource("FontVariation_2ego4")
+font_size = 20
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_v1c6u"]
+font = SubResource("FontVariation_1sy0u")
+font_size = 18
+
+[sub_resource type="LabelSettings" id="LabelSettings_gm4fr"]
+font = SubResource("FontVariation_1sy0u")
+font_size = 18
+
+[sub_resource type="LabelSettings" id="LabelSettings_puts7"]
+font = SubResource("FontVariation_1sy0u")
+font_size = 18
+
+[sub_resource type="LabelSettings" id="LabelSettings_jcjl6"]
+font = SubResource("FontVariation_1sy0u")
+font_size = 18
+
+[sub_resource type="LabelSettings" id="LabelSettings_g7bqq"]
+font = SubResource("FontVariation_1sy0u")
+font_size = 18
+font_color = Color(1, 0.84313726, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5k5m7"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.0627451, 0.08235294, 0.13333334, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.84313726, 0, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 16
+
+[sub_resource type="LabelSettings" id="LabelSettings_ddc3j"]
+font = SubResource("FontVariation_2ego4")
+font_size = 18
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dutwy"]
+font = SubResource("FontVariation_1sy0u")
+font_size = 15
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[node name="Results" type="Control" unique_id=82992439]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_46ur3")
+
+[node name="Background" type="Control" parent="." unique_id=1413439022]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_b3ft6")
+
+[node name="Content" type="MarginContainer" parent="." unique_id=465322089]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 36
+
+[node name="Root" type="VBoxContainer" parent="Content" unique_id=556575498]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Content/Root" unique_id=409449186]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Control" type="Control" parent="Content/Root/Header" unique_id=1914649256]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_dysyd")
+spin_speed = 0.5
+glow = 0.6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Header" unique_id=948854871]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="ResultTitle" type="Label" parent="Content/Root/Header/VBoxContainer" unique_id=1763493772]
+unique_name_in_owner = true
+layout_mode = 2
+text = "YOU WIN!"
+label_settings = SubResource("LabelSettings_r2u4k")
+
+[node name="ResultSubtitle" type="Label" parent="Content/Root/Header/VBoxContainer" unique_id=2084261103]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Solar Shores — Act 1"
+label_settings = SubResource("LabelSettings_ow7xv")
+
+[node name="Row" type="HBoxContainer" parent="Content/Root" unique_id=496441522]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="LeftPanel" type="PanelContainer" parent="Content/Root/Row" unique_id=886419969]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_we31t")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Row/LeftPanel" unique_id=484046515]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Grade" type="Label" parent="Content/Root/Row/LeftPanel/VBoxContainer" unique_id=2063639957]
+unique_name_in_owner = true
+layout_mode = 2
+text = "B"
+label_settings = SubResource("LabelSettings_m6hbw")
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Row/LeftPanel/VBoxContainer" unique_id=1246150368]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Content/Root/Row/LeftPanel/VBoxContainer/HBoxContainer" unique_id=492793392]
+layout_mode = 2
+text = "TIME"
+label_settings = SubResource("LabelSettings_5whr8")
+
+[node name="Control" type="Control" parent="Content/Root/Row/LeftPanel/VBoxContainer/HBoxContainer" unique_id=1943354290]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimeValue" type="Label" parent="Content/Root/Row/LeftPanel/VBoxContainer/HBoxContainer" unique_id=350610029]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0:31.00"
+label_settings = SubResource("LabelSettings_8j5cj")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Content/Root/Row/LeftPanel/VBoxContainer" unique_id=1515479096]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Content/Root/Row/LeftPanel/VBoxContainer/HBoxContainer2" unique_id=504966987]
+layout_mode = 2
+text = "RINGS"
+label_settings = SubResource("LabelSettings_nv623")
+
+[node name="Control" type="Control" parent="Content/Root/Row/LeftPanel/VBoxContainer/HBoxContainer2" unique_id=537039448]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RingsValue" type="Label" parent="Content/Root/Row/LeftPanel/VBoxContainer/HBoxContainer2" unique_id=203197489]
+unique_name_in_owner = true
+layout_mode = 2
+text = "40"
+label_settings = SubResource("LabelSettings_y2qwn")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Content/Root/Row/LeftPanel/VBoxContainer" unique_id=1493555597]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Content/Root/Row/LeftPanel/VBoxContainer/HBoxContainer3" unique_id=1850587114]
+layout_mode = 2
+text = "ENEMIES"
+label_settings = SubResource("LabelSettings_g3pya")
+
+[node name="Control" type="Control" parent="Content/Root/Row/LeftPanel/VBoxContainer/HBoxContainer3" unique_id=2026980742]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EnemiesValue" type="Label" parent="Content/Root/Row/LeftPanel/VBoxContainer/HBoxContainer3" unique_id=22332829]
+unique_name_in_owner = true
+layout_mode = 2
+text = "3"
+label_settings = SubResource("LabelSettings_wbhre")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Content/Root/Row/LeftPanel/VBoxContainer" unique_id=1161243488]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Content/Root/Row/LeftPanel/VBoxContainer/HBoxContainer4" unique_id=1372985783]
+layout_mode = 2
+text = "PLACE"
+label_settings = SubResource("LabelSettings_4el61")
+
+[node name="Control" type="Control" parent="Content/Root/Row/LeftPanel/VBoxContainer/HBoxContainer4" unique_id=1485363648]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlaceValue" type="Label" parent="Content/Root/Row/LeftPanel/VBoxContainer/HBoxContainer4" unique_id=1389575261]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1 / 2"
+label_settings = SubResource("LabelSettings_w7ugl")
+
+[node name="HSeparator" type="HSeparator" parent="Content/Root/Row/LeftPanel/VBoxContainer" unique_id=1455253837]
+layout_mode = 2
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="Content/Root/Row/LeftPanel/VBoxContainer" unique_id=540666736]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Content/Root/Row/LeftPanel/VBoxContainer/HBoxContainer5" unique_id=591868446]
+layout_mode = 2
+text = "FINAL SCORE"
+label_settings = SubResource("LabelSettings_i34qr")
+
+[node name="Control" type="Control" parent="Content/Root/Row/LeftPanel/VBoxContainer/HBoxContainer5" unique_id=910975721]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ScoreValue" type="Label" parent="Content/Root/Row/LeftPanel/VBoxContainer/HBoxContainer5" unique_id=1676006301]
+unique_name_in_owner = true
+layout_mode = 2
+text = "9,000"
+label_settings = SubResource("LabelSettings_4qtsk")
+
+[node name="Right" type="VBoxContainer" parent="Content/Root/Row" unique_id=1643528344]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="StandingsPanel" type="PanelContainer" parent="Content/Root/Row/Right" unique_id=528340201]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n1lm6")
+
+[node name="Standings" type="GridContainer" parent="Content/Root/Row/Right/StandingsPanel" unique_id=25753608]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 26
+theme_override_constants/v_separation = 8
+columns = 6
+
+[node name="Label" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=868761378]
+layout_mode = 2
+text = "#"
+label_settings = SubResource("LabelSettings_r6c03")
+
+[node name="Label2" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=1246283411]
+layout_mode = 2
+text = "RACER"
+label_settings = SubResource("LabelSettings_xwh0e")
+
+[node name="Label3" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=2125999511]
+layout_mode = 2
+text = "TIME"
+label_settings = SubResource("LabelSettings_dxv8w")
+
+[node name="Label4" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=414382495]
+layout_mode = 2
+text = "RINGS"
+label_settings = SubResource("LabelSettings_4bjnh")
+
+[node name="Label5" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=1811007558]
+layout_mode = 2
+text = "SCORE"
+label_settings = SubResource("LabelSettings_7vtfi")
+
+[node name="Label6" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=258308955]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_g55wl")
+
+[node name="Label7" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=1294267276]
+layout_mode = 2
+text = "1"
+label_settings = SubResource("LabelSettings_6sowk")
+
+[node name="Label8" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=1957500391]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "You (Bolt)"
+label_settings = SubResource("LabelSettings_fluao")
+
+[node name="Label9" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=1087098331]
+layout_mode = 2
+text = "0:31.00"
+label_settings = SubResource("LabelSettings_5pyle")
+
+[node name="Label10" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=752981627]
+layout_mode = 2
+text = "40"
+label_settings = SubResource("LabelSettings_hlkgb")
+
+[node name="Label11" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=1191571912]
+layout_mode = 2
+text = "9,000"
+label_settings = SubResource("LabelSettings_old2l")
+
+[node name="Label12" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=814542677]
+layout_mode = 2
+text = "★"
+label_settings = SubResource("LabelSettings_i2s6b")
+
+[node name="Label13" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=216463456]
+layout_mode = 2
+text = "2"
+label_settings = SubResource("LabelSettings_ut8pw")
+
+[node name="Label14" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=694432509]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Kestrel (Umbra)"
+label_settings = SubResource("LabelSettings_v1c6u")
+
+[node name="Label15" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=1943562513]
+layout_mode = 2
+text = "0:36.50"
+label_settings = SubResource("LabelSettings_gm4fr")
+
+[node name="Label16" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=163503645]
+layout_mode = 2
+text = "22"
+label_settings = SubResource("LabelSettings_puts7")
+
+[node name="Label17" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=852461727]
+layout_mode = 2
+text = "5,200"
+label_settings = SubResource("LabelSettings_jcjl6")
+
+[node name="Label18" type="Label" parent="Content/Root/Row/Right/StandingsPanel/Standings" unique_id=1930812372]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_g7bqq")
+
+[node name="RewardsPanel" type="PanelContainer" parent="Content/Root/Row/Right" unique_id=1378395188]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5k5m7")
+
+[node name="RewardsBox" type="VBoxContainer" parent="Content/Root/Row/Right/RewardsPanel" unique_id=1476642549]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="Content/Root/Row/Right/RewardsPanel/RewardsBox" unique_id=1922877605]
+layout_mode = 2
+text = "REWARDS"
+label_settings = SubResource("LabelSettings_ddc3j")
+
+[node name="SubmitLabel" type="Label" parent="Content/Root/Row/Right/RewardsPanel/RewardsBox" unique_id=600061360]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Sign in from PROFILE to post your times to the leaderboards."
+label_settings = SubResource("LabelSettings_dutwy")
+
+[node name="Buttons" type="HBoxContainer" parent="Content/Root" unique_id=2025059166]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="ReplayButton" type="Button" parent="Content/Root/Buttons" unique_id=857514678]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 54)
+layout_mode = 2
+text = "REPLAY"
+alignment = 0
+script = ExtResource("6_cfgte")
+accent = Color(1, 0.84313726, 0, 1)
+
+[node name="NextButton" type="Button" parent="Content/Root/Buttons" unique_id=1460741067]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 54)
+layout_mode = 2
+text = "NEXT LEVEL"
+alignment = 0
+script = ExtResource("6_cfgte")
+
+[node name="MenuButton" type="Button" parent="Content/Root/Buttons" unique_id=363966762]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 54)
+layout_mode = 2
+text = "MAIN MENU"
+alignment = 0
+script = ExtResource("6_cfgte")
+accent = Color(0.03137255, 0.48235294, 1, 1)

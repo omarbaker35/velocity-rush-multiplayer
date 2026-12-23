@@ -4,121 +4,49 @@ extends ScreenBase
 
 var _mode := "play"
 var _cards: Dictionary = {}
-var _detail_title: Label
-var _detail_desc: Label
-var _detail_meta: Label
-var _start: RingButton
-var _char_label: Label
-var _rivals: OptionButton
+@onready var _detail_title: Label = %DetailTitle
+@onready var _detail_desc: Label = %DetailDesc
+@onready var _detail_meta: Label = %DetailMeta
+@onready var _start: RingButton = %StartButton
+@onready var _char_label: Label = %RacerName
+@onready var _rivals: OptionButton = %RivalsOption
 
 func setup(params: Dictionary) -> void:
 	_mode = str(params.get("mode", "play"))
 
 func _ready() -> void:
+	# Layout: res://ui/scenes/level_select.tscn (four stage cards, detail panel, racer + rivals + START).
 	if not GameState.is_unlocked(GameState.level()):
 		GameState.level_id = Registry.levels()[0].id
-	var root := UiKit.vbox(16)
-	content.add_child(root)
-	var top := UiKit.hbox()
-	top.add_child(UiKit.header("LEVEL SELECT", "Clear a stage to unlock the next. Beat par for an S rank."))
-	top.add_child(UiKit.spacer())
-	top.add_child(back_button())
-	root.add_child(top)
-
-	var row := UiKit.hbox(18)
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	root.add_child(row)
+	wire_back(%BackButton)
 	var i := 0
 	for info in Registry.levels():
-		row.add_child(_card(info, i))
+		_setup_card(info, i)
 		i += 1
-
-	var bottom := UiKit.hbox(24)
-	bottom.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	root.add_child(bottom)
-	var detail := UiKit.panel(Palette.GOLD)
-	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var dcol := UiKit.vbox(6)
-	detail.add_child(dcol)
-	_detail_title = UiKit.label("", 30, Palette.GOLD, true)
-	dcol.add_child(_detail_title)
-	_detail_desc = UiKit.wrap_label("", 18, Palette.WHITE)
-	dcol.add_child(_detail_desc)
-	_detail_meta = UiKit.label("", 17, Palette.TEXT_DIM)
-	dcol.add_child(_detail_meta)
-	bottom.add_child(detail)
-
-	var side := UiKit.panel(Palette.CYAN)
-	side.custom_minimum_size.x = 420
-	var scol := UiKit.vbox(10)
-	side.add_child(scol)
-	var crow := UiKit.hbox(10)
-	crow.add_child(UiKit.label("RACER", 16, Palette.TEXT_DIM, true))
-	_char_label = UiKit.label("", 22, Palette.WHITE, true)
-	_char_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	crow.add_child(_char_label)
-	var change := UiKit.small_button("CHANGE")
-	change.pressed.connect(func() -> void: Router.goto(&"character_select", {"next": &"level_select"}))
-	crow.add_child(change)
-	scol.add_child(crow)
-	var rrow := UiKit.hbox(10)
-	rrow.add_child(UiKit.label("CPU RIVALS", 16, Palette.TEXT_DIM, true))
-	rrow.add_child(UiKit.spacer())
-	_rivals = OptionButton.new()
+	UiKit.hook_small_button(%ChangeButton)
+	%ChangeButton.pressed.connect(func() -> void: Router.goto(&"character_select", {"next": &"level_select"}))
+	_rivals.clear()
 	for n in 4:
 		_rivals.add_item("None (time attack)" if n == 0 else str(n), n)
 	_rivals.select(GameState.rivals)
 	_rivals.item_selected.connect(func(idx: int) -> void:
 		GameState.rivals = idx
 		GameState.save_progress())
-	rrow.add_child(_rivals)
-	scol.add_child(rrow)
-	_start = RingButton.make("START RACE", Palette.GOLD, 380.0, 60.0)
 	_start.pressed.connect(_start_race)
-	scol.add_child(_start)
-	bottom.add_child(side)
 	_refresh()
 	focus_first(_start)
 
-func _card(info: LevelInfo, idx: int) -> Control:
-	var btn := Button.new()
-	btn.custom_minimum_size = Vector2(268, 250)
-	btn.focus_mode = Control.FOCUS_ALL
-	btn.toggle_mode = false
-	var col := UiKit.vbox(6)
-	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	col.offset_left = 14
-	col.offset_right = -14
-	col.offset_top = 12
-	col.offset_bottom = -10
-	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	btn.add_child(col)
-	var thumb := LevelThumb.new()
+func _setup_card(info: LevelInfo, idx: int) -> void:
+	var n := str(idx + 1)
+	var btn: Button = get_node("%Card" + n)
+	var thumb: LevelThumb = get_node("%Thumb" + n)
 	thumb.info = info
 	thumb.locked = not GameState.is_unlocked(info)
-	thumb.custom_minimum_size = Vector2(240, 120)
-	thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.add_child(thumb)
-	var t := UiKit.label(info.display_name.to_upper(), 20, Palette.WHITE, true)
-	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.add_child(t)
-	var sub := UiKit.hbox(6)
-	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var st := UiKit.label(info.subtitle, 16, Palette.GOLD_LIGHT)
-	st.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	sub.add_child(st)
-	sub.add_child(UiKit.spacer())
+	(get_node("%Title" + n) as Label).text = info.display_name.to_upper()
+	(get_node("%Subtitle" + n) as Label).text = info.subtitle
 	for d in 5:
-		var e := RingEmblem.new()
-		e.custom_minimum_size = Vector2(18, 18)
-		e.flat = true
-		e.glow = 0.0
-		e.modulate = Color.WHITE if d < info.difficulty else Color(1, 1, 1, 0.18)
-		sub.add_child(e)
-	col.add_child(sub)
-	var best := UiKit.label("", 15, Palette.TEXT_DIM)
-	best.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.add_child(best)
+		(get_node("%%Dot%s_%d" % [n, d + 1]) as RingEmblem).modulate = Color.WHITE if d < info.difficulty else Color(1, 1, 1, 0.18)
+	var best: Label = get_node("%Best" + n)
 	btn.pressed.connect(func() -> void:
 		if GameState.is_unlocked(info):
 			GameState.level_id = info.id
@@ -133,7 +61,6 @@ func _card(info: LevelInfo, idx: int) -> Control:
 	btn.mouse_exited.connect(func() -> void: _show_detail(GameState.level()))
 	_cards[info.id] = {"button": btn, "best": best, "thumb": thumb}
 	UiKit.tween_in(btn, 0.06 * idx)
-	return btn
 
 func _refresh() -> void:
 	for id in _cards:

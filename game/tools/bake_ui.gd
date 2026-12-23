@@ -13,6 +13,15 @@ const PARAMS := {
 const RENAMES := {
 	&"boot": {"0": "Background", "1": "Center", "1/0": "Column", "1/0/0": "Logo", "1/0/1": "PressPrompt", "2": "VersionLabel"},
 	&"character_select": {},
+	&"settings": {"1/0": "Root", "1/0/0": "Top", "1/0/0/0": "Header", "1/0/0/2": "BackButton", "1/0/1": "Tabs",
+		"1/0/1/0": "Audio", "1/0/1/1": "Video", "1/0/1/2": "Controls", "1/0/1/3": "Accessibility", "1/0/1/4": "Language", "1/0/1/5": "Credits"},
+	&"results": {
+		"1/0": "Root", "1/0/0": "Header", "1/0/0/1/0": "ResultTitle", "1/0/0/1/1": "ResultSubtitle", "1/0/1": "Row",
+		"1/0/1/0": "LeftPanel", "1/0/1/0/0/0": "Grade", "1/0/1/0/0/1/2": "TimeValue", "1/0/1/0/0/2/2": "RingsValue",
+		"1/0/1/0/0/3/2": "EnemiesValue", "1/0/1/0/0/4/2": "PlaceValue", "1/0/1/0/0/6/2": "ScoreValue",
+		"1/0/1/1": "Right", "1/0/1/1/0": "StandingsPanel", "1/0/1/1/0/0": "Standings",
+		"1/0/1/1/1": "RewardsPanel", "1/0/1/1/1/0": "RewardsBox", "1/0/1/1/1/0/1": "SubmitLabel",
+		"1/0/2": "Buttons", "1/0/2/0": "ReplayButton", "1/0/2/1": "NextButton", "1/0/2/2": "MenuButton"},
 	&"main_menu": {
 		"1/0": "Root", "1/0/0": "Logo", "1/0/1": "Middle", "1/0/2": "Footer",
 		"1/0/1/0": "BoltHero", "1/0/1/0/0": "BoltPreview", "1/0/1/0/1": "BoltName", "1/0/1/0/2": "BoltTagline", "1/0/1/0/3": "BoltTimer",
@@ -22,6 +31,14 @@ const RENAMES := {
 		"1/0/2/0": "ServerDot", "1/0/2/1": "StatusLabel", "1/0/2/2": "Spacer", "1/0/2/3": "VersionLabel",
 	},
 }
+
+func _names_for(id: StringName) -> Dictionary:
+	match id:
+		&"character_select":
+			return _card_names()
+		&"level_select":
+			return _level_names()
+	return RENAMES.get(id, {})
 
 func _card_names() -> Dictionary:
 	var d := {"1/0": "Root", "1/0/0": "Top", "1/0/0/0": "Header", "1/0/0/0/1/0": "ScreenTitle", "1/0/0/0/1/1": "ScreenSubtitle",
@@ -48,9 +65,36 @@ func _card_names() -> Dictionary:
 		d[c + "/6"] = k + "SelectButton"
 	return d
 
+func _level_names() -> Dictionary:
+	var d := {"1/0": "Root", "1/0/0": "Top", "1/0/0/0": "Header", "1/0/0/0/1/0": "ScreenTitle", "1/0/0/0/1/1": "ScreenSubtitle",
+		"1/0/0/2": "BackButton", "1/0/1": "Row", "1/0/2": "Bottom",
+		"1/0/2/0": "DetailPanel", "1/0/2/0/0/0": "DetailTitle", "1/0/2/0/0/1": "DetailDesc", "1/0/2/0/0/2": "DetailMeta",
+		"1/0/2/1": "SidePanel", "1/0/2/1/0/0/1": "RacerName", "1/0/2/1/0/0/2": "ChangeButton",
+		"1/0/2/1/0/1/2": "RivalsOption", "1/0/2/1/0/2": "StartButton"}
+	for i in 4:
+		var b := "1/0/1/%d" % i
+		var n := str(i + 1)
+		d[b] = "Card" + n
+		d[b + "/0/0"] = "Thumb" + n
+		d[b + "/0/1"] = "Title" + n
+		d[b + "/0/2/0"] = "Subtitle" + n
+		for e in 5:
+			d[b + "/0/2/%d" % (e + 2)] = "Dot%s_%d" % [n, e + 1]
+		d[b + "/0/3"] = "Best" + n
+	return d
+
 func _ready() -> void:
 	await get_tree().process_frame
 	Settings.reduced_motion = true
+	# A neutral "design state" so the saved scenes do not capture the developer's own progress.
+	GameState.cleared = {"shores_1": true}
+	GameState.best_time_ms = {}
+	GameState.best_score = {}
+	GameState.last_results = {"mode": "solo", "levelId": "shores_1", "rivals": 1, "players": [
+		{"name": "You", "characterId": "bolt", "placement": 1, "timeMs": 31000, "rings": 40, "score": 9000, "finished": true, "isLocal": true, "enemies": 3},
+		{"name": "Kestrel", "characterId": "umbra", "placement": 2, "timeMs": 36500, "rings": 22, "score": 5200, "finished": true, "isLocal": false}],
+		"local": {"name": "You", "characterId": "bolt", "placement": 1, "timeMs": 31000, "rings": 40, "score": 9000, "enemies": 3, "finished": true, "isLocal": true},
+		"grade": "A", "progress": {}}
 	var only := str(GameConfig.get_arg("bake-ui", ""))
 	var ids: Array = Router.SCREENS.keys() if only.is_empty() or only == "true" else only.split(",")
 	for id in ids:
@@ -68,11 +112,13 @@ func _bake(id: StringName) -> void:
 	node.name = String(id).to_pascal_case()
 	if node.has_method("setup"):
 		node.setup(PARAMS.get(id, {}))
-	get_tree().root.add_child(node)
+	var holder := Node.new() # a plain parent: a screen named like an autoload (Settings) cannot sit under /root
+	get_tree().root.add_child(holder)
+	holder.add_child(node)
 	for i in 8:
 		await get_tree().process_frame
 	_own(node, node)
-	_rename(node, _card_names() if id == &"character_select" else RENAMES.get(id, {}))
+	_rename(node, _names_for(id))
 	if ResourceLoader.exists(legacy):
 		node.set_script(load(Router.SCREENS[id])) # the scene runs the new, scene-wired script
 	if GameConfig.has_flag("bake-print"):
@@ -85,7 +131,7 @@ func _bake(id: StringName) -> void:
 		var path := "res://ui/scenes/%s.tscn" % id
 		err = ResourceSaver.save(packed, path)
 		print("baked %s -> %s (%s)" % [id, path, "ok" if err == OK else error_string(err)])
-	node.queue_free()
+	holder.queue_free()
 	await get_tree().process_frame
 
 func _rename(root: Node, names: Dictionary) -> void:
@@ -117,6 +163,8 @@ func _is_component(n: Node) -> bool:
 func _own(n: Node, root: Node) -> void:
 	for c in n.get_children():
 		c.owner = root
+		if c is RichTextLabel and c.text.length() > 2000: # long runtime-filled text (licences) stays out of the scene
+			c.text = ""
 		if c is CanvasItem and c.modulate.a < 1.0: # entrance tweens start transparent; scenes save the resting state
 			c.modulate.a = 1.0
 		if c is Control and c.scale != Vector2.ONE:
