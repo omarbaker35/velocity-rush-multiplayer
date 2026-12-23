@@ -3,12 +3,12 @@ extends Control
 ## Large animated character render for menus (uses the same PlayerVisual as gameplay).
 
 var stats: CharacterStats
-var state: StringName = &"idle":
+@export var state: StringName = &"idle":
 	set(v):
 		state = v
 		if _visual:
 			_visual.preview_state = v
-var scale_factor := 3.0
+@export var scale_factor := 3.0
 var _visual: PlayerVisual
 var _t := 0.0
 

@@ -1,0 +1,111 @@
+extends Node
+## One-off scaffolding tool: `godot --headless --path game -- --bake-ui[=main_menu,settings] [--bake-print]`.
+## Builds each screen the way the game does today, then saves the resulting node tree as
+## res://ui/scenes/<id>.tscn (nodes created by reusable components themselves are not saved: the
+## component rebuilds them in its own _ready). Nothing here runs in the shipped game.
+
+const PARAMS := {
+	&"level_select": {"mode": "browse"},
+	&"results": {},
+}
+
+## Readable names for the nodes the screens' scripts look up with %UniqueName. Path = child indices.
+const RENAMES := {
+	&"main_menu": {
+		"1/0": "Root", "1/0/0": "Logo", "1/0/1": "Middle", "1/0/2": "Footer",
+		"1/0/1/0": "BoltHero", "1/0/1/0/0": "BoltPreview", "1/0/1/0/1": "BoltName", "1/0/1/0/2": "BoltTagline", "1/0/1/0/3": "BoltTimer",
+		"1/0/1/1": "Menu", "1/0/1/1/0": "PlayButton", "1/0/1/1/1": "MultiplayerButton", "1/0/1/1/2": "CharacterButton",
+		"1/0/1/1/3": "LevelsButton", "1/0/1/1/4": "AiButton", "1/0/1/1/5": "ProfileButton", "1/0/1/1/6": "SettingsButton", "1/0/1/1/7": "ExitButton",
+		"1/0/1/2": "UmbraHero", "1/0/1/2/0": "UmbraPreview", "1/0/1/2/1": "UmbraName", "1/0/1/2/2": "UmbraTagline", "1/0/1/2/3": "UmbraTimer",
+		"1/0/2/0": "ServerDot", "1/0/2/1": "StatusLabel", "1/0/2/2": "Spacer", "1/0/2/3": "VersionLabel",
+	},
+}
+
+func _ready() -> void:
+	await get_tree().process_frame
+	Settings.reduced_motion = true
+	var only := str(GameConfig.get_arg("bake-ui", ""))
+	var ids: Array = Router.SCREENS.keys() if only.is_empty() or only == "true" else only.split(",")
+	for id in ids:
+		var sid := StringName(id)
+		if sid in [&"game", &"boot"] and only.is_empty():
+			continue
+		await _bake(sid)
+	get_tree().quit()
+
+func _bake(id: StringName) -> void:
+	# Build from the original script-built version (tools/legacy/<id>.gd, kept only as the baking source).
+	var legacy := "res://tools/legacy/%s.gd" % id
+	var script: GDScript = load(legacy if ResourceLoader.exists(legacy) else Router.SCREENS[id])
+	var node: Node = script.new()
+	node.name = String(id).to_pascal_case()
+	if node.has_method("setup"):
+		node.setup(PARAMS.get(id, {}))
+	get_tree().root.add_child(node)
+	for i in 8:
+		await get_tree().process_frame
+	_own(node, node)
+	_rename(node, RENAMES.get(id, {}))
+	if ResourceLoader.exists(legacy):
+		node.set_script(load(Router.SCREENS[id])) # the scene runs the new, scene-wired script
+	if GameConfig.has_flag("bake-print"):
+		_print(node, 0)
+	var packed := PackedScene.new()
+	var err := packed.pack(node)
+	if err != OK:
+		printerr("pack failed for %s: %s" % [id, err])
+	else:
+		var path := "res://ui/scenes/%s.tscn" % id
+		err = ResourceSaver.save(packed, path)
+		print("baked %s -> %s (%s)" % [id, path, "ok" if err == OK else error_string(err)])
+	node.queue_free()
+	await get_tree().process_frame
+
+func _rename(root: Node, names: Dictionary) -> void:
+	# Resolve every index path first (renaming does not change child order), then rename.
+	var targets := {}
+	for path: String in names:
+		var n: Node = root
+		for idx in path.split("/"):
+			n = n.get_child(int(idx))
+		targets[n] = names[path]
+	for n: Node in targets:
+		n.name = targets[n]
+		n.unique_name_in_owner = true
+	_tidy(root)
+
+## Engine-generated "@Label@27" names become plain class names ("Label", "Label2", ...).
+func _tidy(n: Node) -> void:
+	for c in n.get_children():
+		if c.owner == null:
+			continue
+		if String(c.name).begins_with("@"):
+			c.name = String(c.name).split("@", false)[0]
+		_tidy(c)
+
+func _is_component(n: Node) -> bool:
+	var s: Script = n.get_script()
+	return s != null and s.resource_path.begins_with("res://ui/components/")
+
+func _own(n: Node, root: Node) -> void:
+	for c in n.get_children():
+		c.owner = root
+		if c is RingButton: # these overrides are applied by RingButton._ready itself; keep the scene clean
+			for st in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
+				c.remove_theme_stylebox_override(st)
+			c.remove_theme_constant_override("h_separation")
+			c.remove_theme_constant_override("icon_max_width")
+		if not _is_component(c):
+			_own(c, root)
+
+func _print(n: Node, depth: int) -> void:
+	var extra := ""
+	if n is Label:
+		extra = " '%s'" % n.text
+	elif n is BaseButton and "text" in n:
+		extra = " '%s'" % n.text
+	print("  ".repeat(depth), n.name, " : ", n.get_class(), extra)
+	for c in n.get_children():
+		if c.owner == null and c != n:
+			continue
+		_print(c, depth + 1)

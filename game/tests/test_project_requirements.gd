@@ -64,7 +64,7 @@ func test_two_local_player_input_maps() -> void:
 	Input.action_release(&"p2_move_right")
 
 func test_main_menu_logo_uses_animation_player() -> void:
-	var menu := preload("res://ui/screens/main_menu.gd").new() as Control
+	var menu := Router.make_screen(&"main_menu") as Control
 	add_child(menu)
 	await get_tree().process_frame
 	var players := menu.find_children("LogoAnimation", "AnimationPlayer", true, false)

@@ -108,10 +108,10 @@ func test_orbit_demo_answers_without_account() -> void:
 # ------------------------------------------------------------------ helpers
 
 func _mount(path: String, params: Dictionary) -> Node:
-	var script: GDScript = load(path)
-	if script == null:
+	var id: StringName = Router.SCREENS.find_key(path)
+	if id == null:
 		return null
-	var node: Node = script.new()
+	var node: Node = Router.make_screen(id) # scene-backed screens load from res://ui/scenes
 	if node.has_method("setup"):
 		node.setup(params)
 	add_child(node)

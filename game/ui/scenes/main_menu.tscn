@@ -1,0 +1,278 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/screens/main_menu.gd" id="1_4lfiy"]
+[ext_resource type="Script" path="res://ui/components/menu_background.gd" id="2_bruso"]
+[ext_resource type="Script" path="res://ui/components/logo.gd" id="3_xh8ku"]
+[ext_resource type="Script" path="res://ui/components/character_preview.gd" id="4_dvk87"]
+[ext_resource type="FontFile" path="res://ui/fonts/RussoOne-Regular.ttf" id="5_b0vah"]
+[ext_resource type="FontFile" path="res://ui/fonts/Exo2.ttf" id="6_2y4a0"]
+[ext_resource type="Script" path="res://ui/components/ring_button.gd" id="7_6ybdl"]
+
+[sub_resource type="FontVariation" id="FontVariation_iexp6"]
+base_font = ExtResource("5_b0vah")
+spacing_glyph = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_o3gha"]
+font = SubResource("FontVariation_iexp6")
+font_size = 34
+font_color = Color(0.2735294, 0.61176467, 1, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="FontVariation" id="FontVariation_vpo1a"]
+base_font = ExtResource("6_2y4a0")
+variation_opentype = {
+2003265652: 500
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_n1eo3"]
+font = SubResource("FontVariation_vpo1a")
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cuv1v"]
+font = SubResource("FontVariation_iexp6")
+font_size = 34
+font_color = Color(0.9235294, 0.35882354, 0.40588236, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0x1yg"]
+font = SubResource("FontVariation_vpo1a")
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gr0bv"]
+font = SubResource("FontVariation_vpo1a")
+font_size = 15
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kp6pj"]
+font = SubResource("FontVariation_vpo1a")
+font_size = 15
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[node name="MainMenu" type="Control" unique_id=1912165116]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_4lfiy")
+
+[node name="Background" type="Control" parent="." unique_id=1446566956]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_bruso")
+
+[node name="Content" type="MarginContainer" parent="." unique_id=1464008038]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 36
+
+[node name="Root" type="VBoxContainer" parent="Content" unique_id=1291157236]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Logo" type="Control" parent="Content/Root" unique_id=808063728]
+unique_name_in_owner = true
+modulate = Color(1.0038264, 1.003061, 1, 1)
+custom_minimum_size = Vector2(737.4, 115.2)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("3_xh8ku")
+title_size = 72
+
+[node name="Middle" type="HBoxContainer" parent="Content/Root" unique_id=852679202]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="BoltHero" type="VBoxContainer" parent="Content/Root/Middle" unique_id=55963968]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="BoltPreview" type="Control" parent="Content/Root/Middle/BoltHero" unique_id=1683892766]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 300)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("4_dvk87")
+scale_factor = 3.4
+
+[node name="BoltName" type="Label" parent="Content/Root/Middle/BoltHero" unique_id=2113316965]
+unique_name_in_owner = true
+layout_mode = 2
+text = "BOLT"
+label_settings = SubResource("LabelSettings_o3gha")
+horizontal_alignment = 1
+
+[node name="BoltTagline" type="Label" parent="Content/Root/Middle/BoltHero" unique_id=1728667650]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Fastest delivery on the coast."
+label_settings = SubResource("LabelSettings_n1eo3")
+horizontal_alignment = 1
+
+[node name="BoltTimer" type="Timer" parent="Content/Root/Middle/BoltHero" unique_id=1564325012]
+unique_name_in_owner = true
+wait_time = 2.6
+
+[node name="Menu" type="VBoxContainer" parent="Content/Root/Middle" unique_id=635539424]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=572383014]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.806107)
+custom_minimum_size = Vector2(330, 50)
+layout_mode = 2
+text = "PLAY"
+alignment = 0
+script = ExtResource("7_6ybdl")
+accent = Color(1, 0.84313726, 0, 1)
+
+[node name="MultiplayerButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=1337778400]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.63944036)
+custom_minimum_size = Vector2(330, 50)
+layout_mode = 2
+text = "MULTIPLAYER"
+alignment = 0
+script = ExtResource("7_6ybdl")
+
+[node name="CharacterButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=1020469748]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.4727737)
+custom_minimum_size = Vector2(330, 50)
+layout_mode = 2
+text = "CHARACTER SELECT"
+alignment = 0
+script = ExtResource("7_6ybdl")
+accent = Color(0.03137255, 0.48235294, 1, 1)
+
+[node name="LevelsButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=2033343949]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.306107)
+custom_minimum_size = Vector2(330, 50)
+layout_mode = 2
+text = "LEVEL SELECT"
+alignment = 0
+script = ExtResource("7_6ybdl")
+accent = Color(0.03137255, 0.48235294, 1, 1)
+
+[node name="AiButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=314636487]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.13944037)
+custom_minimum_size = Vector2(330, 50)
+layout_mode = 2
+text = "AI ASSISTANT"
+alignment = 0
+script = ExtResource("7_6ybdl")
+
+[node name="ProfileButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=855911476]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(330, 50)
+layout_mode = 2
+text = "PROFILE"
+alignment = 0
+script = ExtResource("7_6ybdl")
+accent = Color(0.03137255, 0.48235294, 1, 1)
+
+[node name="SettingsButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=1741660015]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(330, 50)
+layout_mode = 2
+text = "SETTINGS"
+alignment = 0
+script = ExtResource("7_6ybdl")
+accent = Color(0.03137255, 0.48235294, 1, 1)
+
+[node name="ExitButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=1148307605]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(330, 50)
+layout_mode = 2
+text = "EXIT"
+alignment = 0
+script = ExtResource("7_6ybdl")
+accent = Color(0.8980392, 0.14509805, 0.20784314, 1)
+
+[node name="UmbraHero" type="VBoxContainer" parent="Content/Root/Middle" unique_id=1259066408]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="UmbraPreview" type="Control" parent="Content/Root/Middle/UmbraHero" unique_id=88357540]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 300)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("4_dvk87")
+scale_factor = 3.4
+
+[node name="UmbraName" type="Label" parent="Content/Root/Middle/UmbraHero" unique_id=556804257]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UMBRA"
+label_settings = SubResource("LabelSettings_cuv1v")
+horizontal_alignment = 1
+
+[node name="UmbraTagline" type="Label" parent="Content/Root/Middle/UmbraHero" unique_id=362251412]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Already gone."
+label_settings = SubResource("LabelSettings_0x1yg")
+horizontal_alignment = 1
+
+[node name="UmbraTimer" type="Timer" parent="Content/Root/Middle/UmbraHero" unique_id=888795655]
+unique_name_in_owner = true
+wait_time = 3.1
+
+[node name="Footer" type="HBoxContainer" parent="Content/Root" unique_id=1316785912]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ServerDot" type="ColorRect" parent="Content/Root/Footer" unique_id=176426295]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[node name="StatusLabel" type="Label" parent="Content/Root/Footer" unique_id=1885548471]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Offline profile — sign in from PROFILE for online play & leaderboards"
+label_settings = SubResource("LabelSettings_gr0bv")
+
+[node name="Spacer" type="Control" parent="Content/Root/Footer" unique_id=1098705278]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VersionLabel" type="Label" parent="Content/Root/Footer" unique_id=618018993]
+unique_name_in_owner = true
+layout_mode = 2
+text = "v1.0.0 · development"
+label_settings = SubResource("LabelSettings_kp6pj")
