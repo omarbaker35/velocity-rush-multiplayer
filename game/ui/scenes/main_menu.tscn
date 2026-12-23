@@ -8,30 +8,30 @@
 [ext_resource type="FontFile" path="res://ui/fonts/Exo2.ttf" id="6_2y4a0"]
 [ext_resource type="Script" path="res://ui/components/ring_button.gd" id="7_6ybdl"]
 
-[sub_resource type="FontVariation" id="FontVariation_ik2ss"]
+[sub_resource type="FontVariation" id="FontVariation_5cdgw"]
 base_font = ExtResource("5_b0vah")
 spacing_glyph = 1
 
 [sub_resource type="LabelSettings" id="LabelSettings_iexp6"]
-font = SubResource("FontVariation_ik2ss")
+font = SubResource("FontVariation_5cdgw")
 font_size = 34
 font_color = Color(0.2735294, 0.61176467, 1, 1)
 shadow_size = 2
 shadow_color = Color(0, 0, 0, 0.55)
 shadow_offset = Vector2(0, 3)
 
-[sub_resource type="FontVariation" id="FontVariation_5rkp2"]
+[sub_resource type="FontVariation" id="FontVariation_g50pv"]
 base_font = ExtResource("6_2y4a0")
 variation_opentype = {
 2003265652: 500
 }
 
 [sub_resource type="LabelSettings" id="LabelSettings_o3gha"]
-font = SubResource("FontVariation_5rkp2")
+font = SubResource("FontVariation_g50pv")
 font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_vpo1a"]
-font = SubResource("FontVariation_ik2ss")
+font = SubResource("FontVariation_5cdgw")
 font_size = 34
 font_color = Color(0.9235294, 0.35882354, 0.40588236, 1)
 shadow_size = 2
@@ -39,34 +39,34 @@ shadow_color = Color(0, 0, 0, 0.55)
 shadow_offset = Vector2(0, 3)
 
 [sub_resource type="LabelSettings" id="LabelSettings_n1eo3"]
-font = SubResource("FontVariation_5rkp2")
+font = SubResource("FontVariation_g50pv")
 font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_cuv1v"]
-font = SubResource("FontVariation_5rkp2")
+font = SubResource("FontVariation_g50pv")
 font_size = 15
 font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_0x1yg"]
-font = SubResource("FontVariation_5rkp2")
+font = SubResource("FontVariation_g50pv")
 font_size = 15
 font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
 
-[node name="MainMenu" type="Control" unique_id=2095444903]
+[node name="MainMenu" type="Control" unique_id=880302692]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_4lfiy")
 
-[node name="Background" type="Control" parent="." unique_id=2017659105]
+[node name="Background" type="Control" parent="." unique_id=1341426330]
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("2_bruso")
 
-[node name="Content" type="MarginContainer" parent="." unique_id=822573616]
+[node name="Content" type="MarginContainer" parent="." unique_id=73900330]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -75,14 +75,14 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 64
 theme_override_constants/margin_bottom = 36
 
-[node name="Root" type="VBoxContainer" parent="Content" unique_id=156294503]
+[node name="Root" type="VBoxContainer" parent="Content" unique_id=581129108]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Logo" type="Control" parent="Content/Root" unique_id=2005407851]
+[node name="Logo" type="Control" parent="Content/Root" unique_id=770879661]
 unique_name_in_owner = true
-modulate = Color(1.0028522, 1.0022818, 1, 1)
+modulate = Color(1.0020602, 1.0016482, 1, 1)
 custom_minimum_size = Vector2(737.4, 115.2)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -90,20 +90,20 @@ mouse_filter = 2
 script = ExtResource("3_xh8ku")
 title_size = 72
 
-[node name="Middle" type="HBoxContainer" parent="Content/Root" unique_id=324677498]
+[node name="Middle" type="HBoxContainer" parent="Content/Root" unique_id=1257847348]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 40
 alignment = 1
 
-[node name="BoltHero" type="VBoxContainer" parent="Content/Root/Middle" unique_id=1492876640]
+[node name="BoltHero" type="VBoxContainer" parent="Content/Root/Middle" unique_id=1176639733]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="BoltPreview" type="Control" parent="Content/Root/Middle/BoltHero" unique_id=666315936]
+[node name="BoltPreview" type="Control" parent="Content/Root/Middle/BoltHero" unique_id=153068576]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 300)
 layout_mode = 2
@@ -111,32 +111,32 @@ mouse_filter = 2
 script = ExtResource("4_dvk87")
 scale_factor = 3.4
 
-[node name="BoltName" type="Label" parent="Content/Root/Middle/BoltHero" unique_id=562900063]
+[node name="BoltName" type="Label" parent="Content/Root/Middle/BoltHero" unique_id=396557257]
 unique_name_in_owner = true
 layout_mode = 2
 text = "BOLT"
 label_settings = SubResource("LabelSettings_iexp6")
 horizontal_alignment = 1
 
-[node name="BoltTagline" type="Label" parent="Content/Root/Middle/BoltHero" unique_id=1750753489]
+[node name="BoltTagline" type="Label" parent="Content/Root/Middle/BoltHero" unique_id=129470449]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Fastest delivery on the coast."
 label_settings = SubResource("LabelSettings_o3gha")
 horizontal_alignment = 1
 
-[node name="BoltTimer" type="Timer" parent="Content/Root/Middle/BoltHero" unique_id=1969092633]
+[node name="BoltTimer" type="Timer" parent="Content/Root/Middle/BoltHero" unique_id=928111627]
 unique_name_in_owner = true
 wait_time = 2.6
 
-[node name="Menu" type="VBoxContainer" parent="Content/Root/Middle" unique_id=637529471]
+[node name="Menu" type="VBoxContainer" parent="Content/Root/Middle" unique_id=2044999860]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="PlayButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=226370630]
+[node name="PlayButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=709015753]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(330, 50)
 layout_mode = 2
@@ -145,7 +145,7 @@ alignment = 0
 script = ExtResource("7_6ybdl")
 accent = Color(1, 0.84313726, 0, 1)
 
-[node name="MultiplayerButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=488555981]
+[node name="MultiplayerButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=1416938936]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(330, 50)
 layout_mode = 2
@@ -153,7 +153,7 @@ text = "MULTIPLAYER"
 alignment = 0
 script = ExtResource("7_6ybdl")
 
-[node name="CharacterButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=1766617843]
+[node name="CharacterButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=1778698454]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(330, 50)
 layout_mode = 2
@@ -162,7 +162,7 @@ alignment = 0
 script = ExtResource("7_6ybdl")
 accent = Color(0.03137255, 0.48235294, 1, 1)
 
-[node name="LevelsButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=2074847676]
+[node name="LevelsButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=612352447]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(330, 50)
 layout_mode = 2
@@ -171,7 +171,7 @@ alignment = 0
 script = ExtResource("7_6ybdl")
 accent = Color(0.03137255, 0.48235294, 1, 1)
 
-[node name="AiButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=919008454]
+[node name="AiButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=868512555]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(330, 50)
 layout_mode = 2
@@ -179,7 +179,7 @@ text = "AI ASSISTANT"
 alignment = 0
 script = ExtResource("7_6ybdl")
 
-[node name="ProfileButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=769897414]
+[node name="ProfileButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=261438535]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(330, 50)
 layout_mode = 2
@@ -188,7 +188,7 @@ alignment = 0
 script = ExtResource("7_6ybdl")
 accent = Color(0.03137255, 0.48235294, 1, 1)
 
-[node name="SettingsButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=1185446833]
+[node name="SettingsButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=848515134]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(330, 50)
 layout_mode = 2
@@ -197,7 +197,7 @@ alignment = 0
 script = ExtResource("7_6ybdl")
 accent = Color(0.03137255, 0.48235294, 1, 1)
 
-[node name="ExitButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=487402313]
+[node name="ExitButton" type="Button" parent="Content/Root/Middle/Menu" unique_id=1507288170]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(330, 50)
 layout_mode = 2
@@ -206,13 +206,13 @@ alignment = 0
 script = ExtResource("7_6ybdl")
 accent = Color(0.8980392, 0.14509805, 0.20784314, 1)
 
-[node name="UmbraHero" type="VBoxContainer" parent="Content/Root/Middle" unique_id=478567981]
+[node name="UmbraHero" type="VBoxContainer" parent="Content/Root/Middle" unique_id=1957244059]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="UmbraPreview" type="Control" parent="Content/Root/Middle/UmbraHero" unique_id=1942384922]
+[node name="UmbraPreview" type="Control" parent="Content/Root/Middle/UmbraHero" unique_id=281303578]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 300)
 layout_mode = 2
@@ -220,48 +220,48 @@ mouse_filter = 2
 script = ExtResource("4_dvk87")
 scale_factor = 3.4
 
-[node name="UmbraName" type="Label" parent="Content/Root/Middle/UmbraHero" unique_id=185959954]
+[node name="UmbraName" type="Label" parent="Content/Root/Middle/UmbraHero" unique_id=968783872]
 unique_name_in_owner = true
 layout_mode = 2
 text = "UMBRA"
 label_settings = SubResource("LabelSettings_vpo1a")
 horizontal_alignment = 1
 
-[node name="UmbraTagline" type="Label" parent="Content/Root/Middle/UmbraHero" unique_id=1576039675]
+[node name="UmbraTagline" type="Label" parent="Content/Root/Middle/UmbraHero" unique_id=97440472]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Already gone."
 label_settings = SubResource("LabelSettings_n1eo3")
 horizontal_alignment = 1
 
-[node name="UmbraTimer" type="Timer" parent="Content/Root/Middle/UmbraHero" unique_id=1368653491]
+[node name="UmbraTimer" type="Timer" parent="Content/Root/Middle/UmbraHero" unique_id=1124337676]
 unique_name_in_owner = true
 wait_time = 3.1
 
-[node name="Footer" type="HBoxContainer" parent="Content/Root" unique_id=187247058]
+[node name="Footer" type="HBoxContainer" parent="Content/Root" unique_id=359969027]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="ServerDot" type="ColorRect" parent="Content/Root/Footer" unique_id=1466012890]
+[node name="ServerDot" type="ColorRect" parent="Content/Root/Footer" unique_id=2130142697]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
 size_flags_vertical = 4
 color = Color(0.6039216, 0.6509804, 0.7529412, 1)
 
-[node name="StatusLabel" type="Label" parent="Content/Root/Footer" unique_id=1928300731]
+[node name="StatusLabel" type="Label" parent="Content/Root/Footer" unique_id=614861302]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Offline profile — sign in from PROFILE for online play & leaderboards"
 label_settings = SubResource("LabelSettings_cuv1v")
 
-[node name="Spacer" type="Control" parent="Content/Root/Footer" unique_id=30806893]
+[node name="Spacer" type="Control" parent="Content/Root/Footer" unique_id=577238827]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VersionLabel" type="Label" parent="Content/Root/Footer" unique_id=1596255727]
+[node name="VersionLabel" type="Label" parent="Content/Root/Footer" unique_id=1709769098]
 unique_name_in_owner = true
 layout_mode = 2
 text = "v1.0.0 · development"

@@ -1,0 +1,347 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://ui/fonts/RussoOne-Regular.ttf" id="1_3r18k"]
+[ext_resource type="FontFile" path="res://ui/fonts/Exo2.ttf" id="2_p4bcg"]
+[ext_resource type="Script" path="res://ui/components/ring_button.gd" id="3_lhdlj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cq4ow"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.0627451, 0.08235294, 0.13333334, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.84313726, 0, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 16
+
+[sub_resource type="FontVariation" id="FontVariation_5cdgw"]
+base_font = ExtResource("1_3r18k")
+spacing_glyph = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_nphdj"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 22
+font_color = Color(1, 0.84313726, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="FontVariation" id="FontVariation_g50pv"]
+base_font = ExtResource("2_p4bcg")
+variation_opentype = {
+2003265652: 500
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_qmnw3"]
+font = SubResource("FontVariation_g50pv")
+font_color = Color(0.8980392, 0.14509805, 0.20784314, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_1miwt"]
+font = SubResource("FontVariation_g50pv")
+font_size = 15
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_55shu"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.0627451, 0.08235294, 0.13333334, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.8509804, 1, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 16
+
+[sub_resource type="LabelSettings" id="LabelSettings_55h5w"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 22
+font_color = Color(0, 0.8509804, 1, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_d7hqd"]
+font = SubResource("FontVariation_g50pv")
+font_size = 18
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_f31ht"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 20
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4ymys"]
+font = SubResource("FontVariation_g50pv")
+font_size = 18
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_drdfe"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 20
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xnyty"]
+font = SubResource("FontVariation_g50pv")
+font_size = 18
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sypt3"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 20
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lvduu"]
+font = SubResource("FontVariation_g50pv")
+font_size = 18
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gdxvr"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 20
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_f6mh3"]
+font = SubResource("FontVariation_g50pv")
+font_size = 18
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7cpnf"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 20
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qc0ne"]
+font = SubResource("FontVariation_g50pv")
+font_size = 18
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_eajn3"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 20
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[node name="ProfileAuth" type="HBoxContainer" unique_id=1564190444]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1422088867]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cq4ow")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1073176694]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1517588167]
+layout_mode = 2
+text = "SIGN IN OR CREATE AN ACCOUNT"
+label_settings = SubResource("LabelSettings_nphdj")
+
+[node name="UserEdit" type="LineEdit" parent="PanelContainer/VBoxContainer" unique_id=718208096]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Username (3–20 letters, numbers, _)"
+max_length = 20
+
+[node name="PasswordEdit" type="LineEdit" parent="PanelContainer/VBoxContainer" unique_id=568409236]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Password (min. 8 characters)"
+max_length = 128
+secret = true
+
+[node name="StatusLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=2107637585]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+label_settings = SubResource("LabelSettings_qmnw3")
+autowrap_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=799863807]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LoginButton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=701183099]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(230, 52)
+layout_mode = 2
+text = "SIGN IN"
+alignment = 0
+script = ExtResource("3_lhdlj")
+accent = Color(1, 0.84313726, 0, 1)
+
+[node name="RegisterButton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1099739737]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 52)
+layout_mode = 2
+text = "CREATE ACCOUNT"
+alignment = 0
+script = ExtResource("3_lhdlj")
+
+[node name="GuestButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1879123588]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(490, 52)
+layout_mode = 2
+text = "PLAY AS GUEST"
+alignment = 0
+script = ExtResource("3_lhdlj")
+accent = Color(0.03137255, 0.48235294, 1, 1)
+
+[node name="Label2" type="Label" parent="PanelContainer/VBoxContainer" unique_id=863214351]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Demo play needs no email. Guest works offline on this device; online leaderboards still need the servers."
+label_settings = SubResource("LabelSettings_1miwt")
+autowrap_mode = 3
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=1996720447]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_55shu")
+
+[node name="DeviceBox" type="VBoxContainer" parent="PanelContainer2" unique_id=1231116698]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="PanelContainer2/DeviceBox" unique_id=2071972380]
+layout_mode = 2
+text = "THIS DEVICE"
+label_settings = SubResource("LabelSettings_55h5w")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer2/DeviceBox" unique_id=1459952620]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="PanelContainer2/DeviceBox/HBoxContainer" unique_id=1614497]
+layout_mode = 2
+text = "Racer level"
+label_settings = SubResource("LabelSettings_d7hqd")
+
+[node name="Control" type="Control" parent="PanelContainer2/DeviceBox/HBoxContainer" unique_id=1655238120]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label2" type="Label" parent="PanelContainer2/DeviceBox/HBoxContainer" unique_id=716169241]
+layout_mode = 2
+text = "4"
+label_settings = SubResource("LabelSettings_f31ht")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer2/DeviceBox" unique_id=1467050250]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="PanelContainer2/DeviceBox/HBoxContainer2" unique_id=261538098]
+layout_mode = 2
+text = "XP"
+label_settings = SubResource("LabelSettings_4ymys")
+
+[node name="Control" type="Control" parent="PanelContainer2/DeviceBox/HBoxContainer2" unique_id=1453490590]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label2" type="Label" parent="PanelContainer2/DeviceBox/HBoxContainer2" unique_id=262990766]
+layout_mode = 2
+text = "1432"
+label_settings = SubResource("LabelSettings_drdfe")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="PanelContainer2/DeviceBox" unique_id=974647796]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="PanelContainer2/DeviceBox/HBoxContainer3" unique_id=1516069277]
+layout_mode = 2
+text = "Races"
+label_settings = SubResource("LabelSettings_xnyty")
+
+[node name="Control" type="Control" parent="PanelContainer2/DeviceBox/HBoxContainer3" unique_id=545897515]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label2" type="Label" parent="PanelContainer2/DeviceBox/HBoxContainer3" unique_id=33939275]
+layout_mode = 2
+text = "6"
+label_settings = SubResource("LabelSettings_sypt3")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="PanelContainer2/DeviceBox" unique_id=1581774061]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="PanelContainer2/DeviceBox/HBoxContainer4" unique_id=11523955]
+layout_mode = 2
+text = "Wins"
+label_settings = SubResource("LabelSettings_lvduu")
+
+[node name="Control" type="Control" parent="PanelContainer2/DeviceBox/HBoxContainer4" unique_id=1994754791]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label2" type="Label" parent="PanelContainer2/DeviceBox/HBoxContainer4" unique_id=695725383]
+layout_mode = 2
+text = "2"
+label_settings = SubResource("LabelSettings_gdxvr")
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="PanelContainer2/DeviceBox" unique_id=2041630818]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="PanelContainer2/DeviceBox/HBoxContainer5" unique_id=59176414]
+layout_mode = 2
+text = "Rings collected"
+label_settings = SubResource("LabelSettings_f6mh3")
+
+[node name="Control" type="Control" parent="PanelContainer2/DeviceBox/HBoxContainer5" unique_id=1371240404]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label2" type="Label" parent="PanelContainer2/DeviceBox/HBoxContainer5" unique_id=208595804]
+layout_mode = 2
+text = "215"
+label_settings = SubResource("LabelSettings_7cpnf")
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="PanelContainer2/DeviceBox" unique_id=1103742440]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="PanelContainer2/DeviceBox/HBoxContainer6" unique_id=321122788]
+layout_mode = 2
+text = "Stages cleared"
+label_settings = SubResource("LabelSettings_qc0ne")
+
+[node name="Control" type="Control" parent="PanelContainer2/DeviceBox/HBoxContainer6" unique_id=819668995]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label2" type="Label" parent="PanelContainer2/DeviceBox/HBoxContainer6" unique_id=417866748]
+layout_mode = 2
+text = "1 / 4"
+label_settings = SubResource("LabelSettings_eajn3")

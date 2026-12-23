@@ -13,6 +13,11 @@ const LOBBY_VIEWS := {
 	"lobby_signin": {"0/2": "GuestButton", "0/3": "SignInButton"},
 }
 
+const PROFILE_VIEWS := {
+	"profile_auth": {"0/0/1": "UserEdit", "0/0/2": "PasswordEdit", "0/0/3": "StatusLabel", "0/0/4/0": "LoginButton",
+		"0/0/4/1": "RegisterButton", "0/0/5": "GuestButton", "1/0": "DeviceBox"},
+}
+
 const PARAMS := {
 	&"level_select": {"mode": "browse"},
 	&"results": {},
@@ -22,6 +27,7 @@ const PARAMS := {
 const RENAMES := {
 	&"boot": {"0": "Background", "1": "Center", "1/0": "Column", "1/0/0": "Logo", "1/0/1": "PressPrompt", "2": "VersionLabel"},
 	&"character_select": {},
+	&"profile": {"1/0": "Root", "1/0/0": "Top", "1/0/0/0": "Header", "1/0/0/2": "BackButton", "1/0/1": "Body"},
 	&"lobby": {"1/0": "Root", "1/0/0": "Top", "1/0/0/0": "Header", "1/0/0/2": "LanTab", "1/0/0/3": "OnlineTab", "1/0/0/4": "BackButton",
 		"1/0/1": "StatusLabel", "1/0/2": "Body"},
 	&"ai_chat": {"1/0": "Root", "1/0/0": "Top", "1/0/0/0": "Avatar", "1/0/0/1/0": "Title", "1/0/0/1/1": "StatusLabel",
@@ -114,7 +120,7 @@ func _ready() -> void:
 	var ids: Array = Router.SCREENS.keys() if only.is_empty() or only == "true" else only.split(",")
 	for id in ids:
 		var sid := StringName(id)
-		if sid in [&"game", &"boot"] and only.is_empty():
+		if sid == &"game" or (sid == &"boot" and (only.is_empty() or only == "true")):
 			continue
 		await _bake(sid)
 	get_tree().quit()
@@ -134,6 +140,14 @@ func _bake(id: StringName) -> void:
 		await get_tree().process_frame
 	if id == &"lobby":
 		await _bake_lobby_views(node)
+	elif id == &"profile":
+		await _save_view(node.get("_body"), "profile_auth", PROFILE_VIEWS)
+		for c in (node.get("_body") as Control).get_children():
+			c.queue_free()
+		for i in 2:
+			await get_tree().process_frame
+		for c in (node.get("_body") as Control).get_children():
+			(node.get("_body") as Control).remove_child(c)
 	_own(node, node)
 	_rename(node, _names_for(id))
 	if ResourceLoader.exists(legacy):
@@ -171,13 +185,13 @@ func _bake_lobby_views(node: Node) -> void:
 		body.remove_child(c)
 		c.queue_free()
 
-func _save_view(body: Control, view: String) -> void:
+func _save_view(body: Control, view: String, table: Dictionary = LOBBY_VIEWS) -> void:
 	var v: Node = null
 	for c in body.get_children():
 		if not c.is_queued_for_deletion():
 			v = c
 	_own(v, v)
-	_rename(v, LOBBY_VIEWS[view])
+	_rename(v, table[view])
 	for l in v.find_children("RoomsList", "VBoxContainer", true, true):
 		for c in l.get_children():
 			c.owner = null

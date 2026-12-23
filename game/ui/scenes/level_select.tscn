@@ -8,12 +8,12 @@
 [ext_resource type="Script" path="res://ui/components/level_thumb.gd" id="6_tykss"]
 [ext_resource type="Script" path="res://ui/components/ring_button.gd" id="7_bkrrn"]
 
-[sub_resource type="FontVariation" id="FontVariation_2ego4"]
+[sub_resource type="FontVariation" id="FontVariation_5cdgw"]
 base_font = ExtResource("4_j7st8")
 spacing_glyph = 1
 
 [sub_resource type="LabelSettings" id="LabelSettings_8eywl"]
-font = SubResource("FontVariation_2ego4")
+font = SubResource("FontVariation_5cdgw")
 font_size = 44
 font_color = Color(1, 0.84313726, 0, 1)
 outline_size = 8
@@ -22,14 +22,14 @@ shadow_size = 2
 shadow_color = Color(0, 0, 0, 0.55)
 shadow_offset = Vector2(0, 3)
 
-[sub_resource type="FontVariation" id="FontVariation_1sy0u"]
+[sub_resource type="FontVariation" id="FontVariation_g50pv"]
 base_font = ExtResource("5_dl12e")
 variation_opentype = {
 2003265652: 500
 }
 
 [sub_resource type="LabelSettings" id="LabelSettings_nii5m"]
-font = SubResource("FontVariation_1sy0u")
+font = SubResource("FontVariation_g50pv")
 font_size = 18
 font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
 
@@ -106,18 +106,18 @@ shadow_color = Color(1, 0.84313726, 0, 0.35)
 shadow_size = 18
 
 [sub_resource type="LabelSettings" id="LabelSettings_jb8t4"]
-font = SubResource("FontVariation_2ego4")
+font = SubResource("FontVariation_5cdgw")
 font_size = 20
 shadow_size = 2
 shadow_color = Color(0, 0, 0, 0.55)
 shadow_offset = Vector2(0, 3)
 
 [sub_resource type="LabelSettings" id="LabelSettings_h1681"]
-font = SubResource("FontVariation_1sy0u")
+font = SubResource("FontVariation_g50pv")
 font_color = Color(1, 0.9647059, 0.6901961, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ppt8j"]
-font = SubResource("FontVariation_1sy0u")
+font = SubResource("FontVariation_g50pv")
 font_size = 15
 font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
 
@@ -194,18 +194,18 @@ shadow_color = Color(0, 0, 0, 0.4)
 shadow_size = 6
 
 [sub_resource type="LabelSettings" id="LabelSettings_k3pgo"]
-font = SubResource("FontVariation_2ego4")
+font = SubResource("FontVariation_5cdgw")
 font_size = 20
 shadow_size = 2
 shadow_color = Color(0, 0, 0, 0.55)
 shadow_offset = Vector2(0, 3)
 
 [sub_resource type="LabelSettings" id="LabelSettings_nio2n"]
-font = SubResource("FontVariation_1sy0u")
+font = SubResource("FontVariation_g50pv")
 font_color = Color(1, 0.9647059, 0.6901961, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_hm5g6"]
-font = SubResource("FontVariation_1sy0u")
+font = SubResource("FontVariation_g50pv")
 font_size = 15
 font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
 
@@ -282,18 +282,18 @@ shadow_color = Color(0, 0, 0, 0.4)
 shadow_size = 6
 
 [sub_resource type="LabelSettings" id="LabelSettings_nllcp"]
-font = SubResource("FontVariation_2ego4")
+font = SubResource("FontVariation_5cdgw")
 font_size = 20
 shadow_size = 2
 shadow_color = Color(0, 0, 0, 0.55)
 shadow_offset = Vector2(0, 3)
 
 [sub_resource type="LabelSettings" id="LabelSettings_s2mml"]
-font = SubResource("FontVariation_1sy0u")
+font = SubResource("FontVariation_g50pv")
 font_color = Color(1, 0.9647059, 0.6901961, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_24psy"]
-font = SubResource("FontVariation_1sy0u")
+font = SubResource("FontVariation_g50pv")
 font_size = 15
 font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
 
@@ -370,18 +370,18 @@ shadow_color = Color(0, 0, 0, 0.4)
 shadow_size = 6
 
 [sub_resource type="LabelSettings" id="LabelSettings_wl2lf"]
-font = SubResource("FontVariation_2ego4")
+font = SubResource("FontVariation_5cdgw")
 font_size = 20
 shadow_size = 2
 shadow_color = Color(0, 0, 0, 0.55)
 shadow_offset = Vector2(0, 3)
 
 [sub_resource type="LabelSettings" id="LabelSettings_d3jky"]
-font = SubResource("FontVariation_1sy0u")
+font = SubResource("FontVariation_g50pv")
 font_color = Color(1, 0.9647059, 0.6901961, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_f0keg"]
-font = SubResource("FontVariation_1sy0u")
+font = SubResource("FontVariation_g50pv")
 font_size = 15
 font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
 
@@ -404,7 +404,7 @@ shadow_color = Color(0, 0, 0, 0.45)
 shadow_size = 16
 
 [sub_resource type="LabelSettings" id="LabelSettings_wtipx"]
-font = SubResource("FontVariation_2ego4")
+font = SubResource("FontVariation_5cdgw")
 font_size = 30
 font_color = Color(1, 0.84313726, 0, 1)
 shadow_size = 2
@@ -412,11 +412,11 @@ shadow_color = Color(0, 0, 0, 0.55)
 shadow_offset = Vector2(0, 3)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ue1uq"]
-font = SubResource("FontVariation_1sy0u")
+font = SubResource("FontVariation_g50pv")
 font_size = 18
 
 [sub_resource type="LabelSettings" id="LabelSettings_m1hgw"]
-font = SubResource("FontVariation_1sy0u")
+font = SubResource("FontVariation_g50pv")
 font_size = 17
 font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
 
@@ -439,14 +439,14 @@ shadow_color = Color(0, 0, 0, 0.45)
 shadow_size = 16
 
 [sub_resource type="LabelSettings" id="LabelSettings_g4f34"]
-font = SubResource("FontVariation_2ego4")
+font = SubResource("FontVariation_5cdgw")
 font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
 shadow_size = 2
 shadow_color = Color(0, 0, 0, 0.55)
 shadow_offset = Vector2(0, 3)
 
 [sub_resource type="LabelSettings" id="LabelSettings_l06rj"]
-font = SubResource("FontVariation_2ego4")
+font = SubResource("FontVariation_5cdgw")
 font_size = 22
 font_color = Color(0.92862743, 0.40156865, 0.4454902, 1)
 shadow_size = 2
@@ -454,27 +454,27 @@ shadow_color = Color(0, 0, 0, 0.55)
 shadow_offset = Vector2(0, 3)
 
 [sub_resource type="LabelSettings" id="LabelSettings_xhfp0"]
-font = SubResource("FontVariation_2ego4")
+font = SubResource("FontVariation_5cdgw")
 font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
 shadow_size = 2
 shadow_color = Color(0, 0, 0, 0.55)
 shadow_offset = Vector2(0, 3)
 
-[node name="LevelSelect" type="Control" unique_id=1655369456]
+[node name="LevelSelect" type="Control" unique_id=665034314]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_vce0x")
 
-[node name="Background" type="Control" parent="." unique_id=1270105664]
+[node name="Background" type="Control" parent="." unique_id=604628972]
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("2_1fwl7")
 
-[node name="Content" type="MarginContainer" parent="." unique_id=2051409270]
+[node name="Content" type="MarginContainer" parent="." unique_id=2129727601]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -483,22 +483,22 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 64
 theme_override_constants/margin_bottom = 36
 
-[node name="Root" type="VBoxContainer" parent="Content" unique_id=2062757241]
+[node name="Root" type="VBoxContainer" parent="Content" unique_id=1515110158]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Top" type="HBoxContainer" parent="Content/Root" unique_id=1886986435]
+[node name="Top" type="HBoxContainer" parent="Content/Root" unique_id=612327790]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Header" type="HBoxContainer" parent="Content/Root/Top" unique_id=1197250224]
+[node name="Header" type="HBoxContainer" parent="Content/Root/Top" unique_id=1488168500]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Control" type="Control" parent="Content/Root/Top/Header" unique_id=561745165]
+[node name="Control" type="Control" parent="Content/Root/Top/Header" unique_id=863140514]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 mouse_filter = 2
@@ -506,27 +506,27 @@ script = ExtResource("3_gtxmh")
 spin_speed = 0.5
 glow = 0.6
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Top/Header" unique_id=965856251]
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Top/Header" unique_id=1114987279]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="ScreenTitle" type="Label" parent="Content/Root/Top/Header/VBoxContainer" unique_id=538878880]
+[node name="ScreenTitle" type="Label" parent="Content/Root/Top/Header/VBoxContainer" unique_id=1763882602]
 unique_name_in_owner = true
 layout_mode = 2
 text = "LEVEL SELECT"
 label_settings = SubResource("LabelSettings_8eywl")
 
-[node name="ScreenSubtitle" type="Label" parent="Content/Root/Top/Header/VBoxContainer" unique_id=253133765]
+[node name="ScreenSubtitle" type="Label" parent="Content/Root/Top/Header/VBoxContainer" unique_id=1906219844]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Clear a stage to unlock the next. Beat par for an S rank."
 label_settings = SubResource("LabelSettings_nii5m")
 
-[node name="Control" type="Control" parent="Content/Root/Top" unique_id=1949005058]
+[node name="Control" type="Control" parent="Content/Root/Top" unique_id=1601984028]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="BackButton" type="Button" parent="Content/Root/Top" unique_id=1927773760]
+[node name="BackButton" type="Button" parent="Content/Root/Top" unique_id=1300955558]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(140, 44)
 layout_mode = 2
@@ -534,13 +534,13 @@ theme_override_font_sizes/font_size = 18
 text = "‹  BACK"
 metadata/kit_small = true
 
-[node name="Row" type="HBoxContainer" parent="Content/Root" unique_id=1844223341]
+[node name="Row" type="HBoxContainer" parent="Content/Root" unique_id=1392328907]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 18
 alignment = 1
 
-[node name="Card1" type="Button" parent="Content/Root/Row" unique_id=1537633380]
+[node name="Card1" type="Button" parent="Content/Root/Row" unique_id=1313310562]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(268, 250)
 layout_mode = 2
@@ -549,7 +549,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_akf0k")
 theme_override_styles/hover = SubResource("StyleBoxFlat_56y1i")
 theme_override_styles/focus = SubResource("StyleBoxFlat_5rmuu")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Row/Card1" unique_id=445455293]
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Row/Card1" unique_id=1056470727]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -560,35 +560,35 @@ offset_bottom = -10.0
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="Thumb1" type="Control" parent="Content/Root/Row/Card1/VBoxContainer" unique_id=641508596]
+[node name="Thumb1" type="Control" parent="Content/Root/Row/Card1/VBoxContainer" unique_id=1720079011]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 120)
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("6_tykss")
 
-[node name="Title1" type="Label" parent="Content/Root/Row/Card1/VBoxContainer" unique_id=1235100585]
+[node name="Title1" type="Label" parent="Content/Root/Row/Card1/VBoxContainer" unique_id=376502585]
 unique_name_in_owner = true
 layout_mode = 2
 text = "SOLAR SHORES"
 label_settings = SubResource("LabelSettings_jb8t4")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Row/Card1/VBoxContainer" unique_id=576167070]
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Row/Card1/VBoxContainer" unique_id=572626229]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="Subtitle1" type="Label" parent="Content/Root/Row/Card1/VBoxContainer/HBoxContainer" unique_id=732203009]
+[node name="Subtitle1" type="Label" parent="Content/Root/Row/Card1/VBoxContainer/HBoxContainer" unique_id=1685694469]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Act 1"
 label_settings = SubResource("LabelSettings_h1681")
 
-[node name="Control" type="Control" parent="Content/Root/Row/Card1/VBoxContainer/HBoxContainer" unique_id=153456677]
+[node name="Control" type="Control" parent="Content/Root/Row/Card1/VBoxContainer/HBoxContainer" unique_id=1826291153]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Dot1_1" type="Control" parent="Content/Root/Row/Card1/VBoxContainer/HBoxContainer" unique_id=1364791390]
+[node name="Dot1_1" type="Control" parent="Content/Root/Row/Card1/VBoxContainer/HBoxContainer" unique_id=1608013311]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -597,7 +597,7 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Dot1_2" type="Control" parent="Content/Root/Row/Card1/VBoxContainer/HBoxContainer" unique_id=475951435]
+[node name="Dot1_2" type="Control" parent="Content/Root/Row/Card1/VBoxContainer/HBoxContainer" unique_id=201378580]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -606,7 +606,7 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Dot1_3" type="Control" parent="Content/Root/Row/Card1/VBoxContainer/HBoxContainer" unique_id=1164955595]
+[node name="Dot1_3" type="Control" parent="Content/Root/Row/Card1/VBoxContainer/HBoxContainer" unique_id=690990116]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -615,7 +615,7 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Dot1_4" type="Control" parent="Content/Root/Row/Card1/VBoxContainer/HBoxContainer" unique_id=1106974291]
+[node name="Dot1_4" type="Control" parent="Content/Root/Row/Card1/VBoxContainer/HBoxContainer" unique_id=379824722]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -624,7 +624,7 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Dot1_5" type="Control" parent="Content/Root/Row/Card1/VBoxContainer/HBoxContainer" unique_id=463821483]
+[node name="Dot1_5" type="Control" parent="Content/Root/Row/Card1/VBoxContainer/HBoxContainer" unique_id=1226093490]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -633,13 +633,13 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Best1" type="Label" parent="Content/Root/Row/Card1/VBoxContainer" unique_id=1832262002]
+[node name="Best1" type="Label" parent="Content/Root/Row/Card1/VBoxContainer" unique_id=1876059202]
 unique_name_in_owner = true
 layout_mode = 2
 text = "PAR 0:30.00   BEST --:--.--"
 label_settings = SubResource("LabelSettings_ppt8j")
 
-[node name="Card2" type="Button" parent="Content/Root/Row" unique_id=41423624]
+[node name="Card2" type="Button" parent="Content/Root/Row" unique_id=332253549]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(268, 250)
 layout_mode = 2
@@ -648,7 +648,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_ayfp3")
 theme_override_styles/hover = SubResource("StyleBoxFlat_r27ng")
 theme_override_styles/focus = SubResource("StyleBoxFlat_y4kom")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Row/Card2" unique_id=116260036]
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Row/Card2" unique_id=886712997]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -659,35 +659,35 @@ offset_bottom = -10.0
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="Thumb2" type="Control" parent="Content/Root/Row/Card2/VBoxContainer" unique_id=2063502206]
+[node name="Thumb2" type="Control" parent="Content/Root/Row/Card2/VBoxContainer" unique_id=453854808]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 120)
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("6_tykss")
 
-[node name="Title2" type="Label" parent="Content/Root/Row/Card2/VBoxContainer" unique_id=1600771416]
+[node name="Title2" type="Label" parent="Content/Root/Row/Card2/VBoxContainer" unique_id=1300765750]
 unique_name_in_owner = true
 layout_mode = 2
 text = "SOLAR SHORES"
 label_settings = SubResource("LabelSettings_k3pgo")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Row/Card2/VBoxContainer" unique_id=1689670605]
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Row/Card2/VBoxContainer" unique_id=1751734461]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="Subtitle2" type="Label" parent="Content/Root/Row/Card2/VBoxContainer/HBoxContainer" unique_id=179458587]
+[node name="Subtitle2" type="Label" parent="Content/Root/Row/Card2/VBoxContainer/HBoxContainer" unique_id=1935320230]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Act 2"
 label_settings = SubResource("LabelSettings_nio2n")
 
-[node name="Control" type="Control" parent="Content/Root/Row/Card2/VBoxContainer/HBoxContainer" unique_id=466618115]
+[node name="Control" type="Control" parent="Content/Root/Row/Card2/VBoxContainer/HBoxContainer" unique_id=363785044]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Dot2_1" type="Control" parent="Content/Root/Row/Card2/VBoxContainer/HBoxContainer" unique_id=1133032235]
+[node name="Dot2_1" type="Control" parent="Content/Root/Row/Card2/VBoxContainer/HBoxContainer" unique_id=570767879]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -696,7 +696,7 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Dot2_2" type="Control" parent="Content/Root/Row/Card2/VBoxContainer/HBoxContainer" unique_id=231100436]
+[node name="Dot2_2" type="Control" parent="Content/Root/Row/Card2/VBoxContainer/HBoxContainer" unique_id=307776852]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -705,7 +705,7 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Dot2_3" type="Control" parent="Content/Root/Row/Card2/VBoxContainer/HBoxContainer" unique_id=674152518]
+[node name="Dot2_3" type="Control" parent="Content/Root/Row/Card2/VBoxContainer/HBoxContainer" unique_id=1137817106]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -714,7 +714,7 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Dot2_4" type="Control" parent="Content/Root/Row/Card2/VBoxContainer/HBoxContainer" unique_id=1735030338]
+[node name="Dot2_4" type="Control" parent="Content/Root/Row/Card2/VBoxContainer/HBoxContainer" unique_id=1994768546]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -723,7 +723,7 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Dot2_5" type="Control" parent="Content/Root/Row/Card2/VBoxContainer/HBoxContainer" unique_id=129620254]
+[node name="Dot2_5" type="Control" parent="Content/Root/Row/Card2/VBoxContainer/HBoxContainer" unique_id=1416045372]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -732,13 +732,13 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Best2" type="Label" parent="Content/Root/Row/Card2/VBoxContainer" unique_id=157321511]
+[node name="Best2" type="Label" parent="Content/Root/Row/Card2/VBoxContainer" unique_id=160965567]
 unique_name_in_owner = true
 layout_mode = 2
 text = "PAR 0:35.00   BEST --:--.--"
 label_settings = SubResource("LabelSettings_hm5g6")
 
-[node name="Card3" type="Button" parent="Content/Root/Row" unique_id=2142520383]
+[node name="Card3" type="Button" parent="Content/Root/Row" unique_id=1808934216]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(268, 250)
 layout_mode = 2
@@ -747,7 +747,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_0p1bh")
 theme_override_styles/hover = SubResource("StyleBoxFlat_l3s5s")
 theme_override_styles/focus = SubResource("StyleBoxFlat_7vml3")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Row/Card3" unique_id=1992467362]
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Row/Card3" unique_id=767454704]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -758,35 +758,35 @@ offset_bottom = -10.0
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="Thumb3" type="Control" parent="Content/Root/Row/Card3/VBoxContainer" unique_id=1015756618]
+[node name="Thumb3" type="Control" parent="Content/Root/Row/Card3/VBoxContainer" unique_id=849121093]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 120)
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("6_tykss")
 
-[node name="Title3" type="Label" parent="Content/Root/Row/Card3/VBoxContainer" unique_id=690733011]
+[node name="Title3" type="Label" parent="Content/Root/Row/Card3/VBoxContainer" unique_id=567964797]
 unique_name_in_owner = true
 layout_mode = 2
 text = "NEON ABYSS"
 label_settings = SubResource("LabelSettings_nllcp")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Row/Card3/VBoxContainer" unique_id=2068916076]
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Row/Card3/VBoxContainer" unique_id=799644818]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="Subtitle3" type="Label" parent="Content/Root/Row/Card3/VBoxContainer/HBoxContainer" unique_id=1277217469]
+[node name="Subtitle3" type="Label" parent="Content/Root/Row/Card3/VBoxContainer/HBoxContainer" unique_id=1180162247]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Act 1"
 label_settings = SubResource("LabelSettings_s2mml")
 
-[node name="Control" type="Control" parent="Content/Root/Row/Card3/VBoxContainer/HBoxContainer" unique_id=2115925628]
+[node name="Control" type="Control" parent="Content/Root/Row/Card3/VBoxContainer/HBoxContainer" unique_id=1705004150]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Dot3_1" type="Control" parent="Content/Root/Row/Card3/VBoxContainer/HBoxContainer" unique_id=2053747514]
+[node name="Dot3_1" type="Control" parent="Content/Root/Row/Card3/VBoxContainer/HBoxContainer" unique_id=1084565920]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -795,7 +795,7 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Dot3_2" type="Control" parent="Content/Root/Row/Card3/VBoxContainer/HBoxContainer" unique_id=2139441466]
+[node name="Dot3_2" type="Control" parent="Content/Root/Row/Card3/VBoxContainer/HBoxContainer" unique_id=1620115043]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -804,7 +804,7 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Dot3_3" type="Control" parent="Content/Root/Row/Card3/VBoxContainer/HBoxContainer" unique_id=1693824986]
+[node name="Dot3_3" type="Control" parent="Content/Root/Row/Card3/VBoxContainer/HBoxContainer" unique_id=1303202693]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -813,7 +813,7 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Dot3_4" type="Control" parent="Content/Root/Row/Card3/VBoxContainer/HBoxContainer" unique_id=1414524032]
+[node name="Dot3_4" type="Control" parent="Content/Root/Row/Card3/VBoxContainer/HBoxContainer" unique_id=373843393]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -822,7 +822,7 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Dot3_5" type="Control" parent="Content/Root/Row/Card3/VBoxContainer/HBoxContainer" unique_id=17328759]
+[node name="Dot3_5" type="Control" parent="Content/Root/Row/Card3/VBoxContainer/HBoxContainer" unique_id=536199931]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -831,13 +831,13 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Best3" type="Label" parent="Content/Root/Row/Card3/VBoxContainer" unique_id=416207767]
+[node name="Best3" type="Label" parent="Content/Root/Row/Card3/VBoxContainer" unique_id=1363214830]
 unique_name_in_owner = true
 layout_mode = 2
 text = "LOCKED"
 label_settings = SubResource("LabelSettings_24psy")
 
-[node name="Card4" type="Button" parent="Content/Root/Row" unique_id=1664873896]
+[node name="Card4" type="Button" parent="Content/Root/Row" unique_id=1726248477]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(268, 250)
 layout_mode = 2
@@ -846,7 +846,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_72npi")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6vcvr")
 theme_override_styles/focus = SubResource("StyleBoxFlat_wnw7i")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Row/Card4" unique_id=292665412]
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Row/Card4" unique_id=1101121880]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -857,35 +857,35 @@ offset_bottom = -10.0
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="Thumb4" type="Control" parent="Content/Root/Row/Card4/VBoxContainer" unique_id=1424544390]
+[node name="Thumb4" type="Control" parent="Content/Root/Row/Card4/VBoxContainer" unique_id=464934611]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 120)
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("6_tykss")
 
-[node name="Title4" type="Label" parent="Content/Root/Row/Card4/VBoxContainer" unique_id=1102221995]
+[node name="Title4" type="Label" parent="Content/Root/Row/Card4/VBoxContainer" unique_id=272069650]
 unique_name_in_owner = true
 layout_mode = 2
 text = "NEON ABYSS"
 label_settings = SubResource("LabelSettings_wl2lf")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Row/Card4/VBoxContainer" unique_id=983953508]
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Row/Card4/VBoxContainer" unique_id=769621175]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="Subtitle4" type="Label" parent="Content/Root/Row/Card4/VBoxContainer/HBoxContainer" unique_id=1586645380]
+[node name="Subtitle4" type="Label" parent="Content/Root/Row/Card4/VBoxContainer/HBoxContainer" unique_id=720484229]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Act 2"
 label_settings = SubResource("LabelSettings_d3jky")
 
-[node name="Control" type="Control" parent="Content/Root/Row/Card4/VBoxContainer/HBoxContainer" unique_id=127326327]
+[node name="Control" type="Control" parent="Content/Root/Row/Card4/VBoxContainer/HBoxContainer" unique_id=775350836]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Dot4_1" type="Control" parent="Content/Root/Row/Card4/VBoxContainer/HBoxContainer" unique_id=1569348637]
+[node name="Dot4_1" type="Control" parent="Content/Root/Row/Card4/VBoxContainer/HBoxContainer" unique_id=480549150]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -894,7 +894,7 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Dot4_2" type="Control" parent="Content/Root/Row/Card4/VBoxContainer/HBoxContainer" unique_id=850794613]
+[node name="Dot4_2" type="Control" parent="Content/Root/Row/Card4/VBoxContainer/HBoxContainer" unique_id=432883688]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -903,7 +903,7 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Dot4_3" type="Control" parent="Content/Root/Row/Card4/VBoxContainer/HBoxContainer" unique_id=1053507127]
+[node name="Dot4_3" type="Control" parent="Content/Root/Row/Card4/VBoxContainer/HBoxContainer" unique_id=1624375593]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -912,7 +912,7 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Dot4_4" type="Control" parent="Content/Root/Row/Card4/VBoxContainer/HBoxContainer" unique_id=804430045]
+[node name="Dot4_4" type="Control" parent="Content/Root/Row/Card4/VBoxContainer/HBoxContainer" unique_id=2072157814]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -921,7 +921,7 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Dot4_5" type="Control" parent="Content/Root/Row/Card4/VBoxContainer/HBoxContainer" unique_id=1801734963]
+[node name="Dot4_5" type="Control" parent="Content/Root/Row/Card4/VBoxContainer/HBoxContainer" unique_id=1514488787]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -930,35 +930,35 @@ script = ExtResource("3_gtxmh")
 glow = 0.0
 flat = true
 
-[node name="Best4" type="Label" parent="Content/Root/Row/Card4/VBoxContainer" unique_id=107802889]
+[node name="Best4" type="Label" parent="Content/Root/Row/Card4/VBoxContainer" unique_id=1612807737]
 unique_name_in_owner = true
 layout_mode = 2
 text = "LOCKED"
 label_settings = SubResource("LabelSettings_f0keg")
 
-[node name="Bottom" type="HBoxContainer" parent="Content/Root" unique_id=1043316470]
+[node name="Bottom" type="HBoxContainer" parent="Content/Root" unique_id=815175611]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 24
 
-[node name="DetailPanel" type="PanelContainer" parent="Content/Root/Bottom" unique_id=999607323]
+[node name="DetailPanel" type="PanelContainer" parent="Content/Root/Bottom" unique_id=259078324]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_eos4t")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Bottom/DetailPanel" unique_id=325471001]
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Bottom/DetailPanel" unique_id=1105659852]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="DetailTitle" type="Label" parent="Content/Root/Bottom/DetailPanel/VBoxContainer" unique_id=833015296]
+[node name="DetailTitle" type="Label" parent="Content/Root/Bottom/DetailPanel/VBoxContainer" unique_id=912206544]
 unique_name_in_owner = true
 layout_mode = 2
 text = "SOLAR SHORES — ACT 1"
 label_settings = SubResource("LabelSettings_wtipx")
 
-[node name="DetailDesc" type="Label" parent="Content/Root/Bottom/DetailPanel/VBoxContainer" unique_id=1798335591]
+[node name="DetailDesc" type="Label" parent="Content/Root/Bottom/DetailPanel/VBoxContainer" unique_id=690023682]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
@@ -966,39 +966,39 @@ text = "Sun-baked meadows, tide pools and springs. Learn to run, roll and launch
 label_settings = SubResource("LabelSettings_ue1uq")
 autowrap_mode = 3
 
-[node name="DetailMeta" type="Label" parent="Content/Root/Bottom/DetailPanel/VBoxContainer" unique_id=54027209]
+[node name="DetailMeta" type="Label" parent="Content/Root/Bottom/DetailPanel/VBoxContainer" unique_id=363676732]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Difficulty 1/5 · Par 0:30.00 · Best score —"
 label_settings = SubResource("LabelSettings_m1hgw")
 
-[node name="SidePanel" type="PanelContainer" parent="Content/Root/Bottom" unique_id=1956846462]
+[node name="SidePanel" type="PanelContainer" parent="Content/Root/Bottom" unique_id=1637509133]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_dbkd8")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Bottom/SidePanel" unique_id=1088945768]
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Bottom/SidePanel" unique_id=1457418783]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Bottom/SidePanel/VBoxContainer" unique_id=1614202386]
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Bottom/SidePanel/VBoxContainer" unique_id=804585690]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Label" type="Label" parent="Content/Root/Bottom/SidePanel/VBoxContainer/HBoxContainer" unique_id=299269115]
+[node name="Label" type="Label" parent="Content/Root/Bottom/SidePanel/VBoxContainer/HBoxContainer" unique_id=1612027744]
 layout_mode = 2
 text = "RACER"
 label_settings = SubResource("LabelSettings_g4f34")
 
-[node name="RacerName" type="Label" parent="Content/Root/Bottom/SidePanel/VBoxContainer/HBoxContainer" unique_id=143465539]
+[node name="RacerName" type="Label" parent="Content/Root/Bottom/SidePanel/VBoxContainer/HBoxContainer" unique_id=1739399666]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "UMBRA"
 label_settings = SubResource("LabelSettings_l06rj")
 
-[node name="ChangeButton" type="Button" parent="Content/Root/Bottom/SidePanel/VBoxContainer/HBoxContainer" unique_id=652394674]
+[node name="ChangeButton" type="Button" parent="Content/Root/Bottom/SidePanel/VBoxContainer/HBoxContainer" unique_id=355779910]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(140, 44)
 layout_mode = 2
@@ -1006,20 +1006,20 @@ theme_override_font_sizes/font_size = 18
 text = "CHANGE"
 metadata/kit_small = true
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="Content/Root/Bottom/SidePanel/VBoxContainer" unique_id=191825273]
+[node name="HBoxContainer2" type="HBoxContainer" parent="Content/Root/Bottom/SidePanel/VBoxContainer" unique_id=1153821406]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Label" type="Label" parent="Content/Root/Bottom/SidePanel/VBoxContainer/HBoxContainer2" unique_id=1200436235]
+[node name="Label" type="Label" parent="Content/Root/Bottom/SidePanel/VBoxContainer/HBoxContainer2" unique_id=1995988264]
 layout_mode = 2
 text = "CPU RIVALS"
 label_settings = SubResource("LabelSettings_xhfp0")
 
-[node name="Control" type="Control" parent="Content/Root/Bottom/SidePanel/VBoxContainer/HBoxContainer2" unique_id=1913113855]
+[node name="Control" type="Control" parent="Content/Root/Bottom/SidePanel/VBoxContainer/HBoxContainer2" unique_id=1372973858]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="RivalsOption" type="OptionButton" parent="Content/Root/Bottom/SidePanel/VBoxContainer/HBoxContainer2" unique_id=842111793]
+[node name="RivalsOption" type="OptionButton" parent="Content/Root/Bottom/SidePanel/VBoxContainer/HBoxContainer2" unique_id=1758085134]
 unique_name_in_owner = true
 layout_mode = 2
 selected = 1
@@ -1033,7 +1033,7 @@ popup/item_2/id = 2
 popup/item_3/text = "3"
 popup/item_3/id = 3
 
-[node name="StartButton" type="Button" parent="Content/Root/Bottom/SidePanel/VBoxContainer" unique_id=1807497336]
+[node name="StartButton" type="Button" parent="Content/Root/Bottom/SidePanel/VBoxContainer" unique_id=2135558021]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(380, 60)
 layout_mode = 2
