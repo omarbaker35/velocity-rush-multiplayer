@@ -39,7 +39,7 @@ export function DownloadSection({ version, builtAt, engine, downloads }: { versi
       title="Get Velocity Rush"
       intro={
         <>
-          Version {version} · built {builtAt.slice(0, 10)} with {engine}. Free, about 40–60 MB, no account needed for solo and LAN play.
+          Version {version} · built {builtAt.slice(0, 10)} with {engine}. Free, about 80–135 MB, no account needed for solo and LAN play.
         </>
       }
     >
@@ -92,6 +92,24 @@ export function DownloadSection({ version, builtAt, engine, downloads }: { versi
             <b className="text-white">Open 2nd game window</b> for a local match, or on another computer on the same network
             choose <b className="text-white">Join Game</b> and enter the address and 4-letter room code shown on the host&apos;s screen.
             On macOS you can also start a second copy with <code className="text-white">open -n &quot;/Applications/Velocity Rush.app&quot;</code>.
+          </p>
+        </div>
+      </Reveal>
+      <Reveal>
+        <div className="mt-6 border border-gold/30 bg-gold/5 p-5 text-sm text-dim">
+          <p className="font-display text-gold">Talking NPC model (optional, 1.1 GB)</p>
+          <p className="mt-2">
+            Kai and Vex answer with a local AI model through NobodyWho. Download{" "}
+            <a
+              href="https://github.com/omarbaker35/velocity-rush-multiplayer/releases/download/v1.1.0/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+              className="text-white underline"
+            >
+              qwen2.5-1.5b-instruct-q4_k_m.gguf
+            </a>{" "}
+            (Qwen2.5-1.5B-Instruct, Apache-2.0) and put it in a <code className="text-white">models</code> folder next to the game
+            (next to <code className="text-white">VelocityRush.exe</code>, or next to <code className="text-white">Velocity Rush.app</code> on macOS).
+            Without it the NPCs still talk, using scripted answers. SHA-256:{" "}
+            <span className="break-all font-mono text-[11px] text-white/60">6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e</span>
           </p>
         </div>
       </Reveal>
