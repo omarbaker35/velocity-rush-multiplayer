@@ -8,24 +8,11 @@ var _ready_for_input := false
 var _t := 0.0
 
 func _ready() -> void:
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(MenuBackground.new())
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
-	var col := UiKit.vbox(30)
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	center.add_child(col)
-	_logo = GameLogo.new()
-	_logo.title_size = 110
-	col.add_child(_logo)
-	_prompt = UiKit.label("PRESS ANY BUTTON", 26, Palette.GOLD_LIGHT, true, HORIZONTAL_ALIGNMENT_CENTER)
+	# Layout: res://ui/scenes/boot.tscn (Logo, PressPrompt, VersionLabel).
+	_logo = %Logo
+	_prompt = %PressPrompt
+	%VersionLabel.text = "v%s · %s" % [GameConfig.version, GameConfig.build_channel]
 	_prompt.modulate.a = 0.0
-	col.add_child(_prompt)
-	var foot := UiKit.label("v%s · %s" % [GameConfig.version, GameConfig.build_channel], 14, Palette.TEXT_DIM)
-	foot.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	foot.position = Vector2(20, -34)
-	add_child(foot)
 	_logo.modulate.a = 0.0
 	_logo.scale = Vector2(0.85, 0.85)
 	var tw := create_tween()

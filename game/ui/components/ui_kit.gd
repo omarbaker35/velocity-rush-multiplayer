@@ -63,9 +63,14 @@ static func small_button(text: String) -> Button:
 	b.custom_minimum_size = Vector2(140, 44)
 	b.set_meta(&"kit_small", true)  # lets tests tell built-in click-sound hooks from real handlers
 	b.add_theme_font_size_override("font_size", 18)
+	hook_small_button(b)
+	return b
+
+## Click / hover sounds of a small button. Buttons loaded from a scene call this from their screen script.
+static func hook_small_button(b: Button) -> void:
+	b.set_meta(&"kit_small", true)
 	b.pressed.connect(func() -> void: Audio.sfx(&"ui_select"))
 	b.mouse_entered.connect(func() -> void: Audio.sfx(&"ui_move", 0.02, -6.0))
-	return b
 
 ## Header row: spinning ring + title + optional subtitle.
 static func header(title: String, subtitle := "", accent := Palette.GOLD) -> HBoxContainer:

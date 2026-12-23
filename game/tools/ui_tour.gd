@@ -3,6 +3,7 @@ extends Node
 ## level select, settings, lobby, AI assistant) and quits. Needs a window.
 
 const STEPS := [
+	[&"boot", {}],
 	[&"main_menu", {}],
 	[&"character_select", {}],
 	[&"level_select", {"mode": "browse"}],

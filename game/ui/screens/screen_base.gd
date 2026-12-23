@@ -38,6 +38,11 @@ func on_back() -> void:
 	Audio.sfx(&"ui_back")
 	Router.back()
 
+## Scene-backed screens: hook up the BACK button that lives in the scene.
+func wire_back(b: Button) -> void:
+	UiKit.hook_small_button(b)
+	b.pressed.connect(on_back)
+
 func back_button() -> Button:
 	var b := UiKit.small_button("‹  BACK")
 	b.pressed.connect(on_back)

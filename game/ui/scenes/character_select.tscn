@@ -1,0 +1,525 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/screens/character_select.gd" id="1_j2k1d"]
+[ext_resource type="Script" path="res://ui/components/menu_background.gd" id="2_8mfet"]
+[ext_resource type="Script" path="res://ui/components/ring_emblem.gd" id="3_mui86"]
+[ext_resource type="FontFile" path="res://ui/fonts/RussoOne-Regular.ttf" id="4_sdrj4"]
+[ext_resource type="FontFile" path="res://ui/fonts/Exo2.ttf" id="5_63qmg"]
+[ext_resource type="Script" path="res://ui/components/character_preview.gd" id="6_bpwcw"]
+[ext_resource type="Script" path="res://ui/components/stat_bar.gd" id="7_eudti"]
+[ext_resource type="Script" path="res://ui/components/ring_button.gd" id="8_odv51"]
+
+[sub_resource type="FontVariation" id="FontVariation_ik2ss"]
+base_font = ExtResource("4_sdrj4")
+spacing_glyph = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_kg6wy"]
+font = SubResource("FontVariation_ik2ss")
+font_size = 44
+font_color = Color(1, 0.84313726, 0, 1)
+outline_size = 8
+outline_color = Color(0.03137255, 0.043137256, 0.07450981, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="FontVariation" id="FontVariation_5rkp2"]
+base_font = ExtResource("5_63qmg")
+variation_opentype = {
+2003265652: 500
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_1ahdl"]
+font = SubResource("FontVariation_5rkp2")
+font_size = 18
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qx2bb"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.0627451, 0.08235294, 0.13333334, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.03137255, 0.48235294, 1, 0.6)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_m1yuk"]
+font = SubResource("FontVariation_ik2ss")
+font_size = 40
+font_color = Color(0.3219608, 0.63764703, 1, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ovn51"]
+font = SubResource("FontVariation_5rkp2")
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4v3l3"]
+font = SubResource("FontVariation_5rkp2")
+font_size = 15
+font_color = Color(1, 0.9647059, 0.6901961, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_njeyq"]
+font = SubResource("FontVariation_ik2ss")
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3t80w"]
+font = SubResource("FontVariation_ik2ss")
+font_size = 20
+font_color = Color(1, 0.84313726, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_n0807"]
+font = SubResource("FontVariation_5rkp2")
+font_size = 17
+
+[sub_resource type="LabelSettings" id="LabelSettings_l3y0v"]
+font = SubResource("FontVariation_5rkp2")
+font_size = 15
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_07jwj"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.0627451, 0.08235294, 0.13333334, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.84313726, 0, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(1, 0.84313726, 0, 0.35)
+shadow_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_eknhg"]
+font = SubResource("FontVariation_ik2ss")
+font_size = 40
+font_color = Color(0.92862743, 0.40156865, 0.4454902, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5aryj"]
+font = SubResource("FontVariation_5rkp2")
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cxyna"]
+font = SubResource("FontVariation_5rkp2")
+font_size = 15
+font_color = Color(1, 0.9647059, 0.6901961, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vt4oj"]
+font = SubResource("FontVariation_ik2ss")
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_nl8q3"]
+font = SubResource("FontVariation_ik2ss")
+font_size = 20
+font_color = Color(1, 0.84313726, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4t027"]
+font = SubResource("FontVariation_5rkp2")
+font_size = 17
+
+[sub_resource type="LabelSettings" id="LabelSettings_22l88"]
+font = SubResource("FontVariation_5rkp2")
+font_size = 15
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[node name="CharacterSelect" type="Control" unique_id=996833478]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_j2k1d")
+
+[node name="Background" type="Control" parent="." unique_id=1658793673]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_8mfet")
+
+[node name="Content" type="MarginContainer" parent="." unique_id=606112726]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 36
+
+[node name="Root" type="VBoxContainer" parent="Content" unique_id=812088033]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Top" type="HBoxContainer" parent="Content/Root" unique_id=1441828659]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Content/Root/Top" unique_id=682294332]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Control" type="Control" parent="Content/Root/Top/Header" unique_id=1735612383]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_mui86")
+spin_speed = 0.5
+glow = 0.6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Top/Header" unique_id=1677249702]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="ScreenTitle" type="Label" parent="Content/Root/Top/Header/VBoxContainer" unique_id=1323756115]
+unique_name_in_owner = true
+layout_mode = 2
+text = "CHARACTER SELECT"
+label_settings = SubResource("LabelSettings_kg6wy")
+
+[node name="ScreenSubtitle" type="Label" parent="Content/Root/Top/Header/VBoxContainer" unique_id=1344587411]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Two racers, two completely different ways to move."
+label_settings = SubResource("LabelSettings_1ahdl")
+
+[node name="Control" type="Control" parent="Content/Root/Top" unique_id=461203252]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BackButton" type="Button" parent="Content/Root/Top" unique_id=847280398]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "‹  BACK"
+metadata/kit_small = true
+
+[node name="Row" type="HBoxContainer" parent="Content/Root" unique_id=373226637]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="BoltCard" type="PanelContainer" parent="Content/Root/Row" unique_id=276254866]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_qx2bb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Row/BoltCard" unique_id=395819633]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="BoltHead" type="HBoxContainer" parent="Content/Root/Row/BoltCard/VBoxContainer" unique_id=1255971835]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BoltEmblem" type="Control" parent="Content/Root/Row/BoltCard/VBoxContainer/BoltHead" unique_id=344655610]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_mui86")
+rim_color = Color(0.03137255, 0.48235294, 1, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Row/BoltCard/VBoxContainer/BoltHead" unique_id=1389420322]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="BoltName" type="Label" parent="Content/Root/Row/BoltCard/VBoxContainer/BoltHead/VBoxContainer" unique_id=12749572]
+unique_name_in_owner = true
+layout_mode = 2
+text = "BOLT"
+label_settings = SubResource("LabelSettings_m1yuk")
+
+[node name="BoltSpecies" type="Label" parent="Content/Root/Row/BoltCard/VBoxContainer/BoltHead/VBoxContainer" unique_id=2123057881]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Jackrabbit courier — \"Fastest delivery on the coast.\""
+label_settings = SubResource("LabelSettings_ovn51")
+autowrap_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Row/BoltCard/VBoxContainer" unique_id=948212616]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BoltPreview" type="Control" parent="Content/Root/Row/BoltCard/VBoxContainer/HBoxContainer" unique_id=563872448]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 176)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("6_bpwcw")
+scale_factor = 2.2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Row/BoltCard/VBoxContainer/HBoxContainer" unique_id=1530019788]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="BoltStatSpeed" type="HBoxContainer" parent="Content/Root/Row/BoltCard/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1829296093]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("7_eudti")
+title = "SPEED"
+color = Color(0.03137255, 0.48235294, 1, 1)
+
+[node name="BoltStatAccel" type="HBoxContainer" parent="Content/Root/Row/BoltCard/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=993962376]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("7_eudti")
+title = "ACCEL"
+value = 8
+color = Color(0.03137255, 0.48235294, 1, 1)
+
+[node name="BoltStatControl" type="HBoxContainer" parent="Content/Root/Row/BoltCard/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=2038109025]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("7_eudti")
+title = "AIR CTRL"
+value = 4
+color = Color(0.03137255, 0.48235294, 1, 1)
+
+[node name="BoltStatJump" type="HBoxContainer" parent="Content/Root/Row/BoltCard/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=13524786]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("7_eudti")
+title = "JUMP"
+value = 6
+color = Color(0.03137255, 0.48235294, 1, 1)
+
+[node name="BoltTraits" type="Label" parent="Content/Root/Row/BoltCard/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1474843928]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Charge Roll · Light & bouncy"
+label_settings = SubResource("LabelSettings_4v3l3")
+
+[node name="HSeparator" type="HSeparator" parent="Content/Root/Row/BoltCard/VBoxContainer" unique_id=1023765598]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Content/Root/Row/BoltCard/VBoxContainer" unique_id=2094496524]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Content/Root/Row/BoltCard/VBoxContainer/HBoxContainer2" unique_id=1349920661]
+layout_mode = 2
+text = "ABILITY"
+label_settings = SubResource("LabelSettings_njeyq")
+
+[node name="BoltAbilityName" type="Label" parent="Content/Root/Row/BoltCard/VBoxContainer/HBoxContainer2" unique_id=194565426]
+unique_name_in_owner = true
+layout_mode = 2
+text = "OVERDRIVE BOOST"
+label_settings = SubResource("LabelSettings_3t80w")
+
+[node name="BoltAbilityText" type="Label" parent="Content/Root/Row/BoltCard/VBoxContainer" unique_id=45858863]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Hold to burn energy for a sustained burst at boost speed. Smashes enemies on contact. Rings refill the meter."
+label_settings = SubResource("LabelSettings_n0807")
+autowrap_mode = 3
+
+[node name="BoltDescription" type="Label" parent="Content/Root/Row/BoltCard/VBoxContainer" unique_id=439762615]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "An upbeat courier who never met a straightaway he didn't like. Bolt builds speed explosively and turns rings into raw boost energy."
+label_settings = SubResource("LabelSettings_l3y0v")
+autowrap_mode = 3
+
+[node name="BoltSelectButton" type="Button" parent="Content/Root/Row/BoltCard/VBoxContainer" unique_id=1426362697]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "SELECT"
+alignment = 0
+script = ExtResource("8_odv51")
+accent = Color(0.03137255, 0.48235294, 1, 1)
+
+[node name="UmbraCard" type="PanelContainer" parent="Content/Root/Row" unique_id=1660486362]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_07jwj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Row/UmbraCard" unique_id=890625816]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="UmbraHead" type="HBoxContainer" parent="Content/Root/Row/UmbraCard/VBoxContainer" unique_id=1003204222]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="UmbraEmblem" type="Control" parent="Content/Root/Row/UmbraCard/VBoxContainer/UmbraHead" unique_id=936695828]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_mui86")
+rim_color = Color(0.8980392, 0.14509805, 0.20784314, 1)
+selected = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Row/UmbraCard/VBoxContainer/UmbraHead" unique_id=1333519030]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="UmbraName" type="Label" parent="Content/Root/Row/UmbraCard/VBoxContainer/UmbraHead/VBoxContainer" unique_id=1826025009]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UMBRA"
+label_settings = SubResource("LabelSettings_eknhg")
+
+[node name="UmbraSpecies" type="Label" parent="Content/Root/Row/UmbraCard/VBoxContainer/UmbraHead/VBoxContainer" unique_id=1299429852]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Rift lynx — \"Already gone.\""
+label_settings = SubResource("LabelSettings_5aryj")
+autowrap_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Row/UmbraCard/VBoxContainer" unique_id=838223572]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="UmbraPreview" type="Control" parent="Content/Root/Row/UmbraCard/VBoxContainer/HBoxContainer" unique_id=1666454855]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 176)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("6_bpwcw")
+state = &"run"
+scale_factor = 2.2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Row/UmbraCard/VBoxContainer/HBoxContainer" unique_id=324941758]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="UmbraStatSpeed" type="HBoxContainer" parent="Content/Root/Row/UmbraCard/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1202434164]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("7_eudti")
+title = "SPEED"
+value = 7
+color = Color(0.8980392, 0.14509805, 0.20784314, 1)
+
+[node name="UmbraStatAccel" type="HBoxContainer" parent="Content/Root/Row/UmbraCard/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1852585878]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("7_eudti")
+title = "ACCEL"
+value = 4
+color = Color(0.8980392, 0.14509805, 0.20784314, 1)
+
+[node name="UmbraStatControl" type="HBoxContainer" parent="Content/Root/Row/UmbraCard/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1889874603]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("7_eudti")
+title = "AIR CTRL"
+value = 8
+color = Color(0.8980392, 0.14509805, 0.20784314, 1)
+
+[node name="UmbraStatJump" type="HBoxContainer" parent="Content/Root/Row/UmbraCard/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=2024628454]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("7_eudti")
+title = "JUMP"
+value = 6
+color = Color(0.8980392, 0.14509805, 0.20784314, 1)
+
+[node name="UmbraTraits" type="Label" parent="Content/Root/Row/UmbraCard/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=912964152]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Air Dash · Heavy landing"
+label_settings = SubResource("LabelSettings_cxyna")
+
+[node name="HSeparator" type="HSeparator" parent="Content/Root/Row/UmbraCard/VBoxContainer" unique_id=1125926380]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Content/Root/Row/UmbraCard/VBoxContainer" unique_id=1293509158]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Content/Root/Row/UmbraCard/VBoxContainer/HBoxContainer2" unique_id=189270614]
+layout_mode = 2
+text = "ABILITY"
+label_settings = SubResource("LabelSettings_vt4oj")
+
+[node name="UmbraAbilityName" type="Label" parent="Content/Root/Row/UmbraCard/VBoxContainer/HBoxContainer2" unique_id=1366420036]
+unique_name_in_owner = true
+layout_mode = 2
+text = "RIFT DASH"
+label_settings = SubResource("LabelSettings_nl8q3")
+
+[node name="UmbraAbilityText" type="Label" parent="Content/Root/Row/UmbraCard/VBoxContainer" unique_id=584335250]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Tap to blink-dash in any of 8 directions, on the ground or in mid-air. Invulnerable while dashing and breaks enemies. Costs energy; one air dash per jump."
+label_settings = SubResource("LabelSettings_4t027")
+autowrap_mode = 3
+
+[node name="UmbraDescription" type="Label" parent="Content/Root/Row/UmbraCard/VBoxContainer" unique_id=1882656117]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "A cool-headed lynx who bends space instead of fighting it. Umbra is heavier and slower to spin up, but owns the air and can blink through danger."
+label_settings = SubResource("LabelSettings_22l88")
+autowrap_mode = 3
+
+[node name="UmbraSelectButton" type="Button" parent="Content/Root/Row/UmbraCard/VBoxContainer" unique_id=1955123486]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "SELECTED"
+alignment = 0
+script = ExtResource("8_odv51")
+accent = Color(0.8980392, 0.14509805, 0.20784314, 1)

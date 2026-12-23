@@ -11,6 +11,8 @@ const PARAMS := {
 
 ## Readable names for the nodes the screens' scripts look up with %UniqueName. Path = child indices.
 const RENAMES := {
+	&"boot": {"0": "Background", "1": "Center", "1/0": "Column", "1/0/0": "Logo", "1/0/1": "PressPrompt", "2": "VersionLabel"},
+	&"character_select": {},
 	&"main_menu": {
 		"1/0": "Root", "1/0/0": "Logo", "1/0/1": "Middle", "1/0/2": "Footer",
 		"1/0/1/0": "BoltHero", "1/0/1/0/0": "BoltPreview", "1/0/1/0/1": "BoltName", "1/0/1/0/2": "BoltTagline", "1/0/1/0/3": "BoltTimer",
@@ -20,6 +22,31 @@ const RENAMES := {
 		"1/0/2/0": "ServerDot", "1/0/2/1": "StatusLabel", "1/0/2/2": "Spacer", "1/0/2/3": "VersionLabel",
 	},
 }
+
+func _card_names() -> Dictionary:
+	var d := {"1/0": "Root", "1/0/0": "Top", "1/0/0/0": "Header", "1/0/0/0/1/0": "ScreenTitle", "1/0/0/0/1/1": "ScreenSubtitle",
+		"1/0/0/2": "BackButton", "1/0/1": "Row"}
+	var keys := ["Bolt", "Umbra"]
+	for i in 2:
+		var b := "1/0/1/%d" % i
+		var k: String = keys[i]
+		d[b] = k + "Card"
+		var c := b + "/0" # PanelContainer -> its single VBoxContainer
+		d[c + "/0"] = k + "Head"
+		d[c + "/0/0"] = k + "Emblem"
+		d[c + "/0/1/0"] = k + "Name"
+		d[c + "/0/1/1"] = k + "Species"
+		d[c + "/1/0"] = k + "Preview"
+		d[c + "/1/1/0"] = k + "StatSpeed"
+		d[c + "/1/1/1"] = k + "StatAccel"
+		d[c + "/1/1/2"] = k + "StatControl"
+		d[c + "/1/1/3"] = k + "StatJump"
+		d[c + "/1/1/4"] = k + "Traits"
+		d[c + "/3/1"] = k + "AbilityName"
+		d[c + "/4"] = k + "AbilityText"
+		d[c + "/5"] = k + "Description"
+		d[c + "/6"] = k + "SelectButton"
+	return d
 
 func _ready() -> void:
 	await get_tree().process_frame
@@ -45,7 +72,7 @@ func _bake(id: StringName) -> void:
 	for i in 8:
 		await get_tree().process_frame
 	_own(node, node)
-	_rename(node, RENAMES.get(id, {}))
+	_rename(node, _card_names() if id == &"character_select" else RENAMES.get(id, {}))
 	if ResourceLoader.exists(legacy):
 		node.set_script(load(Router.SCREENS[id])) # the scene runs the new, scene-wired script
 	if GameConfig.has_flag("bake-print"):
@@ -90,6 +117,10 @@ func _is_component(n: Node) -> bool:
 func _own(n: Node, root: Node) -> void:
 	for c in n.get_children():
 		c.owner = root
+		if c is CanvasItem and c.modulate.a < 1.0: # entrance tweens start transparent; scenes save the resting state
+			c.modulate.a = 1.0
+		if c is Control and c.scale != Vector2.ONE:
+			c.scale = Vector2.ONE
 		if c is RingButton: # these overrides are applied by RingButton._ready itself; keep the scene clean
 			for st in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
 				c.remove_theme_stylebox_override(st)
