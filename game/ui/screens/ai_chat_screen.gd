@@ -15,17 +15,19 @@ const SUGGESTIONS := [
 
 var ai: AiClient
 var history: Array = []   # {role, content}
-var _scroll: ScrollContainer
-var _list: VBoxContainer
-var _input: LineEdit
-var _send: RingButton
-var _status: Label
+@onready var _scroll: ScrollContainer = %Scroll
+@onready var _list: VBoxContainer = %Messages
+@onready var _input: LineEdit = %InputField
+@onready var _send: RingButton = %SendButton
+@onready var _status: Label = %StatusLabel
+@onready var _avatar: OrbitAvatar = %Avatar
 var _typing: TypingDots
 var _live_label: RichTextLabel
 var _tone_buttons: Dictionary = {}
-var _avatar: OrbitAvatar
 
 func _ready() -> void:
+	# Layout: res://ui/scenes/ai_chat.tscn (header with tone buttons, message list, suggestion chips,
+	# input row). The messages themselves are added here as the conversation goes on.
 	Audio.play_music(&"menu")
 	ai = AiClient.new()
 	add_child(ai)
@@ -34,70 +36,27 @@ func _ready() -> void:
 	ai.finished.connect(_on_finished)
 	ai.failed.connect(_on_failed)
 
-	var root := UiKit.vbox(12)
-	content.add_child(root)
-	var top := UiKit.hbox(16)
-	_avatar = OrbitAvatar.new()
-	_avatar.custom_minimum_size = Vector2(76, 76)
-	top.add_child(_avatar)
-	var tcol := UiKit.vbox(0)
-	var title := Label.new()
-	title.text = "ORBIT AI"
-	title.label_settings = Palette.label(44, Palette.CYAN, true, 8)
-	tcol.add_child(title)
-	_status = UiKit.label("Your racing companion. Ask about moves, levels and strategy.", 17, Palette.TEXT_DIM)
-	tcol.add_child(_status)
-	top.add_child(tcol)
-	top.add_child(UiKit.spacer())
+	wire_back(%BackButton)
 	for t in TONES:
-		var b := UiKit.small_button(t[1])
-		b.toggle_mode = true
+		var b: Button = get_node("%" + String(t[1]).capitalize() + "Button")
+		UiKit.hook_small_button(b)
 		b.tooltip_text = t[2]
-		b.custom_minimum_size.x = 100
 		b.pressed.connect(_set_tone.bind(StringName(t[0])))
-		top.add_child(b)
 		_tone_buttons[StringName(t[0])] = b
-	var clear := UiKit.small_button("CLEAR")
-	clear.tooltip_text = "Clear the conversation history"
-	clear.pressed.connect(_clear_history)
-	top.add_child(clear)
-	top.add_child(back_button())
-	root.add_child(top)
-
-	var panel := UiKit.panel(Palette.CYAN)
-	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	root.add_child(panel)
-	_scroll = ScrollContainer.new()
-	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	panel.add_child(_scroll)
-	_list = UiKit.vbox(10)
-	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_scroll.add_child(_list)
-
-	var chips := HFlowContainer.new()
-	chips.add_theme_constant_override("h_separation", 8)
-	chips.add_theme_constant_override("v_separation", 6)
-	for s in SUGGESTIONS:
-		var c := UiKit.small_button(s)
-		c.add_theme_font_size_override("font_size", 15)
-		c.custom_minimum_size = Vector2(0, 36)
+	UiKit.hook_small_button(%ClearButton)
+	%ClearButton.pressed.connect(_clear_history)
+	var chips := %Chips
+	for i in SUGGESTIONS.size():
+		var s: String = SUGGESTIONS[i]
+		var c: Button = chips.get_child(i)
+		UiKit.hook_small_button(c)
+		c.text = s
 		c.pressed.connect(func() -> void: _submit(s))
-		chips.add_child(c)
-	root.add_child(chips)
-
-	var row := UiKit.hbox(10)
-	_input = LineEdit.new()
-	_input.placeholder_text = "Ask ORBIT anything about Velocity Rush…"
-	_input.max_length = AiClient.MAX_MESSAGE_CHARS
-	_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_input.custom_minimum_size.y = 52
 	_input.text_submitted.connect(func(t: String) -> void: _submit(t))
-	row.add_child(_input)
-	_send = RingButton.make("SEND", Palette.CYAN, 170.0, 52.0)
 	_send.pressed.connect(func() -> void: _submit(_input.text))
-	row.add_child(_send)
-	root.add_child(row)
 
+	for m in _list.get_children(): # sample message kept in the scene for the editor view
+		m.queue_free()
 	_set_tone(GameState.ai_personality, false)
 	_load_history()
 	if history.is_empty():
@@ -303,38 +262,3 @@ func _clear_history() -> void:
 	_send.disabled = false
 	_avatar.thinking = false
 	_add_bubble("assistant", "Fresh start! What should we work on?", true)
-
-
-## Animated ORBIT avatar: a cyan ring with an orbiting spark and a pulsing core.
-class OrbitAvatar extends Control:
-	var thinking := false
-	var _t := 0.0
-	func _process(delta: float) -> void:
-		_t += delta * (2.4 if thinking else 1.0) * Settings.motion_scale()
-		queue_redraw()
-	func _draw() -> void:
-		var c := size * 0.5
-		var r := minf(size.x, size.y) * 0.5 - 4.0
-		draw_circle(c, r + 3.0, Color(Palette.CYAN, 0.12 + (0.1 * sin(_t * 3.0) if thinking else 0.0)))
-		draw_arc(c, r, 0, TAU, 64, Palette.CYAN, 5.0, true)
-		draw_arc(c, r - 6.0, _t, _t + PI * 0.9, 32, Color(Palette.GOLD, 0.9), 3.0, true)
-		var core := 0.32 + 0.05 * sin(_t * 4.0)
-		draw_circle(c, r * core, Palette.NAVY_LIFT)
-		draw_circle(c, r * core * 0.55, Palette.CYAN.lightened(0.3))
-		var spark := c + Vector2(cos(_t * 1.6), sin(_t * 1.6)) * (r - 1.0)
-		draw_circle(spark, 5.0, Palette.WHITE)
-
-
-## Three bouncing dots shown while waiting for the first token.
-class TypingDots extends Control:
-	var _t := 0.0
-	func _init() -> void:
-		custom_minimum_size = Vector2(84, 40)
-	func _process(delta: float) -> void:
-		_t += delta
-		queue_redraw()
-	func _draw() -> void:
-		draw_style_box(UiTheme.box(Palette.NAVY_LIGHT, Color(Palette.CYAN, 0.6), 2, 16), Rect2(Vector2.ZERO, size))
-		for i in 3:
-			var y := size.y * 0.5 - maxf(0.0, sin(_t * 7.0 - i * 0.9)) * 6.0 * Settings.motion_scale()
-			draw_circle(Vector2(24 + i * 18, y), 5.0, Palette.CYAN.lerp(Palette.WHITE, 0.3 * i))

@@ -13,6 +13,10 @@ const PARAMS := {
 const RENAMES := {
 	&"boot": {"0": "Background", "1": "Center", "1/0": "Column", "1/0/0": "Logo", "1/0/1": "PressPrompt", "2": "VersionLabel"},
 	&"character_select": {},
+	&"ai_chat": {"1/0": "Root", "1/0/0": "Top", "1/0/0/0": "Avatar", "1/0/0/1/0": "Title", "1/0/0/1/1": "StatusLabel",
+		"1/0/0/3": "CoachButton", "1/0/0/4": "HypeButton", "1/0/0/5": "ChillButton", "1/0/0/6": "ClearButton", "1/0/0/7": "BackButton",
+		"1/0/1": "ChatPanel", "1/0/1/0": "Scroll", "1/0/1/0/0": "Messages", "1/0/2": "Chips",
+		"1/0/3": "InputRow", "1/0/3/0": "InputField", "1/0/3/1": "SendButton"},
 	&"settings": {"1/0": "Root", "1/0/0": "Top", "1/0/0/0": "Header", "1/0/0/2": "BackButton", "1/0/1": "Tabs",
 		"1/0/1/0": "Audio", "1/0/1/1": "Video", "1/0/1/2": "Controls", "1/0/1/3": "Accessibility", "1/0/1/4": "Language", "1/0/1/5": "Credits"},
 	&"results": {
