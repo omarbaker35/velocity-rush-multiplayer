@@ -4,6 +4,15 @@ extends Node
 ## res://ui/scenes/<id>.tscn (nodes created by reusable components themselves are not saved: the
 ## component rebuilds them in its own _ready). Nothing here runs in the shipped game.
 
+## Sub-scenes ("views") of a screen: baked from what the legacy script builds into its Body container.
+const LOBBY_VIEWS := {
+	"lobby_lan": {"0/0/1": "NameEdit", "0/0/4": "LevelOption", "0/0/5": "HostButton", "0/0/8/0": "AddrEdit", "0/0/8/1": "CodeEdit",
+		"0/0/8/2": "JoinButton", "1/0/0/2": "SearchButton", "1/0/1/0": "RoomsList"},
+	"lobby_online": {"0/0/0": "QuickButton", "0/0/3": "LevelOption", "0/0/4/0": "SizeOption", "0/0/4/1": "PrivateCheck",
+		"0/0/5": "CreateButton", "0/0/8/0": "CodeEdit", "0/0/8/1": "JoinButton", "1/0/0/2": "RefreshButton", "1/0/1/0": "RoomsList"},
+	"lobby_signin": {"0/2": "GuestButton", "0/3": "SignInButton"},
+}
+
 const PARAMS := {
 	&"level_select": {"mode": "browse"},
 	&"results": {},
@@ -13,6 +22,8 @@ const PARAMS := {
 const RENAMES := {
 	&"boot": {"0": "Background", "1": "Center", "1/0": "Column", "1/0/0": "Logo", "1/0/1": "PressPrompt", "2": "VersionLabel"},
 	&"character_select": {},
+	&"lobby": {"1/0": "Root", "1/0/0": "Top", "1/0/0/0": "Header", "1/0/0/2": "LanTab", "1/0/0/3": "OnlineTab", "1/0/0/4": "BackButton",
+		"1/0/1": "StatusLabel", "1/0/2": "Body"},
 	&"ai_chat": {"1/0": "Root", "1/0/0": "Top", "1/0/0/0": "Avatar", "1/0/0/1/0": "Title", "1/0/0/1/1": "StatusLabel",
 		"1/0/0/3": "CoachButton", "1/0/0/4": "HypeButton", "1/0/0/5": "ChillButton", "1/0/0/6": "ClearButton", "1/0/0/7": "BackButton",
 		"1/0/1": "ChatPanel", "1/0/1/0": "Scroll", "1/0/1/0/0": "Messages", "1/0/2": "Chips",
@@ -121,6 +132,8 @@ func _bake(id: StringName) -> void:
 	holder.add_child(node)
 	for i in 8:
 		await get_tree().process_frame
+	if id == &"lobby":
+		await _bake_lobby_views(node)
 	_own(node, node)
 	_rename(node, _names_for(id))
 	if ResourceLoader.exists(legacy):
@@ -137,6 +150,42 @@ func _bake(id: StringName) -> void:
 		print("baked %s -> %s (%s)" % [id, path, "ok" if err == OK else error_string(err)])
 	holder.queue_free()
 	await get_tree().process_frame
+
+func _bake_lobby_views(node: Node) -> void:
+	var body: Control = node.get("_body")
+	await _save_view(body, "lobby_lan")
+	node._mode = "online"
+	Api.refresh_token = "bake"
+	Api.user = {"id": "bake", "username": "Racer"}
+	node._build_matchmaking()
+	for i in 4:
+		await get_tree().process_frame
+	await _save_view(body, "lobby_online")
+	Api.refresh_token = ""
+	Api.user = {}
+	node._build_matchmaking()
+	for i in 4:
+		await get_tree().process_frame
+	await _save_view(body, "lobby_signin")
+	for c in body.get_children(): # the frame scene has an empty Body; views are loaded into it
+		body.remove_child(c)
+		c.queue_free()
+
+func _save_view(body: Control, view: String) -> void:
+	var v: Node = null
+	for c in body.get_children():
+		if not c.is_queued_for_deletion():
+			v = c
+	_own(v, v)
+	_rename(v, LOBBY_VIEWS[view])
+	for l in v.find_children("RoomsList", "VBoxContainer", true, true):
+		for c in l.get_children():
+			c.owner = null
+	v.name = view.to_pascal_case()
+	var packed := PackedScene.new()
+	packed.pack(v)
+	var path := "res://ui/scenes/views/%s.tscn" % view
+	print("baked view %s -> %s (%s)" % [view, path, error_string(ResourceSaver.save(packed, path))])
 
 func _rename(root: Node, names: Dictionary) -> void:
 	# Resolve every index path first (renaming does not change child order), then rename.

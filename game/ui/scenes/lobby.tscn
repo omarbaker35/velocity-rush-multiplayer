@@ -1,0 +1,137 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/screens/lobby_screen.gd" id="1_ucssk"]
+[ext_resource type="Script" path="res://ui/components/menu_background.gd" id="2_tbxsa"]
+[ext_resource type="Script" path="res://ui/components/ring_emblem.gd" id="3_x1pr5"]
+[ext_resource type="FontFile" path="res://ui/fonts/RussoOne-Regular.ttf" id="4_jpfvk"]
+[ext_resource type="FontFile" path="res://ui/fonts/Exo2.ttf" id="5_qqcg2"]
+
+[sub_resource type="FontVariation" id="FontVariation_escow"]
+base_font = ExtResource("4_jpfvk")
+spacing_glyph = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_6oqvj"]
+font = SubResource("FontVariation_escow")
+font_size = 44
+font_color = Color(1, 0.84313726, 0, 1)
+outline_size = 8
+outline_color = Color(0.03137255, 0.043137256, 0.07450981, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="FontVariation" id="FontVariation_206or"]
+base_font = ExtResource("5_qqcg2")
+variation_opentype = {
+2003265652: 500
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_fgvrc"]
+font = SubResource("FontVariation_206or")
+font_size = 18
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_nxcl2"]
+font = SubResource("FontVariation_206or")
+font_size = 17
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[node name="Lobby" type="Control" unique_id=995937357]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_ucssk")
+
+[node name="Background" type="Control" parent="." unique_id=976101217]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_tbxsa")
+
+[node name="Content" type="MarginContainer" parent="." unique_id=397321509]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 36
+
+[node name="Root" type="VBoxContainer" parent="Content" unique_id=996339173]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Top" type="HBoxContainer" parent="Content/Root" unique_id=2057938758]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Content/Root/Top" unique_id=1511572843]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Control" type="Control" parent="Content/Root/Top/Header" unique_id=1524538995]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_x1pr5")
+spin_speed = 0.5
+glow = 0.6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Top/Header" unique_id=1621946028]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="Content/Root/Top/Header/VBoxContainer" unique_id=1074255120]
+layout_mode = 2
+text = "MULTIPLAYER"
+label_settings = SubResource("LabelSettings_6oqvj")
+
+[node name="Label2" type="Label" parent="Content/Root/Top/Header/VBoxContainer" unique_id=980267991]
+layout_mode = 2
+text = "One game window per player · authoritative server · up to 4 racers."
+label_settings = SubResource("LabelSettings_fgvrc")
+
+[node name="Control" type="Control" parent="Content/Root/Top" unique_id=446450094]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LanTab" type="Button" parent="Content/Root/Top" unique_id=346212107]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "LAN / LOCAL"
+metadata/kit_small = true
+
+[node name="OnlineTab" type="Button" parent="Content/Root/Top" unique_id=880163073]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "ONLINE"
+metadata/kit_small = true
+
+[node name="BackButton" type="Button" parent="Content/Root/Top" unique_id=214886033]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "‹  BACK"
+metadata/kit_small = true
+
+[node name="StatusLabel" type="Label" parent="Content/Root" unique_id=585439927]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Signed in as Guest · racing as Umbra"
+label_settings = SubResource("LabelSettings_nxcl2")
+
+[node name="Body" type="VBoxContainer" parent="Content/Root" unique_id=1176679378]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14

@@ -31,24 +31,15 @@ func setup(params: Dictionary) -> void:
 
 func _ready() -> void:
 	Audio.play_music(&"menu")
-	var root := UiKit.vbox(14)
-	content.add_child(root)
-	var top := UiKit.hbox()
-	top.add_child(UiKit.header("MULTIPLAYER", "One game window per player · authoritative server · up to %d racers." % Protocol.LAN_ROOM_MAX))
-	top.add_child(UiKit.spacer())
-	var lan_tab := UiKit.small_button("LAN / LOCAL")
-	lan_tab.pressed.connect(func() -> void: _switch_mode("lan"))
-	top.add_child(lan_tab)
-	var online_tab := UiKit.small_button("ONLINE")
-	online_tab.pressed.connect(func() -> void: _switch_mode("online"))
-	top.add_child(online_tab)
-	top.add_child(back_button())
-	root.add_child(top)
-	_status = UiKit.label("", 17, Palette.TEXT_DIM)
-	root.add_child(_status)
-	_body = UiKit.vbox(14)
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	root.add_child(_body)
+	# Frame: res://ui/scenes/lobby.tscn. The view shown inside Body (LAN, online, sign-in prompt) is a scene
+	# from res://ui/scenes/views/; the room view (live player slots) is built in code below.
+	_body = %Body
+	_status = %StatusLabel
+	wire_back(%BackButton)
+	UiKit.hook_small_button(%LanTab)
+	%LanTab.pressed.connect(func() -> void: _switch_mode("lan"))
+	UiKit.hook_small_button(%OnlineTab)
+	%OnlineTab.pressed.connect(func() -> void: _switch_mode("online"))
 	Net.state_changed.connect(_on_net_state)
 	if Net.client == null:
 		Net.client = MatchClient.new()
@@ -99,12 +90,8 @@ func _build_matchmaking() -> void:
 		_build_lan()
 		return
 	if not Api.is_logged_in():
-		var p := UiKit.panel(Palette.GOLD)
-		var col := UiKit.vbox(12)
-		p.add_child(col)
-		col.add_child(UiKit.label("SIGN IN TO RACE ONLINE", 26, Palette.GOLD, true))
-		col.add_child(UiKit.wrap_label("Online races are verified by our servers, so you need an account. A guest account takes one click.", 18, Palette.WHITE))
-		var guest := RingButton.make("PLAY AS GUEST", Palette.GOLD, 320.0, 54.0)
+		var sv := _show_view("lobby_signin")
+		var guest: RingButton = sv.get_node("%GuestButton")
 		guest.pressed.connect(func() -> void:
 			guest.disabled = true
 			var res: Dictionary = await Api.guest()
@@ -114,63 +101,28 @@ func _build_matchmaking() -> void:
 				_build_matchmaking()
 			else:
 				_status.text = res.error)
-		guest.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		col.add_child(guest)
-		var prof := RingButton.make("SIGN IN / REGISTER", Palette.CYAN, 320.0, 54.0)
-		prof.pressed.connect(func() -> void: Router.goto(&"profile"))
-		prof.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		col.add_child(prof)
-		_body.add_child(p)
+		(sv.get_node("%SignInButton") as RingButton).pressed.connect(func() -> void: Router.goto(&"profile"))
 		focus_first(guest)
 		return
 	_status.text = "Signed in as %s · racing as %s" % [Api.display_name(), GameState.character().display_name]
-	var row := UiKit.hbox(20)
-	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.add_child(row)
-
-	var left := UiKit.panel(Palette.GOLD)
-	left.custom_minimum_size.x = 470
-	var lc := UiKit.vbox(12)
-	left.add_child(lc)
-	var quick := RingButton.make("QUICK MATCH", Palette.GOLD, 420.0, 56.0)
+	var v := _show_view("lobby_online")
+	var quick: RingButton = v.get_node("%QuickButton")
 	quick.pressed.connect(func() -> void: _matchmake("/v1/matchmaking/quick", {"levelId": String(GameState.level_id)}))
-	lc.add_child(quick)
-	lc.add_child(HSeparator.new())
-	lc.add_child(UiKit.label("CREATE ROOM", 20, Palette.GOLD, true))
-	var lvl := OptionButton.new()
-	for l in Registry.levels():
-		lvl.add_item("%s %s" % [l.display_name, l.subtitle])
-	lvl.select(maxi(0, Registry.levels().find(GameState.level())))
-	lc.add_child(lvl)
-	var opts := UiKit.hbox(14)
-	var size_opt := OptionButton.new()
+	var lvl: OptionButton = v.get_node("%LevelOption")
+	_fill_levels(lvl)
+	var size_opt: OptionButton = v.get_node("%SizeOption")
+	size_opt.clear()
 	for n in range(2, Protocol.MAX_PLAYERS + 1):
 		size_opt.add_item("%d players" % n)
 	size_opt.select(2)
-	opts.add_child(size_opt)
-	var private := CheckButton.new()
-	private.text = "Private (code only)"
-	opts.add_child(private)
-	lc.add_child(opts)
-	var create := RingButton.make("CREATE ROOM", Palette.CYAN, 420.0, 52.0)
-	create.pressed.connect(func() -> void:
+	var private: CheckButton = v.get_node("%PrivateCheck")
+	(v.get_node("%CreateButton") as RingButton).pressed.connect(func() -> void:
 		_matchmake("/v1/matchmaking/rooms", {"levelId": String(Registry.levels()[lvl.selected].id),
 			"maxPlayers": size_opt.selected + 2, "isPrivate": private.button_pressed}))
-	lc.add_child(create)
-	lc.add_child(HSeparator.new())
-	lc.add_child(UiKit.label("JOIN BY CODE", 20, Palette.GOLD, true))
-	var jrow := UiKit.hbox(10)
-	var code := LineEdit.new()
-	code.placeholder_text = "ROOM CODE"
-	code.max_length = 6
-	code.custom_minimum_size.x = 200
-	code.text_changed.connect(func(t: String) -> void:
-		var up := t.to_upper()
-		if up != t:
-			code.text = up
-			code.caret_column = up.length())
-	jrow.add_child(code)
-	var join := UiKit.small_button("JOIN")
+	var code: LineEdit = v.get_node("%CodeEdit")
+	_upper_case(code)
+	var join: Button = v.get_node("%JoinButton")
+	UiKit.hook_small_button(join)
 	join.pressed.connect(func() -> void:
 		var c := code.text.strip_edges().to_upper()
 		if c.length() < 4:
@@ -178,30 +130,31 @@ func _build_matchmaking() -> void:
 			return
 		_matchmake("/v1/matchmaking/join", {"code": c}))
 	code.text_submitted.connect(func(_t: String) -> void: join.pressed.emit())
-	jrow.add_child(join)
-	lc.add_child(jrow)
-	row.add_child(left)
-
-	var right := UiKit.panel(Palette.CYAN)
-	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var rc := UiKit.vbox(10)
-	right.add_child(rc)
-	var rh := UiKit.hbox()
-	rh.add_child(UiKit.label("PUBLIC ROOMS", 20, Palette.CYAN, true))
-	rh.add_child(UiKit.spacer())
-	var refresh := UiKit.small_button("REFRESH")
+	var refresh: Button = v.get_node("%RefreshButton")
+	UiKit.hook_small_button(refresh)
 	refresh.pressed.connect(_load_rooms)
-	rh.add_child(refresh)
-	rc.add_child(rh)
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	rc.add_child(scroll)
-	_rooms_list = UiKit.vbox(8)
-	_rooms_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_rooms_list)
-	row.add_child(right)
+	_rooms_list = v.get_node("%RoomsList")
 	_load_rooms()
 	focus_first(quick)
+
+## Loads a view scene into Body and returns its root.
+func _show_view(view: String) -> Control:
+	var v := (load("res://ui/scenes/views/%s.tscn" % view) as PackedScene).instantiate() as Control
+	_body.add_child(v)
+	return v
+
+func _fill_levels(opt: OptionButton) -> void:
+	opt.clear()
+	for l in Registry.levels():
+		opt.add_item("%s %s" % [l.display_name, l.subtitle])
+	opt.select(maxi(0, Registry.levels().find(GameState.level())))
+
+func _upper_case(edit: LineEdit) -> void:
+	edit.text_changed.connect(func(t: String) -> void:
+		var up := t.to_upper()
+		if up != t:
+			edit.text = up
+			edit.caret_column = up.length())
 
 func _load_rooms() -> void:
 	if _rooms_list == null or not is_instance_valid(_rooms_list):
@@ -255,52 +208,21 @@ func _matchmake(path: String, body: Dictionary) -> void:
 
 func _build_lan() -> void:
 	_status.text = "LAN play: no account needed. Each player uses their own game window — on this computer or another one on the same network."
-	var row := UiKit.hbox(20)
-	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.add_child(row)
-
-	var left := UiKit.panel(Palette.GOLD)
-	left.custom_minimum_size.x = 500
-	var lc := UiKit.vbox(10)
-	left.add_child(lc)
-	lc.add_child(UiKit.label("YOUR NAME", 18, Palette.TEXT_DIM, true))
-	var name_edit := LineEdit.new()
+	var v := _show_view("lobby_lan")
+	var name_edit: LineEdit = v.get_node("%NameEdit")
 	name_edit.text = GameState.player_name
-	name_edit.max_length = 24
 	name_edit.text_changed.connect(func(t: String) -> void:
 		GameState.player_name = t.strip_edges() if t.strip_edges() != "" else "Racer"
 		GameState.save_progress())
-	lc.add_child(name_edit)
-	lc.add_child(HSeparator.new())
-	lc.add_child(UiKit.label("CREATE ROOM", 20, Palette.GOLD, true))
-	var lvl := OptionButton.new()
-	for l in Registry.levels():
-		lvl.add_item("%s %s" % [l.display_name, l.subtitle])
-	lvl.select(maxi(0, Registry.levels().find(GameState.level())))
-	lc.add_child(lvl)
-	var host := RingButton.make("HOST GAME", Palette.GOLD, 450.0, 56.0)
+	var lvl: OptionButton = v.get_node("%LevelOption")
+	_fill_levels(lvl)
+	var host: RingButton = v.get_node("%HostButton")
 	host.pressed.connect(func() -> void: _host_lan(Registry.levels()[lvl.selected].id))
-	lc.add_child(host)
-	lc.add_child(HSeparator.new())
-	lc.add_child(UiKit.label("JOIN ROOM", 20, Palette.GOLD, true))
-	var jrow := UiKit.hbox(10)
-	var addr := LineEdit.new()
-	addr.placeholder_text = "HOST ADDRESS"
-	addr.text = "127.0.0.1"
-	addr.custom_minimum_size.x = 200
-	addr.tooltip_text = "127.0.0.1 = a room hosted on this computer. For another computer use the address shown on the host's screen."
-	jrow.add_child(addr)
-	var code := LineEdit.new()
-	code.placeholder_text = "CODE"
-	code.max_length = 6
-	code.custom_minimum_size.x = 110
-	code.text_changed.connect(func(t: String) -> void:
-		var up := t.to_upper()
-		if up != t:
-			code.text = up
-			code.caret_column = up.length())
-	jrow.add_child(code)
-	var join := UiKit.small_button("JOIN GAME")
+	var addr: LineEdit = v.get_node("%AddrEdit")
+	var code: LineEdit = v.get_node("%CodeEdit")
+	_upper_case(code)
+	var join: Button = v.get_node("%JoinButton")
+	UiKit.hook_small_button(join)
 	join.pressed.connect(func() -> void:
 		var c := code.text.strip_edges().to_upper()
 		if c.length() < 4:
@@ -309,28 +231,10 @@ func _build_lan() -> void:
 			return
 		_join_lan(addr.text.strip_edges(), c))
 	code.text_submitted.connect(func(_t: String) -> void: join.pressed.emit())
-	jrow.add_child(join)
-	lc.add_child(jrow)
-	row.add_child(left)
-
-	var right := UiKit.panel(Palette.CYAN)
-	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var rc := UiKit.vbox(10)
-	right.add_child(rc)
-	var rh := UiKit.hbox()
-	rh.add_child(UiKit.label("ROOMS ON YOUR NETWORK", 20, Palette.CYAN, true))
-	rh.add_child(UiKit.spacer())
-	var refresh := UiKit.small_button("SEARCH")
+	var refresh: Button = v.get_node("%SearchButton")
+	UiKit.hook_small_button(refresh)
 	refresh.pressed.connect(_discover)
-	rh.add_child(refresh)
-	rc.add_child(rh)
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	rc.add_child(scroll)
-	_rooms_list = UiKit.vbox(8)
-	_rooms_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_rooms_list)
-	row.add_child(right)
+	_rooms_list = v.get_node("%RoomsList")
 	_discover()
 	focus_first(host)
 
