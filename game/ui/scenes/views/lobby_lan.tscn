@@ -1,0 +1,207 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://ui/fonts/RussoOne-Regular.ttf" id="1_r45ja"]
+[ext_resource type="Script" path="res://ui/components/ring_button.gd" id="2_0lyjt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rpas6"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.0627451, 0.08235294, 0.13333334, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.84313726, 0, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 16
+
+[sub_resource type="FontVariation" id="FontVariation_5cdgw"]
+base_font = ExtResource("1_r45ja")
+spacing_glyph = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_escow"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 18
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_w48ye"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 20
+font_color = Color(1, 0.84313726, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_necax"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 20
+font_color = Color(1, 0.84313726, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6adb4"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.0627451, 0.08235294, 0.13333334, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.8509804, 1, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 16
+
+[sub_resource type="LabelSettings" id="LabelSettings_myt77"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 20
+font_color = Color(0, 0.8509804, 1, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[node name="LobbyLan" type="HBoxContainer" unique_id=928465211]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=352926229]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rpas6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1550560727]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1377177058]
+layout_mode = 2
+text = "YOUR NAME"
+label_settings = SubResource("LabelSettings_escow")
+
+[node name="NameEdit" type="LineEdit" parent="PanelContainer/VBoxContainer" unique_id=1997569438]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Racer"
+max_length = 24
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=241102408]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="PanelContainer/VBoxContainer" unique_id=314536714]
+layout_mode = 2
+text = "CREATE ROOM"
+label_settings = SubResource("LabelSettings_w48ye")
+
+[node name="LevelOption" type="OptionButton" parent="PanelContainer/VBoxContainer" unique_id=103114271]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "Solar Shores Act 1"
+popup/item_0/id = 0
+popup/item_1/text = "Solar Shores Act 2"
+popup/item_1/id = 1
+popup/item_2/text = "Neon Abyss Act 1"
+popup/item_2/id = 2
+popup/item_3/text = "Neon Abyss Act 2"
+popup/item_3/id = 3
+
+[node name="HostButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1063090981]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(450, 56)
+layout_mode = 2
+text = "HOST GAME"
+alignment = 0
+script = ExtResource("2_0lyjt")
+accent = Color(1, 0.84313726, 0, 1)
+
+[node name="HSeparator2" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=1374535100]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="PanelContainer/VBoxContainer" unique_id=659951292]
+layout_mode = 2
+text = "JOIN ROOM"
+label_settings = SubResource("LabelSettings_necax")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=500850370]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AddrEdit" type="LineEdit" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=2133846185]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+tooltip_text = "127.0.0.1 = a room hosted on this computer. For another computer use the address shown on the host's screen."
+text = "127.0.0.1"
+placeholder_text = "HOST ADDRESS"
+
+[node name="CodeEdit" type="LineEdit" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1998495110]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+placeholder_text = "CODE"
+max_length = 6
+
+[node name="JoinButton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=85403194]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "JOIN GAME"
+metadata/kit_small = true
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=1767075283]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_6adb4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer2" unique_id=1893812806]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer2/VBoxContainer" unique_id=738922564]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="PanelContainer2/VBoxContainer/HBoxContainer" unique_id=247559528]
+layout_mode = 2
+text = "ROOMS ON YOUR NETWORK"
+label_settings = SubResource("LabelSettings_myt77")
+
+[node name="Control" type="Control" parent="PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1563534628]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SearchButton" type="Button" parent="PanelContainer2/VBoxContainer/HBoxContainer" unique_id=302013822]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "SEARCH"
+metadata/kit_small = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer2/VBoxContainer" unique_id=1095529850]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RoomsList" type="VBoxContainer" parent="PanelContainer2/VBoxContainer/ScrollContainer" unique_id=1268244333]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8

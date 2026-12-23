@@ -1,0 +1,306 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/screens/ai_chat_screen.gd" id="1_6ybec"]
+[ext_resource type="Script" path="res://ui/components/menu_background.gd" id="2_uewo0"]
+[ext_resource type="Script" path="res://ui/components/orbit_avatar.gd" id="3_l45be"]
+[ext_resource type="FontFile" path="res://ui/fonts/RussoOne-Regular.ttf" id="4_if6dn"]
+[ext_resource type="FontFile" path="res://ui/fonts/Exo2.ttf" id="5_0qp7e"]
+[ext_resource type="Script" path="res://ui/components/ring_emblem.gd" id="6_372pr"]
+[ext_resource type="Script" path="res://ui/components/ring_button.gd" id="7_k4nwo"]
+[ext_resource type="Script" path="res://ai/ai_client.gd" id="8_74i02"]
+
+[sub_resource type="FontVariation" id="FontVariation_5cdgw"]
+base_font = ExtResource("4_if6dn")
+spacing_glyph = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_dm7th"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 44
+font_color = Color(0, 0.8509804, 1, 1)
+outline_size = 8
+outline_color = Color(0.03137255, 0.043137256, 0.07450981, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="FontVariation" id="FontVariation_g50pv"]
+base_font = ExtResource("5_0qp7e")
+variation_opentype = {
+2003265652: 500
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_5kn3h"]
+font = SubResource("FontVariation_g50pv")
+font_size = 17
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_es6mc"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.0627451, 0.08235294, 0.13333334, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.8509804, 1, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hgx4j"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.101960786, 0.13333334, 0.21176471, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.8509804, 1, 0.6)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.45)
+
+[sub_resource type="FontVariation" id="FontVariation_jlb76"]
+base_font = ExtResource("5_0qp7e")
+variation_opentype = {
+2003265652: 750
+}
+
+[node name="AiChat" type="Control" unique_id=2031336177]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_6ybec")
+
+[node name="Background" type="Control" parent="." unique_id=1312205243]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_uewo0")
+
+[node name="Content" type="MarginContainer" parent="." unique_id=1446373208]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 36
+
+[node name="Root" type="VBoxContainer" parent="Content" unique_id=558237693]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Top" type="HBoxContainer" parent="Content/Root" unique_id=1568012730]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Avatar" type="Control" parent="Content/Root/Top" unique_id=1789237092]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+script = ExtResource("3_l45be")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Top" unique_id=1596947529]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Content/Root/Top/VBoxContainer" unique_id=380622844]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ORBIT AI"
+label_settings = SubResource("LabelSettings_dm7th")
+
+[node name="StatusLabel" type="Label" parent="Content/Root/Top/VBoxContainer" unique_id=1753121090]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Demo coach ready. No account or email needed."
+label_settings = SubResource("LabelSettings_5kn3h")
+
+[node name="Control" type="Control" parent="Content/Root/Top" unique_id=1067562222]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CoachButton" type="Button" parent="Content/Root/Top" unique_id=1560186865]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 44)
+layout_mode = 2
+tooltip_text = "Tactical, to the point."
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+button_pressed = true
+text = "COACH"
+metadata/kit_small = true
+
+[node name="HypeButton" type="Button" parent="Content/Root/Top" unique_id=1161912856]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 44)
+layout_mode = 2
+tooltip_text = "Maximum energy."
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+text = "HYPE"
+metadata/kit_small = true
+
+[node name="ChillButton" type="Button" parent="Content/Root/Top" unique_id=672834728]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 44)
+layout_mode = 2
+tooltip_text = "Relaxed and friendly."
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+text = "CHILL"
+metadata/kit_small = true
+
+[node name="ClearButton" type="Button" parent="Content/Root/Top" unique_id=1640730875]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+tooltip_text = "Clear the conversation history"
+theme_override_font_sizes/font_size = 18
+text = "CLEAR"
+metadata/kit_small = true
+
+[node name="BackButton" type="Button" parent="Content/Root/Top" unique_id=1738017658]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "‹  BACK"
+metadata/kit_small = true
+
+[node name="ChatPanel" type="PanelContainer" parent="Content/Root" unique_id=738132191]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_es6mc")
+
+[node name="Scroll" type="ScrollContainer" parent="Content/Root/ChatPanel" unique_id=148091704]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Messages" type="VBoxContainer" parent="Content/Root/ChatPanel/Scroll" unique_id=541962278]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/ChatPanel/Scroll/Messages" unique_id=628304631]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Control" type="Control" parent="Content/Root/ChatPanel/Scroll/Messages/HBoxContainer" unique_id=1113574634]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("6_372pr")
+spin_speed = 0.4
+
+[node name="MarginContainer" type="MarginContainer" parent="Content/Root/ChatPanel/Scroll/Messages/HBoxContainer" unique_id=797408541]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="Content/Root/ChatPanel/Scroll/Messages/HBoxContainer/MarginContainer" unique_id=1618396862]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hgx4j")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Content/Root/ChatPanel/Scroll/Messages/HBoxContainer/MarginContainer/PanelContainer" unique_id=1216119727]
+custom_minimum_size = Vector2(748, 0)
+layout_mode = 2
+focus_mode = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_g50pv")
+theme_override_fonts/bold_font = SubResource("FontVariation_jlb76")
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+bbcode_enabled = true
+text = "Hey racer! I'm [b]ORBIT[/b]. I know every spring, secret and shortcut in Velocity Rush. What do you want to master today?"
+fit_content = true
+scroll_active = false
+selection_enabled = true
+metadata/raw = "Hey racer! I'm **ORBIT**. I know every spring, secret and shortcut in Velocity Rush. What do you want to master today?"
+
+[node name="Control2" type="Control" parent="Content/Root/ChatPanel/Scroll/Messages/HBoxContainer" unique_id=1311519254]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.01
+
+[node name="Chips" type="HFlowContainer" parent="Content/Root" unique_id=1447797442]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+
+[node name="Button" type="Button" parent="Content/Root/Chips" unique_id=687064350]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "How do I pull off a Charge Roll?"
+metadata/kit_small = true
+
+[node name="Button2" type="Button" parent="Content/Root/Chips" unique_id=623785035]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Bolt or Umbra — who suits my style?"
+metadata/kit_small = true
+
+[node name="Button3" type="Button" parent="Content/Root/Chips" unique_id=1364910619]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "How is my race score calculated?"
+metadata/kit_small = true
+
+[node name="Button4" type="Button" parent="Content/Root/Chips" unique_id=763721356]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Tips for Neon Abyss Act 1?"
+metadata/kit_small = true
+
+[node name="Button5" type="Button" parent="Content/Root/Chips" unique_id=696901362]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Where are the secrets in Solar Shores?"
+metadata/kit_small = true
+
+[node name="InputRow" type="HBoxContainer" parent="Content/Root" unique_id=2049302018]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="InputField" type="LineEdit" parent="Content/Root/InputRow" unique_id=995679338]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Ask ORBIT anything about Velocity Rush…"
+max_length = 600
+
+[node name="SendButton" type="Button" parent="Content/Root/InputRow" unique_id=1022626771]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 52)
+layout_mode = 2
+text = "SEND"
+alignment = 0
+script = ExtResource("7_k4nwo")
+
+[node name="Node" type="Node" parent="." unique_id=603603324]
+script = ExtResource("8_74i02")

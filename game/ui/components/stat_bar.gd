@@ -2,8 +2,9 @@ class_name StatBar
 extends HBoxContainer
 ## Label + 10 segmented pips that fill with an animated sweep.
 
-var value := 5
-var color := Palette.CYAN
+@export var title := ""
+@export var value := 5
+@export var color := Palette.CYAN
 var _shown := 0.0
 var _pips: Control
 
@@ -11,13 +12,14 @@ static func make(title: String, p_value: int, p_color: Color) -> StatBar:
 	var s := StatBar.new()
 	s.value = p_value
 	s.color = p_color
-	s.add_theme_constant_override("separation", 12)
-	var l := UiKit.label(title, 16, Palette.TEXT_DIM, true)
-	l.custom_minimum_size.x = 110
-	s.add_child(l)
+	s.title = title
 	return s
 
 func _ready() -> void:
+	add_theme_constant_override("separation", 12)
+	var l := UiKit.label(title, 16, Palette.TEXT_DIM, true)
+	l.custom_minimum_size.x = 110
+	add_child(l)
 	_pips = Control.new()
 	_pips.custom_minimum_size = Vector2(180, 18)
 	_pips.draw.connect(_draw_pips)

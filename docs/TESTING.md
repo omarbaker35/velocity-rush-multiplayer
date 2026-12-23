@@ -4,7 +4,7 @@ Everything below runs locally and in CI (`.github/workflows/ci.yml`).
 
 ## Game (Godot) — `godot --headless --path game -- --run-tests [--suite=test_ui]`
 
-59 tests across `game/tests/`:
+60 tests across `game/tests/`:
 
 | Suite | Covers |
 |---|---|

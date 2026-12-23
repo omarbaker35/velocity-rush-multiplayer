@@ -72,7 +72,8 @@ gameplay/
 ui/
   theme/         palette.gd + ui_theme.gd (generated Theme – no default Godot widgets)
   components/    RingEmblem (the design-system ring), RingButton, GoldPanel, StatBar, Toast, …
-  screens/       boot, main menu, character select, level select, profile, settings, lobby, AI chat, results, HUD, pause
+  scenes/        .tscn layouts of the menu screens (+ views/) - open them in the Godot editor, see docs/UI_SCENES.md
+  screens/       scripts of: boot, main menu, character select, level select, profile, settings, lobby, AI chat, results, HUD, pause
 net/           protocol.gd (message schema), match_server.gd (authoritative), match_client.gd (prediction/interp)
 ai/            ai_client.gd (SSE streaming over HTTPClient + JSON fallback)
 tests/         headless test runner + suites (physics, scoring, levels completable by bot, protocol, tickets)

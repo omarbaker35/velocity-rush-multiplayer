@@ -10,7 +10,7 @@ status says otherwise.
 
 | Requirement | Status | Evidence |
 |---|---|---|
-| Godot game | PASS | 59/59 game tests (`godot --headless --path game -- --run-tests`): physics, netcode, UI wiring (every button, pause menu), audio, bots finish all 4 levels with both characters, ORBIT demo answers without an account |
+| Godot game | PASS | 60/60 game tests (`godot --headless --path game -- --run-tests`): physics, netcode, UI wiring (every button, pause menu), audio, bots finish all 4 levels with both characters, ORBIT demo answers without an account |
 | Two-window multiplayer | PASS (LAN / localhost) | `scripts/e2e_lan.sh` passes: two processes, host-spawned room server, wrong code rejected, 2 racers, no duplicates, host leave ends session, server exits. Exported macOS app: 2 windows raced 4 times; killing the host window mid-race ended the session cleanly. Internet play for LAN rooms: not implemented (see MULTIPLAYER_LAN.md) |
 | Windows export | PARTIAL | `VelocityRush-1.0.0-Windows-x64.zip` (37.1 MB, rebuilt 2026-12-21 23:14 with the demo coach), built with the official 4.8 templates. **Not executed**: no Windows machine available. CI job `smoke-windows` (release.yml) runs it on `windows-latest` once the repo is on GitHub |
 | macOS export | PASS | `VelocityRush-1.0.0-macOS.zip` (58.0 MB, rebuilt 2026-12-21 23:14), universal arm64+x86_64, ad-hoc signed (not notarized). Launched here: content check OK, pack contains `orbit_demo`, windowed start OK |
@@ -66,7 +66,7 @@ status says otherwise.
 ## Test commands
 
 ```bash
-godot --headless --path game -- --run-tests      # 59 passed
+godot --headless --path game -- --run-tests      # 60 passed
 scripts/e2e_lan.sh                               # LAN, no backend
 scripts/e2e_multiplayer.sh                       # online path: backend + Postgres, mid-race reconnect — passed
 (cd backend && npm test && npm run typecheck)    # 24 passed, types clean

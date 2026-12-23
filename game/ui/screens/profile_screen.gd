@@ -9,16 +9,10 @@ var _lb_kind: OptionButton
 var _lb_status: Label
 
 func _ready() -> void:
-	var root := UiKit.vbox(16)
-	content.add_child(root)
-	var top := UiKit.hbox()
-	top.add_child(UiKit.header("PROFILE", "Your racer card, achievements and the global leaderboards."))
-	top.add_child(UiKit.spacer())
-	top.add_child(back_button())
-	root.add_child(top)
-	_body = UiKit.vbox(14)
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	root.add_child(_body)
+	# Frame: res://ui/scenes/profile.tscn; the signed-out view is res://ui/scenes/views/profile_auth.tscn.
+	# The signed-in view (stats, achievements, leaderboards) is built here because it is live server data.
+	_body = %Body
+	wire_back(%BackButton)
 	Events.auth_changed.connect(func(_l: bool) -> void: _build())
 	_build()
 
@@ -36,34 +30,15 @@ func _build() -> void:
 # ------------------------------------------------------------------ signed out
 
 func _build_auth() -> void:
-	var row := UiKit.hbox(24)
-	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.add_child(row)
-	var form := UiKit.panel(Palette.GOLD)
-	form.custom_minimum_size.x = 520
-	var col := UiKit.vbox(12)
-	form.add_child(col)
-	col.add_child(UiKit.label("SIGN IN OR CREATE AN ACCOUNT", 22, Palette.GOLD, true))
-	var user := LineEdit.new()
-	user.placeholder_text = "Username (3–20 letters, numbers, _)"
-	user.max_length = 20
-	col.add_child(user)
-	var pass_edit := LineEdit.new()
-	pass_edit.placeholder_text = "Password (min. 8 characters)"
-	pass_edit.secret = true
-	pass_edit.max_length = 128
-	col.add_child(pass_edit)
-	var status := UiKit.wrap_label("", 16, Palette.RED)
-	col.add_child(status)
-	var buttons := UiKit.hbox(10)
-	col.add_child(buttons)
-	var login := RingButton.make("SIGN IN", Palette.GOLD, 230.0, 52.0)
-	var register := RingButton.make("CREATE ACCOUNT", Palette.CYAN, 250.0, 52.0)
-	buttons.add_child(login)
-	buttons.add_child(register)
-	var guest := RingButton.make("PLAY AS GUEST", Palette.BLUE, 490.0, 52.0)
-	col.add_child(guest)
-	col.add_child(UiKit.wrap_label("Demo play needs no email. Guest works offline on this device; online leaderboards still need the servers.", 15, Palette.TEXT_DIM))
+	var v := (load("res://ui/scenes/views/profile_auth.tscn") as PackedScene).instantiate() as Control
+	_body.add_child(v)
+	var user: LineEdit = v.get_node("%UserEdit")
+	var pass_edit: LineEdit = v.get_node("%PasswordEdit")
+	var status: Label = v.get_node("%StatusLabel")
+	var login: RingButton = v.get_node("%LoginButton")
+	var register: RingButton = v.get_node("%RegisterButton")
+	var guest: RingButton = v.get_node("%GuestButton")
+	status.text = ""
 	var busy := func(on: bool) -> void:
 		login.disabled = on
 		register.disabled = on
@@ -112,16 +87,15 @@ func _build_auth() -> void:
 			status.text = res.error
 		else:
 			Events.toast.emit("Playing as %s" % Api.display_name(), &"success"))
-	row.add_child(form)
-	row.add_child(_local_card())
+	_fill_device_card(v.get_node("%DeviceBox"))
 	focus_first(user)
 
-func _local_card() -> Control:
-	var p := UiKit.panel(Palette.CYAN)
-	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var col := UiKit.vbox(10)
-	p.add_child(col)
-	col.add_child(UiKit.label("THIS DEVICE", 22, Palette.CYAN, true))
+## "THIS DEVICE" card: the scene has sample rows; replace them with the real local progress.
+func _fill_device_card(col: VBoxContainer) -> void:
+	for i in range(col.get_child_count() - 1, 0, -1):
+		var extra := col.get_child(i)
+		col.remove_child(extra)
+		extra.queue_free()
 	col.add_child(_kv("Racer level", str(GameState.player_level())))
 	col.add_child(_kv("XP", str(GameState.xp)))
 	col.add_child(_kv("Races", str(GameState.races)))
@@ -132,7 +106,6 @@ func _local_card() -> Control:
 		var key := String(l.id)
 		if GameState.best_time_ms.has(key):
 			col.add_child(_kv("%s %s best" % [l.display_name, l.subtitle], Scoring.format_time(int(GameState.best_time_ms[key]))))
-	return p
 
 func _kv(k: String, v: String, vc := Palette.WHITE) -> Control:
 	var r := UiKit.hbox()

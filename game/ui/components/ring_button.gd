@@ -4,7 +4,7 @@ extends Button
 ## plays UI sounds, and is fully keyboard / gamepad navigable.
 
 var emblem: RingEmblem
-var accent: Color = Palette.CYAN
+@export var accent: Color = Palette.CYAN
 var subtitle: String = ""
 var _base_scale := Vector2.ONE
 

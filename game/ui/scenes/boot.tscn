@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/screens/boot_screen.gd" id="1_t8wja"]
+[ext_resource type="Script" path="res://ui/components/menu_background.gd" id="2_bkmlc"]
+[ext_resource type="Script" path="res://ui/components/logo.gd" id="3_uclji"]
+[ext_resource type="FontFile" path="res://ui/fonts/RussoOne-Regular.ttf" id="4_a17yc"]
+[ext_resource type="FontFile" path="res://ui/fonts/Exo2.ttf" id="5_y6ibt"]
+
+[sub_resource type="FontVariation" id="FontVariation_5cdgw"]
+base_font = ExtResource("4_a17yc")
+spacing_glyph = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_irc3q"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 26
+font_color = Color(1, 0.9647059, 0.6901961, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="FontVariation" id="FontVariation_g50pv"]
+base_font = ExtResource("5_y6ibt")
+variation_opentype = {
+2003265652: 500
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_576ok"]
+font = SubResource("FontVariation_g50pv")
+font_size = 14
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[node name="Boot" type="Control" unique_id=1626663523]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_t8wja")
+
+[node name="Background" type="Control" parent="." unique_id=2135137071]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_bkmlc")
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1936229919]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Column" type="VBoxContainer" parent="Center" unique_id=210722455]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Logo" type="Control" parent="Center/Column" unique_id=1020167519]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1121, 176)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_uclji")
+title_size = 110
+
+[node name="PressPrompt" type="Label" parent="Center/Column" unique_id=1918056353]
+unique_name_in_owner = true
+layout_mode = 2
+text = "PRESS ANY BUTTON"
+label_settings = SubResource("LabelSettings_irc3q")
+horizontal_alignment = 1
+
+[node name="VersionLabel" type="Label" parent="." unique_id=954353431]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -34.0
+offset_right = 20.0
+offset_bottom = -34.0
+text = "v1.0.0 · development"
+label_settings = SubResource("LabelSettings_576ok")

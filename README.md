@@ -67,7 +67,7 @@ Each level has a robot NPC (Kai in Solar Shores, Vex in Neon Abyss). Walk up and
 
 | | |
 |---|---|
-| `godot --headless --path game -- --run-tests` | 59 game tests (physics, netcode, UI wiring, audio, bot playthroughs, talking-NPC logic, …); +2 optional real-LLM tests, see docs/NPC_AI.md |
+| `godot --headless --path game -- --run-tests` | 60 game tests (physics, netcode, UI wiring, audio, bot playthroughs, talking-NPC logic, …); +2 optional real-LLM tests, see docs/NPC_AI.md |
 | `cd backend && npm test && npm run typecheck` | 24 API/unit tests against PostgreSQL |
 | `scripts/e2e_lan.sh` | two independent game processes: host spawns the LAN room server, join (wrong code rejected), race, host leave ends the session |
 | `scripts/package_release.sh` | export + verify + package Windows/macOS downloads for the landing page |
@@ -81,4 +81,4 @@ Each level has a robot NPC (Kai in Solar Shores, Vex in Neon Abyss). Walk up and
 
 [Architecture](docs/ARCHITECTURE.md) · [Network protocol](docs/NETWORK_PROTOCOL.md) ·
 [HTTP API](docs/API.md) · [Deployment & operations](docs/DEPLOYMENT.md) ·
-[Testing](docs/TESTING.md) · [LAN multiplayer](docs/MULTIPLAYER_LAN.md) · [Recording](docs/RECORDING.md) · [Final report](docs/FINAL_REPORT.md) · [Security](docs/SECURITY.md) · [Licensing](docs/LICENSING.md)
+[UI scenes](docs/UI_SCENES.md) · [Testing](docs/TESTING.md) · [LAN multiplayer](docs/MULTIPLAYER_LAN.md) · [Recording](docs/RECORDING.md) · [Final report](docs/FINAL_REPORT.md) · [Security](docs/SECURITY.md) · [Licensing](docs/LICENSING.md)

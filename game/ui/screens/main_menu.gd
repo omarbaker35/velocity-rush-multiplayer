@@ -2,62 +2,36 @@ extends ScreenBase
 ## Cinematic main menu: logo, both racers on light pedestals, golden-ring navigation, live account
 ## and server status in the footer.
 
-var _status: Label
-var _server_dot: ColorRect
+## The layout lives in res://ui/scenes/main_menu.tscn (open it in the Godot editor); this script only
+## wires the buttons, fills in the racers and keeps the status line live.
+
+@onready var _status: Label = %StatusLabel
+@onready var _server_dot: ColorRect = %ServerDot
+@onready var _menu: VBoxContainer = %Menu
 var _buttons: Array[Button] = []
 
 func _ready() -> void:
 	Audio.play_music(&"menu")
-	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 0)
-	content.add_child(root)
-
-	var logo := GameLogo.new()
-	logo.title_size = 72
-	logo.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	root.add_child(logo)
-	_attach_logo_animation(logo)
-
-	var mid := HBoxContainer.new()
-	mid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	mid.alignment = BoxContainer.ALIGNMENT_CENTER
-	mid.add_theme_constant_override("separation", 40)
-	root.add_child(mid)
-
-	mid.add_child(_hero(Registry.character(&"bolt"), true))
-	var menu := UiKit.vbox(8)
-	menu.alignment = BoxContainer.ALIGNMENT_CENTER
-	menu.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	mid.add_child(menu)
-	var items := [
-		["PLAY", Palette.GOLD, func() -> void: Router.goto(&"level_select", {"mode": "play"})],
-		["MULTIPLAYER", Palette.CYAN, func() -> void: Router.goto(&"lobby")],
-		["CHARACTER SELECT", Palette.BLUE, func() -> void: Router.goto(&"character_select")],
-		["LEVEL SELECT", Palette.BLUE, func() -> void: Router.goto(&"level_select", {"mode": "browse"})],
-		["AI ASSISTANT", Palette.CYAN, func() -> void: Router.goto(&"ai_chat")],
-		["PROFILE", Palette.BLUE, func() -> void: Router.goto(&"profile")],
-		["SETTINGS", Palette.BLUE, func() -> void: Router.goto(&"settings")],
-		["EXIT", Palette.RED, _quit],
-	]
-	for i in items.size():
-		var b := RingButton.make(items[i][0], items[i][1], 330.0, 50.0)
-		b.pressed.connect(items[i][2])
-		menu.add_child(b)
+	_attach_logo_animation(%Logo)
+	var actions := {
+		%PlayButton: func() -> void: Router.goto(&"level_select", {"mode": "play"}),
+		%MultiplayerButton: func() -> void: Router.goto(&"lobby"),
+		%CharacterButton: func() -> void: Router.goto(&"character_select"),
+		%LevelsButton: func() -> void: Router.goto(&"level_select", {"mode": "browse"}),
+		%AiButton: func() -> void: Router.goto(&"ai_chat"),
+		%ProfileButton: func() -> void: Router.goto(&"profile"),
+		%SettingsButton: func() -> void: Router.goto(&"settings"),
+		%ExitButton: _quit,
+	}
+	var i := 0
+	for b: Button in actions:
+		b.pressed.connect(actions[b])
 		_buttons.append(b)
 		UiKit.tween_in(b, 0.05 * i, Vector2(0, 16))
-	mid.add_child(_hero(Registry.character(&"umbra"), false))
-
-	var foot := UiKit.hbox(14)
-	root.add_child(foot)
-	_server_dot = ColorRect.new()
-	_server_dot.custom_minimum_size = Vector2(10, 10)
-	_server_dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_server_dot.color = Palette.TEXT_DIM
-	foot.add_child(_server_dot)
-	_status = UiKit.label("", 15, Palette.TEXT_DIM)
-	foot.add_child(_status)
-	foot.add_child(UiKit.spacer())
-	foot.add_child(UiKit.label("v%s · %s" % [GameConfig.version, GameConfig.build_channel], 15, Palette.TEXT_DIM))
+		i += 1
+	_hero(Registry.character(&"bolt"), %BoltHero, %BoltPreview, %BoltName, %BoltTagline, %BoltTimer, true)
+	_hero(Registry.character(&"umbra"), %UmbraHero, %UmbraPreview, %UmbraName, %UmbraTagline, %UmbraTimer, false)
+	%VersionLabel.text = "v%s · %s" % [GameConfig.version, GameConfig.build_channel]
 	Events.auth_changed.connect(func(_l: bool) -> void: _refresh_status())
 	_refresh_status()
 	_check_server()
@@ -66,26 +40,14 @@ func _ready() -> void:
 func on_back() -> void:
 	pass # Root screen: Esc does nothing (EXIT is explicit).
 
-func _hero(stats: CharacterStats, left: bool) -> Control:
-	var box := UiKit.vbox(4)
-	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	var prev := CharacterPreview.new()
+func _hero(stats: CharacterStats, box: Control, prev: CharacterPreview, title: Label, tagline: Label, timer: Timer, left: bool) -> void:
 	prev.set_stats(stats)
-	prev.scale_factor = 3.4
-	prev.custom_minimum_size = Vector2(260, 300)
-	prev.state = &"idle"
-	box.add_child(prev)
-	var name := UiKit.label(stats.display_name.to_upper(), 34, Palette.character_color(stats.id).lightened(0.25), true, HORIZONTAL_ALIGNMENT_CENTER)
-	box.add_child(name)
-	box.add_child(UiKit.label(stats.tagline, 16, Palette.TEXT_DIM, false, HORIZONTAL_ALIGNMENT_CENTER))
+	title.text = stats.display_name.to_upper()
+	title.label_settings = Palette.label(34, Palette.character_color(stats.id).lightened(0.25), true, 0, true)
+	tagline.text = stats.tagline
 	# Alternate idle/run poses so the presentation feels alive.
-	var t := Timer.new()
-	t.wait_time = 2.6 if left else 3.1
-	t.autostart = true
-	t.timeout.connect(func() -> void: prev.state = &"run" if prev.state == &"idle" else (&"ball" if randf() < 0.25 else &"idle"))
-	box.add_child(t)
+	timer.timeout.connect(func() -> void: prev.state = &"run" if prev.state == &"idle" else (&"ball" if randf() < 0.25 else &"idle"))
 	UiKit.tween_in(box, 0.25, Vector2(-40 if left else 40, 0))
-	return box
 
 func _refresh_status() -> void:
 	if Api.is_logged_in():

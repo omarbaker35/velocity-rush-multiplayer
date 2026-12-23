@@ -64,7 +64,7 @@ func test_two_local_player_input_maps() -> void:
 	Input.action_release(&"p2_move_right")
 
 func test_main_menu_logo_uses_animation_player() -> void:
-	var menu := preload("res://ui/screens/main_menu.gd").new() as Control
+	var menu := Router.make_screen(&"main_menu") as Control
 	add_child(menu)
 	await get_tree().process_frame
 	var players := menu.find_children("LogoAnimation", "AnimationPlayer", true, false)
@@ -74,3 +74,24 @@ func test_main_menu_logo_uses_animation_player() -> void:
 		check(ap.has_animation(&"idle"), "idle animation exists")
 		check(ap.is_playing(), "idle animation is playing")
 	menu.queue_free()
+
+## The instructor's brief: screens must exist as Godot scenes (.tscn) that open in the editor.
+func test_screens_are_godot_scenes() -> void:
+	var ids := [&"boot", &"main_menu", &"character_select", &"level_select", &"results", &"settings", &"profile", &"lobby", &"ai_chat"]
+	for id in ids:
+		var path := "res://ui/scenes/%s.tscn" % id
+		check(ResourceLoader.exists(path), "%s exists" % path)
+		var packed := load(path) as PackedScene
+		check(packed != null, "%s loads as a PackedScene" % path)
+		if packed == null:
+			continue
+		var node := packed.instantiate()
+		check(node.get_child_count() > 0, "%s has a node tree" % path)
+		check(node.get_script() == load(Router.SCREENS[id]), "%s runs its screen script" % path)
+		var routed := Router.make_screen(id)
+		check(routed.scene_file_path == path, "Router loads %s from the scene" % id)
+		routed.free()
+		node.free()
+	for view in ["lobby_lan", "lobby_online", "lobby_signin", "profile_auth"]:
+		check(load("res://ui/scenes/views/%s.tscn" % view) is PackedScene, "view scene %s loads" % view)
+

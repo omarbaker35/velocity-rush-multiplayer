@@ -29,6 +29,7 @@ const DEV_MODES := {
 	"ai-demo": "res://tools/ai_demo.gd",
 	"npc-demo": "res://tools/npc_demo.gd",
 	"ui-tour": "res://tools/ui_tour.gd",
+	"bake-ui": "res://tools/bake_ui.gd",
 	"perf": "res://tools/perf_probe.gd",
 }
 

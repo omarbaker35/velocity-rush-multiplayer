@@ -7,15 +7,26 @@ var background: MenuBackground
 
 func _init() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	background = MenuBackground.new()
-	add_child(background)
-	content = MarginContainer.new()
-	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for side in ["left", "right"]:
-		content.add_theme_constant_override("margin_" + side, 64)
-	content.add_theme_constant_override("margin_top", 40)
-	content.add_theme_constant_override("margin_bottom", 36)
-	add_child(content)
+
+## Scene-backed screens already contain "Background" and "Content" (see ui/scenes/*.tscn); screens
+## created straight from their script get them built here.
+func _enter_tree() -> void:
+	background = get_node_or_null("Background") as MenuBackground
+	content = get_node_or_null("Content") as MarginContainer
+	if background == null:
+		background = MenuBackground.new()
+		background.name = "Background"
+		add_child(background)
+		move_child(background, 0)
+	if content == null:
+		content = MarginContainer.new()
+		content.name = "Content"
+		content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		for side in ["left", "right"]:
+			content.add_theme_constant_override("margin_" + side, 64)
+		content.add_theme_constant_override("margin_top", 40)
+		content.add_theme_constant_override("margin_bottom", 36)
+		add_child(content)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"ui_cancel"):
@@ -26,6 +37,11 @@ func _unhandled_input(event: InputEvent) -> void:
 func on_back() -> void:
 	Audio.sfx(&"ui_back")
 	Router.back()
+
+## Scene-backed screens: hook up the BACK button that lives in the scene.
+func wire_back(b: Button) -> void:
+	UiKit.hook_small_button(b)
+	b.pressed.connect(on_back)
 
 func back_button() -> Button:
 	var b := UiKit.small_button("‹  BACK")

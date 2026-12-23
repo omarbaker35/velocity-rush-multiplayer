@@ -6,7 +6,7 @@ extends Control
 const LEFT_WORD := "VELOCITY"
 const RIGHT_WORD := "RUSH"
 
-var title_size := 96
+@export var title_size := 96
 var _t := 0.0
 var _emblem: RingEmblem
 

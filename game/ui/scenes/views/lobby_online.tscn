@@ -1,0 +1,213 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/components/ring_button.gd" id="1_1cwgo"]
+[ext_resource type="FontFile" path="res://ui/fonts/RussoOne-Regular.ttf" id="2_k75rb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jk3ne"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.0627451, 0.08235294, 0.13333334, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.84313726, 0, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 16
+
+[sub_resource type="FontVariation" id="FontVariation_5cdgw"]
+base_font = ExtResource("2_k75rb")
+spacing_glyph = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_v6kfb"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 20
+font_color = Color(1, 0.84313726, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ob625"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 20
+font_color = Color(1, 0.84313726, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_86tm3"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.0627451, 0.08235294, 0.13333334, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.8509804, 1, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 16
+
+[sub_resource type="LabelSettings" id="LabelSettings_8niw7"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 20
+font_color = Color(0, 0.8509804, 1, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[node name="LobbyOnline" type="HBoxContainer" unique_id=927692658]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=155650195]
+custom_minimum_size = Vector2(470, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jk3ne")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=638470235]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="QuickButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=2109931632]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 56)
+layout_mode = 2
+text = "QUICK MATCH"
+alignment = 0
+script = ExtResource("1_1cwgo")
+accent = Color(1, 0.84313726, 0, 1)
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=1192359451]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=888237299]
+layout_mode = 2
+text = "CREATE ROOM"
+label_settings = SubResource("LabelSettings_v6kfb")
+
+[node name="LevelOption" type="OptionButton" parent="PanelContainer/VBoxContainer" unique_id=2097885876]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "Solar Shores Act 1"
+popup/item_0/id = 0
+popup/item_1/text = "Solar Shores Act 2"
+popup/item_1/id = 1
+popup/item_2/text = "Neon Abyss Act 1"
+popup/item_2/id = 2
+popup/item_3/text = "Neon Abyss Act 2"
+popup/item_3/id = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1198241696]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SizeOption" type="OptionButton" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1312744513]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 2
+item_count = 5
+popup/item_0/text = "2 players"
+popup/item_0/id = 0
+popup/item_1/text = "3 players"
+popup/item_1/id = 1
+popup/item_2/text = "4 players"
+popup/item_2/id = 2
+popup/item_3/text = "5 players"
+popup/item_3/id = 3
+popup/item_4/text = "6 players"
+popup/item_4/id = 4
+
+[node name="PrivateCheck" type="CheckButton" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=2072060547]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Private (code only)"
+
+[node name="CreateButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1262113055]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 52)
+layout_mode = 2
+text = "CREATE ROOM"
+alignment = 0
+script = ExtResource("1_1cwgo")
+
+[node name="HSeparator2" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=303835870]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="PanelContainer/VBoxContainer" unique_id=568457481]
+layout_mode = 2
+text = "JOIN BY CODE"
+label_settings = SubResource("LabelSettings_ob625")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1176250513]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CodeEdit" type="LineEdit" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=1666443928]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+placeholder_text = "ROOM CODE"
+max_length = 6
+
+[node name="JoinButton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=132961675]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "JOIN"
+metadata/kit_small = true
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=1805882753]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_86tm3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer2" unique_id=1360632057]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer2/VBoxContainer" unique_id=1091719964]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1869351893]
+layout_mode = 2
+text = "PUBLIC ROOMS"
+label_settings = SubResource("LabelSettings_8niw7")
+
+[node name="Control" type="Control" parent="PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1588773018]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RefreshButton" type="Button" parent="PanelContainer2/VBoxContainer/HBoxContainer" unique_id=280259400]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "REFRESH"
+metadata/kit_small = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer2/VBoxContainer" unique_id=1601822191]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RoomsList" type="VBoxContainer" parent="PanelContainer2/VBoxContainer/ScrollContainer" unique_id=951175469]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8

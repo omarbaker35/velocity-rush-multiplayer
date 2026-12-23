@@ -1,0 +1,767 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/screens/settings_screen.gd" id="1_2sjf1"]
+[ext_resource type="Script" path="res://ui/components/menu_background.gd" id="2_u6opw"]
+[ext_resource type="Script" path="res://ui/components/ring_emblem.gd" id="3_sjssu"]
+[ext_resource type="FontFile" path="res://ui/fonts/RussoOne-Regular.ttf" id="4_nm8x3"]
+[ext_resource type="FontFile" path="res://ui/fonts/Exo2.ttf" id="5_b3y1u"]
+
+[sub_resource type="FontVariation" id="FontVariation_5cdgw"]
+base_font = ExtResource("4_nm8x3")
+spacing_glyph = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_2ego4"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 44
+font_color = Color(1, 0.84313726, 0, 1)
+outline_size = 8
+outline_color = Color(0.03137255, 0.043137256, 0.07450981, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="FontVariation" id="FontVariation_g50pv"]
+base_font = ExtResource("5_b3y1u")
+variation_opentype = {
+2003265652: 500
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_wd58a"]
+font = SubResource("FontVariation_g50pv")
+font_size = 18
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_1sy0u"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_cwiky"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 18
+font_color = Color(1, 0.84313726, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_m45pv"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_e2t7g"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 18
+font_color = Color(1, 0.84313726, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_14mj5"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_r316e"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 18
+font_color = Color(1, 0.84313726, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tvg20"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_4h8er"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_abou4"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_sbmtg"]
+font = SubResource("FontVariation_g50pv")
+font_size = 15
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2e862"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_jcafi"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_aky5y"]
+font = SubResource("FontVariation_g50pv")
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yt7h2"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_odjsd"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_syjpd"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_uwnut"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_ptk5h"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_v2nnx"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_isbqs"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_lwpy3"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_kmmji"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_aq237"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 18
+font_color = Color(1, 0.84313726, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_njvk0"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_kft5e"]
+font = SubResource("FontVariation_g50pv")
+font_size = 15
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_72o5e"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_8d2eo"]
+font = SubResource("FontVariation_g50pv")
+font_size = 15
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6kpib"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_ghffa"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 18
+font_color = Color(1, 0.84313726, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ge6df"]
+font = SubResource("FontVariation_g50pv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_h5gsn"]
+font = SubResource("FontVariation_g50pv")
+font_color = Color(0.6039216, 0.6509804, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_igt6n"]
+font = SubResource("FontVariation_g50pv")
+font_size = 17
+
+[node name="Settings" type="Control" unique_id=829437831]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_2sjf1")
+
+[node name="Background" type="Control" parent="." unique_id=911465688]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_u6opw")
+
+[node name="Content" type="MarginContainer" parent="." unique_id=952003570]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 36
+
+[node name="Root" type="VBoxContainer" parent="Content" unique_id=889429675]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Top" type="HBoxContainer" parent="Content/Root" unique_id=613404752]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Content/Root/Top" unique_id=871917922]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Control" type="Control" parent="Content/Root/Top/Header" unique_id=1153387456]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_sjssu")
+spin_speed = 0.5
+glow = 0.6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Root/Top/Header" unique_id=2078929380]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="Content/Root/Top/Header/VBoxContainer" unique_id=1018975414]
+layout_mode = 2
+text = "SETTINGS"
+label_settings = SubResource("LabelSettings_2ego4")
+
+[node name="Label2" type="Label" parent="Content/Root/Top/Header/VBoxContainer" unique_id=850808465]
+layout_mode = 2
+text = "Changes apply instantly and are saved automatically."
+label_settings = SubResource("LabelSettings_wd58a")
+
+[node name="Control" type="Control" parent="Content/Root/Top" unique_id=1970582434]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BackButton" type="Button" parent="Content/Root/Top" unique_id=578300984]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "‹  BACK"
+metadata/kit_small = true
+
+[node name="Tabs" type="TabContainer" parent="Content/Root" unique_id=668742967]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+tab_0/title = "AUDIO"
+tab_1/title = "VIDEO"
+tab_2/title = "CONTROLS"
+tab_3/title = "ACCESSIBILITY"
+tab_4/title = "LANGUAGE"
+tab_5/title = "CREDITS"
+
+[node name="Audio" type="VBoxContainer" parent="Content/Root/Tabs" unique_id=1903170313]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+metadata/_tab_index = 0
+metadata/_tab_name = "AUDIO"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Tabs/Audio" unique_id=1226236841]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Audio/HBoxContainer" unique_id=538658638]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "Master Volume"
+label_settings = SubResource("LabelSettings_1sy0u")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Tabs/Audio/HBoxContainer" unique_id=299587115]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 12
+
+[node name="HSlider" type="HSlider" parent="Content/Root/Tabs/Audio/HBoxContainer/HBoxContainer" unique_id=577311201]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.9
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Audio/HBoxContainer/HBoxContainer" unique_id=1082033461]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "90%"
+label_settings = SubResource("LabelSettings_cwiky")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Content/Root/Tabs/Audio" unique_id=2056872041]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Audio/HBoxContainer2" unique_id=1611553306]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "Music"
+label_settings = SubResource("LabelSettings_m45pv")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Tabs/Audio/HBoxContainer2" unique_id=524498262]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 12
+
+[node name="HSlider" type="HSlider" parent="Content/Root/Tabs/Audio/HBoxContainer2/HBoxContainer" unique_id=1096682398]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.7
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Audio/HBoxContainer2/HBoxContainer" unique_id=292971068]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "70%"
+label_settings = SubResource("LabelSettings_e2t7g")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Content/Root/Tabs/Audio" unique_id=1876892736]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Audio/HBoxContainer3" unique_id=1055135068]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "Sound Effects"
+label_settings = SubResource("LabelSettings_14mj5")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Tabs/Audio/HBoxContainer3" unique_id=1539957013]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 12
+
+[node name="HSlider" type="HSlider" parent="Content/Root/Tabs/Audio/HBoxContainer3/HBoxContainer" unique_id=955148146]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Audio/HBoxContainer3/HBoxContainer" unique_id=205879695]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "85%"
+label_settings = SubResource("LabelSettings_r316e")
+
+[node name="Video" type="VBoxContainer" parent="Content/Root/Tabs" unique_id=265648276]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 14
+metadata/_tab_index = 1
+metadata/_tab_name = "VIDEO"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Tabs/Video" unique_id=1888773223]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Video/HBoxContainer" unique_id=1278739732]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "Fullscreen"
+label_settings = SubResource("LabelSettings_tvg20")
+
+[node name="CheckButton" type="CheckButton" parent="Content/Root/Tabs/Video/HBoxContainer" unique_id=469914461]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Content/Root/Tabs/Video" unique_id=578778366]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Video/HBoxContainer2" unique_id=1609197853]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "V-Sync"
+label_settings = SubResource("LabelSettings_4h8er")
+
+[node name="CheckButton" type="CheckButton" parent="Content/Root/Tabs/Video/HBoxContainer2" unique_id=227626663]
+layout_mode = 2
+size_flags_horizontal = 0
+button_pressed = true
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Content/Root/Tabs/Video" unique_id=1885750093]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Video/HBoxContainer3" unique_id=225057806]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "Resolution"
+label_settings = SubResource("LabelSettings_abou4")
+
+[node name="OptionButton" type="OptionButton" parent="Content/Root/Tabs/Video/HBoxContainer3" unique_id=1147736292]
+layout_mode = 2
+size_flags_horizontal = 0
+selected = 0
+item_count = 4
+popup/item_0/text = "1280 × 720"
+popup/item_0/id = 0
+popup/item_1/text = "1600 × 900"
+popup/item_1/id = 1
+popup/item_2/text = "1920 × 1080"
+popup/item_2/id = 2
+popup/item_3/text = "2560 × 1440"
+popup/item_3/id = 3
+
+[node name="Label2" type="Label" parent="Content/Root/Tabs/Video/HBoxContainer3" unique_id=1807266956]
+layout_mode = 2
+text = "Windowed mode"
+label_settings = SubResource("LabelSettings_sbmtg")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Content/Root/Tabs/Video" unique_id=1623737555]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Video/HBoxContainer4" unique_id=574828229]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "Frame Limit"
+label_settings = SubResource("LabelSettings_2e862")
+
+[node name="OptionButton" type="OptionButton" parent="Content/Root/Tabs/Video/HBoxContainer4" unique_id=1763298129]
+layout_mode = 2
+size_flags_horizontal = 0
+selected = 0
+item_count = 5
+popup/item_0/text = "Unlimited"
+popup/item_0/id = 0
+popup/item_1/text = "60"
+popup/item_1/id = 1
+popup/item_2/text = "120"
+popup/item_2/id = 2
+popup/item_3/text = "144"
+popup/item_3/id = 3
+popup/item_4/text = "240"
+popup/item_4/id = 4
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="Content/Root/Tabs/Video" unique_id=1365414560]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Video/HBoxContainer5" unique_id=1805567582]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "Show FPS"
+label_settings = SubResource("LabelSettings_jcafi")
+
+[node name="CheckButton" type="CheckButton" parent="Content/Root/Tabs/Video/HBoxContainer5" unique_id=686457603]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Controls" type="VBoxContainer" parent="Content/Root/Tabs" unique_id=6330605]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 14
+metadata/_tab_index = 2
+metadata/_tab_name = "CONTROLS"
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Controls" unique_id=1981283908]
+layout_mode = 2
+text = "Select an action, then press the new key. Gamepads use fixed bindings (A jump, X ability, Start pause)."
+label_settings = SubResource("LabelSettings_aky5y")
+
+[node name="GridContainer" type="GridContainer" parent="Content/Root/Tabs/Controls" unique_id=1453910816]
+layout_mode = 2
+theme_override_constants/h_separation = 30
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Controls/GridContainer" unique_id=1996606914]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+text = "Move Left"
+label_settings = SubResource("LabelSettings_yt7h2")
+
+[node name="Button" type="Button" parent="Content/Root/Tabs/Controls/GridContainer" unique_id=1148923808]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "A"
+metadata/kit_small = true
+
+[node name="Label2" type="Label" parent="Content/Root/Tabs/Controls/GridContainer" unique_id=657627661]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+text = "Move Right"
+label_settings = SubResource("LabelSettings_odjsd")
+
+[node name="Button2" type="Button" parent="Content/Root/Tabs/Controls/GridContainer" unique_id=1129325749]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "D"
+metadata/kit_small = true
+
+[node name="Label3" type="Label" parent="Content/Root/Tabs/Controls/GridContainer" unique_id=286262024]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+text = "Look Up"
+label_settings = SubResource("LabelSettings_syjpd")
+
+[node name="Button3" type="Button" parent="Content/Root/Tabs/Controls/GridContainer" unique_id=1927027476]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "W"
+metadata/kit_small = true
+
+[node name="Label4" type="Label" parent="Content/Root/Tabs/Controls/GridContainer" unique_id=767119504]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+text = "Crouch / Roll"
+label_settings = SubResource("LabelSettings_uwnut")
+
+[node name="Button4" type="Button" parent="Content/Root/Tabs/Controls/GridContainer" unique_id=2094802935]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "S"
+metadata/kit_small = true
+
+[node name="Label5" type="Label" parent="Content/Root/Tabs/Controls/GridContainer" unique_id=1095144087]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+text = "Jump"
+label_settings = SubResource("LabelSettings_ptk5h")
+
+[node name="Button5" type="Button" parent="Content/Root/Tabs/Controls/GridContainer" unique_id=634430506]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Space"
+metadata/kit_small = true
+
+[node name="Label6" type="Label" parent="Content/Root/Tabs/Controls/GridContainer" unique_id=955416633]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+text = "Ability"
+label_settings = SubResource("LabelSettings_v2nnx")
+
+[node name="Button6" type="Button" parent="Content/Root/Tabs/Controls/GridContainer" unique_id=2060419388]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Shift"
+metadata/kit_small = true
+
+[node name="Label7" type="Label" parent="Content/Root/Tabs/Controls/GridContainer" unique_id=1912674914]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+text = "Pause"
+label_settings = SubResource("LabelSettings_isbqs")
+
+[node name="Button7" type="Button" parent="Content/Root/Tabs/Controls/GridContainer" unique_id=887500922]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Escape"
+metadata/kit_small = true
+
+[node name="Label8" type="Label" parent="Content/Root/Tabs/Controls/GridContainer" unique_id=510075908]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+text = "Talk / Interact"
+label_settings = SubResource("LabelSettings_lwpy3")
+
+[node name="Button8" type="Button" parent="Content/Root/Tabs/Controls/GridContainer" unique_id=832135777]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "E"
+metadata/kit_small = true
+
+[node name="Button" type="Button" parent="Content/Root/Tabs/Controls" unique_id=386949601]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "RESET CONTROLS"
+metadata/kit_small = true
+
+[node name="Accessibility" type="VBoxContainer" parent="Content/Root/Tabs" unique_id=1412544828]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 14
+metadata/_tab_index = 3
+metadata/_tab_name = "ACCESSIBILITY"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Tabs/Accessibility" unique_id=1588568372]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Accessibility/HBoxContainer" unique_id=1553583137]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "Screen Shake"
+label_settings = SubResource("LabelSettings_kmmji")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Tabs/Accessibility/HBoxContainer" unique_id=1091256307]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 12
+
+[node name="HSlider" type="HSlider" parent="Content/Root/Tabs/Accessibility/HBoxContainer/HBoxContainer" unique_id=571927726]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Accessibility/HBoxContainer/HBoxContainer" unique_id=1808398937]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "100%"
+label_settings = SubResource("LabelSettings_aq237")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Content/Root/Tabs/Accessibility" unique_id=859114445]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Accessibility/HBoxContainer2" unique_id=2090250075]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "Reduced Motion"
+label_settings = SubResource("LabelSettings_njvk0")
+
+[node name="CheckButton" type="CheckButton" parent="Content/Root/Tabs/Accessibility/HBoxContainer2" unique_id=35218719]
+layout_mode = 2
+size_flags_horizontal = 0
+button_pressed = true
+
+[node name="Label2" type="Label" parent="Content/Root/Tabs/Accessibility/HBoxContainer2" unique_id=1466668954]
+layout_mode = 2
+text = "Calmer menus, fewer particles and trails"
+label_settings = SubResource("LabelSettings_kft5e")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Content/Root/Tabs/Accessibility" unique_id=2018006143]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Accessibility/HBoxContainer3" unique_id=1668768076]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "High-Contrast HUD"
+label_settings = SubResource("LabelSettings_72o5e")
+
+[node name="CheckButton" type="CheckButton" parent="Content/Root/Tabs/Accessibility/HBoxContainer3" unique_id=562504664]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label2" type="Label" parent="Content/Root/Tabs/Accessibility/HBoxContainer3" unique_id=1251110620]
+layout_mode = 2
+text = "Solid HUD backplates"
+label_settings = SubResource("LabelSettings_8d2eo")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Content/Root/Tabs/Accessibility" unique_id=1309998403]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Accessibility/HBoxContainer4" unique_id=1907267167]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "UI Scale"
+label_settings = SubResource("LabelSettings_6kpib")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Tabs/Accessibility/HBoxContainer4" unique_id=1629057877]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 12
+
+[node name="HSlider" type="HSlider" parent="Content/Root/Tabs/Accessibility/HBoxContainer4/HBoxContainer" unique_id=1604940745]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.75
+max_value = 1.5
+step = 0.05
+value = 1.0
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Accessibility/HBoxContainer4/HBoxContainer" unique_id=1735635029]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "100%"
+label_settings = SubResource("LabelSettings_ghffa")
+
+[node name="Language" type="VBoxContainer" parent="Content/Root/Tabs" unique_id=1812657727]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 14
+metadata/_tab_index = 4
+metadata/_tab_name = "LANGUAGE"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/Root/Tabs/Language" unique_id=170451377]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Language/HBoxContainer" unique_id=816551994]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "LANGUAGE"
+label_settings = SubResource("LabelSettings_ge6df")
+
+[node name="OptionButton" type="OptionButton" parent="Content/Root/Tabs/Language/HBoxContainer" unique_id=2018906703]
+layout_mode = 2
+size_flags_horizontal = 0
+selected = 0
+item_count = 3
+popup/item_0/text = "English"
+popup/item_0/id = 0
+popup/item_1/text = "Español"
+popup/item_1/id = 1
+popup/item_2/text = "Français"
+popup/item_2/id = 2
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Language" unique_id=320562636]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Menus and HUD call-outs are translated. ORBIT AI answers in the language you write to it."
+label_settings = SubResource("LabelSettings_h5gsn")
+autowrap_mode = 3
+
+[node name="Credits" type="VBoxContainer" parent="Content/Root/Tabs" unique_id=352553149]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 14
+metadata/_tab_index = 5
+metadata/_tab_name = "CREDITS"
+
+[node name="Label" type="Label" parent="Content/Root/Tabs/Credits" unique_id=1165984222]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Velocity Rush — original game. Characters, levels, art and audio were created for this project (procedurally, in code). See LICENSING.md."
+label_settings = SubResource("LabelSettings_igt6n")
+autowrap_mode = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Content/Root/Tabs/Credits" unique_id=155293475]
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 2
+theme_override_font_sizes/normal_font_size = 14
+selection_enabled = true

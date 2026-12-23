@@ -71,8 +71,7 @@ func goto(screen: StringName, params: Dictionary = {}, push := true) -> void:
 		current.queue_free()
 		current = null
 	get_tree().paused = false
-	var script: GDScript = load(SCREENS[screen])
-	var node: Node = script.new()
+	var node: Node = make_screen(screen)
 	node.name = String(screen).to_pascal_case()
 	if node.has_method("setup"):
 		node.setup(params)
@@ -83,6 +82,14 @@ func goto(screen: StringName, params: Dictionary = {}, push := true) -> void:
 		history = history.slice(history.size() - 16)
 	await _overlay.open()
 	_busy = false
+
+## Screens that have a scene file in res://ui/scenes/ are loaded from it (so they open in the Godot
+## editor); the others are built by their script.
+static func make_screen(screen: StringName) -> Node:
+	var scene_path := "res://ui/scenes/%s.tscn" % screen
+	if ResourceLoader.exists(scene_path):
+		return (load(scene_path) as PackedScene).instantiate()
+	return (load(SCREENS[screen]) as GDScript).new()
 
 func back(fallback: StringName = &"main_menu") -> void:
 	var target: StringName = history.pop_back() if not history.is_empty() else fallback

@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://ui/fonts/RussoOne-Regular.ttf" id="1_ti08n"]
+[ext_resource type="FontFile" path="res://ui/fonts/Exo2.ttf" id="2_75dph"]
+[ext_resource type="Script" path="res://ui/components/ring_button.gd" id="3_2uyft"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ruwt"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.0627451, 0.08235294, 0.13333334, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.84313726, 0, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 16
+
+[sub_resource type="FontVariation" id="FontVariation_5cdgw"]
+base_font = ExtResource("1_ti08n")
+spacing_glyph = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_216bn"]
+font = SubResource("FontVariation_5cdgw")
+font_size = 26
+font_color = Color(1, 0.84313726, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="FontVariation" id="FontVariation_g50pv"]
+base_font = ExtResource("2_75dph")
+variation_opentype = {
+2003265652: 500
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_206or"]
+font = SubResource("FontVariation_g50pv")
+font_size = 18
+
+[node name="LobbySignin" type="PanelContainer" unique_id=673117292]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7ruwt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=347000000]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=436717388]
+layout_mode = 2
+text = "SIGN IN TO RACE ONLINE"
+label_settings = SubResource("LabelSettings_216bn")
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=1278454697]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Online races are verified by our servers, so you need an account. A guest account takes one click."
+label_settings = SubResource("LabelSettings_206or")
+autowrap_mode = 3
+
+[node name="GuestButton" type="Button" parent="VBoxContainer" unique_id=1543483033]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 54)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "PLAY AS GUEST"
+alignment = 0
+script = ExtResource("3_2uyft")
+accent = Color(1, 0.84313726, 0, 1)
+
+[node name="SignInButton" type="Button" parent="VBoxContainer" unique_id=1703147284]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 54)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "SIGN IN / REGISTER"
+alignment = 0
+script = ExtResource("3_2uyft")
